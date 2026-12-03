@@ -1,0 +1,15 @@
+{
+  "n_score_rows": 2464,
+  "n_fold_gas_horizon_cases": 308,
+  "adaptation_prefix_checks": 180,
+  "prefix_max_abs_error": 0,
+  "ledger_max_excess_over_budget": 0,
+  "math_trials": 10000,
+  "math_max_abs_error": 3.183231456205249e-12,
+  "periodic_randomized_audit_rows": 2600,
+  "stratified_variance_rows": 128,
+  "sharp_budget_rows": 160,
+  "raw_data_sha256": "cb662ce5ea17c247d0733ec8a4245fec37abf82d823a0ddc08597b300d95a727",
+  "verification_zip_sha256": "3e5ffe7d39933a4e73346f9f4aab0dee2a17fcf02e9cc4753c28a9bb34bcc17f",
+  "scope": "H1 exploratory; source-only frozen claim2 experts; no H2, no new heats; full fold outputs in separate ZIP"
+}

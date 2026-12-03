@@ -1,0 +1,17 @@
+id,year,title,url,relationship
+R01,2010,Impossibility Theorems for Domain Adaptation,https://proceedings.mlr.press/v9/david10a.html,General no-label impossibility; directly precludes unconditional novelty
+R02,2021,In Search of Lost Domain Generalization,https://arxiv.org/abs/2007.01434,Model selection in unseen domains
+R03,2022,Leveraging Unlabeled Data to Predict Out-of-Distribution Performance,https://arxiv.org/abs/2201.04234,Unlabeled target risk identification limits
+R04,2024,Achievable distributional robustness when the robust risk is only partially identified,https://proceedings.neurips.cc/paper_files/paper/2024/hash/989be684b6315b788a0cc18e2775f045-Abstract-Conference.html,Closest prior on partial identification of robust risk
+R05,2017,Learning Safe Prediction for Semi-Supervised Regression,https://doi.org/10.1609/AAAI.V31I1.10856,Safe baseline-relative regression
+R06,2016,Conservative Bandits,https://proceedings.mlr.press/v48/wu16.html,Cumulative safety relative to baseline; not same feedback model
+R07,2013,Online Learning under Delayed Feedback,https://arxiv.org/abs/1306.0686,Delayed regret guarantees
+R08,2005,Minimizing Regret With Label Efficient Prediction,https://doi.org/10.1109/TIT.2005.847729,Partial label online learning
+R09,2021,Online Learning with Optimism and Delay,https://proceedings.mlr.press/v139/flaspohler21a,Delayed expert forecasting
+R10,2012,Active Comparison of Prediction Models,https://proceedings.neurips.cc/paper_files/paper/2012/hash/92fb0c6d1758261f10d052e6e2c1123c-Abstract.html,Direct prior for paired-risk label acquisition
+R11,2021,Active Testing: Sample-Efficient Model Evaluation,https://proceedings.mlr.press/v139/kossen21a.html,Importance sampling model evaluation
+R12,2024,Active model selection: A variance minimization approach,https://doi.org/10.1007/s10994-024-06603-1,Direct prior for loss-difference acquisition
+R13,2026,Model-Agnostic Online Certificate-Driven Calibration for Time Series Forecasting Under Distribution Shift,https://proceedings.mlr.press/v337/huang26b.html,Recent gated baseline revision
+R14,2021,Mandoline: Model Evaluation under Distribution Shift,https://proceedings.mlr.press/v139/chen21i.html,Target risk estimation under shift assumptions
+R15,2026,Beyond Uniform Updates: Drift Pattern Aware Online Time Series Forecasting Under Delayed Feedback,https://ijcai.org/proceedings/2026/503,Recent delayed forecasting adaptation
+R16,2023,A principled approach to model validation in domain generalization,https://arxiv.org/abs/2304.00629,Discrepancy-aware validation
