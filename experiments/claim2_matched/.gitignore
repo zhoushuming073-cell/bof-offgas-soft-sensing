@@ -1,0 +1,9 @@
+*.npz
+*.log
+*.csv
+*.json
+__pycache__/
+R711/
+R740/
+R763/
+C740/

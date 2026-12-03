@@ -1,0 +1,14 @@
+# Claim ID:
+- Date / author:
+- Claim and mathematical estimand:
+- Assumptions / admissible data:
+- Null and alternative:
+- Competing explanations:
+- Frozen primary endpoint and failure criterion:
+- Baselines / matched information:
+- Train/test splits and grouped inference:
+- Clock and measurement sensitivity:
+- Data provenance / code commit / seed:
+- Results (all folds, uncertainty, failures):
+- Conclusion: supported under stated assumptions / refuted / inconclusive
+- Remaining validity threats:

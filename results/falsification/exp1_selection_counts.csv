@@ -1,0 +1,55 @@
+setting,gas,interval_s,comparator,total_folds,prior_fpcr_folds,prior_fpcr_ratio,fusion_fpcr_folds,fusion_fpcr_ratio,prior_sim_folds,fusion_sim_folds,fusion_median_folds,other_folds,models_selected
+A_dg_90s,CO,0.0,fusion_sym,10,0,0.0,10,1.0,0,0,0,0,fusion_fpcr_ridge0.03_s0.5:7; fusion_fpcr_ridge0.03_s0.25:1; fusion32_fpcr_ridge0.03_s0.5:1; fusion32_fpcr_ridge0.3_s0.5:1
+A_dg_90s,CO,0.0,fusion_sym_origgrid,10,0,0.0,10,1.0,0,0,0,0,fusion_fpcr_ridge0.03_s0.5:7; fusion_fpcr_ridge0.03_s0.25:1; fusion32_fpcr_ridge0.03_s0.5:1; fusion32_fpcr_ridge0.3_s0.5:1
+A_dg_90s,CO,0.0,inner_cv_selected,10,0,0.0,10,1.0,0,0,0,0,fusion_fpcr_ridge0.03_s0.5:7; fusion_fpcr_ridge0.03_s0.25:1; fusion32_fpcr_ridge0.03_s0.5:1; fusion32_fpcr_ridge0.3_s0.5:1
+A_dg_90s,CO,5.0,fusion_sym,10,0,0.0,10,1.0,0,0,0,0,fusion_fpcr_ridge0.3_s0.1:3; fusion_fpcr_ridge0.03_s0.1:3; fusion_fpcr_ridge3.0_s0.1:2; fusion_fpcr_ridge3.0_s0.25:2
+A_dg_90s,CO,5.0,fusion_sym_origgrid,10,0,0.0,10,1.0,0,0,0,0,fusion_fpcr_ridge3.0_s0.25:10
+A_dg_90s,CO,5.0,inner_cv_selected,10,0,0.0,10,1.0,0,0,0,0,fusion_fpcr_ridge0.3_s0.1:3; fusion_fpcr_ridge0.03_s0.1:3; fusion_fpcr_ridge3.0_s0.1:2; fusion_fpcr_ridge3.0_s0.25:2
+A_dg_90s,CO,15.0,fusion_sym,10,0,0.0,10,1.0,0,0,0,0,fusion_fpcr_ridge0.03_s0.1:4; fusion_fpcr_ridge0.03_s0.25:2; fusion_fpcr_ridge3.0_s0.5:2; fusion_fpcr_ridge0.3_s0.1:2
+A_dg_90s,CO,15.0,fusion_sym_origgrid,10,0,0.0,10,1.0,0,0,0,0,fusion_fpcr_ridge3.0_s0.5:4; fusion_fpcr_ridge0.03_s0.25:3; fusion_fpcr_ridge3.0_s0.25:3
+A_dg_90s,CO,15.0,inner_cv_selected,10,0,0.0,10,1.0,0,0,0,0,fusion_fpcr_ridge0.03_s0.1:4; fusion_fpcr_ridge0.03_s0.25:2; fusion_fpcr_ridge3.0_s0.5:2; fusion_fpcr_ridge0.3_s0.1:2
+A_dg_90s,CO2,0.0,fusion_sym,10,0,0.0,9,0.9,0,1,0,0,fusion_fpcr_ridge0.03_s0.5:5; fusion32_fpcr_ridge0.03_s0.5:2; fusion_fpcr_ridge0.03_s0.25:1; fusion32_fpcr_ridge0.03_s0.25:1; fusion_sim_ridge0.03_s0.5:1
+A_dg_90s,CO2,0.0,fusion_sym_origgrid,10,0,0.0,9,0.9,0,1,0,0,fusion_fpcr_ridge0.03_s0.5:5; fusion32_fpcr_ridge0.03_s0.5:2; fusion_fpcr_ridge0.03_s0.25:1; fusion32_fpcr_ridge0.03_s0.25:1; fusion_sim_ridge0.03_s0.5:1
+A_dg_90s,CO2,0.0,inner_cv_selected,10,0,0.0,9,0.9,0,1,0,0,fusion_fpcr_ridge0.03_s0.5:5; fusion32_fpcr_ridge0.03_s0.5:2; fusion_fpcr_ridge0.03_s0.25:1; fusion32_fpcr_ridge0.03_s0.25:1; fusion_sim_ridge0.03_s0.5:1
+A_dg_90s,CO2,5.0,fusion_sym,10,0,0.0,10,1.0,0,0,0,0,fusion32_fpcr_ridge0.03_s0.1:7; fusion_fpcr_ridge30.0_s0.25:1; fusion_fpcr_ridge0.03_s0.25:1; fusion_fpcr_ridge0.03_s0.1:1
+A_dg_90s,CO2,5.0,fusion_sym_origgrid,10,0,0.0,10,1.0,0,0,0,0,fusion32_fpcr_ridge0.03_s0.25:6; fusion_fpcr_ridge0.03_s0.25:2; fusion_fpcr_ridge3.0_s0.25:1; fusion32_fpcr_ridge0.3_s0.25:1
+A_dg_90s,CO2,5.0,inner_cv_selected,10,0,0.0,10,1.0,0,0,0,0,fusion32_fpcr_ridge0.03_s0.1:7; fusion_fpcr_ridge30.0_s0.25:1; fusion_fpcr_ridge0.03_s0.25:1; fusion_fpcr_ridge0.03_s0.1:1
+A_dg_90s,CO2,15.0,fusion_sym,10,0,0.0,10,1.0,0,0,0,0,fusion32_fpcr_ridge0.03_s0.25:9; fusion32_fpcr_ridge0.03_s0.1:1
+A_dg_90s,CO2,15.0,fusion_sym_origgrid,10,0,0.0,10,1.0,0,0,0,0,fusion32_fpcr_ridge0.03_s0.25:9; fusion_fpcr_ridge3.0_s0.25:1
+A_dg_90s,CO2,15.0,inner_cv_selected,10,0,0.0,10,1.0,0,0,0,0,fusion32_fpcr_ridge0.03_s0.25:9; fusion32_fpcr_ridge0.03_s0.1:1
+B_fixed_20s,CO,0.0,fusion_sym,10,0,0.0,10,1.0,0,0,0,0,fusion_fpcr_ridge0.03_s0.5:6; fusion_fpcr_ridge0.3_s0.5:1; fusion_fpcr_ridge3.0_s1.0:1; fusion_fpcr_ridge0.03_s0.25:1; fusion32_fpcr_ridge0.3_s0.5:1
+B_fixed_20s,CO,0.0,fusion_sym_origgrid,10,0,0.0,10,1.0,0,0,0,0,fusion_fpcr_ridge0.03_s0.5:6; fusion_fpcr_ridge0.3_s0.5:1; fusion_fpcr_ridge3.0_s1.0:1; fusion_fpcr_ridge0.03_s0.25:1; fusion32_fpcr_ridge0.3_s0.5:1
+B_fixed_20s,CO,0.0,inner_cv_selected,10,0,0.0,10,1.0,0,0,0,0,fusion_fpcr_ridge0.03_s0.5:6; fusion_fpcr_ridge0.3_s0.5:1; fusion_fpcr_ridge3.0_s1.0:1; fusion_fpcr_ridge0.03_s0.25:1; fusion32_fpcr_ridge0.3_s0.5:1
+B_fixed_20s,CO,5.0,fusion_sym,10,0,0.0,10,1.0,0,0,0,0,fusion_fpcr_ridge3.0_s0.5:7; fusion_fpcr_ridge0.3_s0.1:1; fusion_fpcr_ridge3.0_s0.25:1; fusion_fpcr_ridge0.03_s0.1:1
+B_fixed_20s,CO,5.0,fusion_sym_origgrid,10,0,0.0,10,1.0,0,0,0,0,fusion_fpcr_ridge3.0_s0.5:7; fusion_fpcr_ridge0.3_s0.25:2; fusion_fpcr_ridge3.0_s0.25:1
+B_fixed_20s,CO,5.0,inner_cv_selected,10,0,0.0,10,1.0,0,0,0,0,fusion_fpcr_ridge3.0_s0.5:7; fusion_fpcr_ridge0.3_s0.1:1; fusion_fpcr_ridge3.0_s0.25:1; fusion_fpcr_ridge0.03_s0.1:1
+B_fixed_20s,CO,15.0,fusion_sym,10,0,0.0,10,1.0,0,0,0,0,fusion_fpcr_ridge3.0_s0.5:7; fusion_fpcr_ridge0.3_s0.25:2; fusion32_fpcr_ridge0.03_s0.1:1
+B_fixed_20s,CO,15.0,fusion_sym_origgrid,10,0,0.0,10,1.0,0,0,0,0,fusion_fpcr_ridge3.0_s0.5:7; fusion_fpcr_ridge0.3_s0.25:2; fusion_fpcr_ridge3.0_s0.25:1
+B_fixed_20s,CO,15.0,inner_cv_selected,10,0,0.0,10,1.0,0,0,0,0,fusion_fpcr_ridge3.0_s0.5:7; fusion_fpcr_ridge0.3_s0.25:2; fusion32_fpcr_ridge0.03_s0.1:1
+B_fixed_20s,CO2,0.0,fusion_sym,10,0,0.0,9,0.9,0,1,0,0,fusion_fpcr_ridge0.03_s0.5:5; fusion_fpcr_ridge0.03_s0.25:2; fusion32_fpcr_ridge0.03_s0.5:2; fusion_sim_ridge0.03_s0.5:1
+B_fixed_20s,CO2,0.0,fusion_sym_origgrid,10,0,0.0,9,0.9,0,1,0,0,fusion_fpcr_ridge0.03_s0.5:5; fusion_fpcr_ridge0.03_s0.25:2; fusion32_fpcr_ridge0.03_s0.5:2; fusion_sim_ridge0.03_s0.5:1
+B_fixed_20s,CO2,0.0,inner_cv_selected,10,0,0.0,9,0.9,0,1,0,0,fusion_fpcr_ridge0.03_s0.5:5; fusion_fpcr_ridge0.03_s0.25:2; fusion32_fpcr_ridge0.03_s0.5:2; fusion_sim_ridge0.03_s0.5:1
+B_fixed_20s,CO2,5.0,fusion_sym,10,0,0.0,10,1.0,0,0,0,0,fusion32_fpcr_ridge0.03_s0.25:9; fusion32_fpcr_ridge0.03_s0.1:1
+B_fixed_20s,CO2,5.0,fusion_sym_origgrid,10,0,0.0,10,1.0,0,0,0,0,fusion32_fpcr_ridge0.03_s0.25:9; fusion_fpcr_ridge0.03_s0.25:1
+B_fixed_20s,CO2,5.0,inner_cv_selected,10,0,0.0,10,1.0,0,0,0,0,fusion32_fpcr_ridge0.03_s0.25:9; fusion32_fpcr_ridge0.03_s0.1:1
+B_fixed_20s,CO2,15.0,fusion_sym,10,0,0.0,10,1.0,0,0,0,0,fusion32_fpcr_ridge0.03_s0.25:8; fusion32_fpcr_ridge0.03_s0.1:1; fusion_fpcr_ridge0.03_s0.5:1
+B_fixed_20s,CO2,15.0,fusion_sym_origgrid,10,0,0.0,10,1.0,0,0,0,0,fusion32_fpcr_ridge0.03_s0.25:9; fusion_fpcr_ridge0.03_s0.5:1
+B_fixed_20s,CO2,15.0,inner_cv_selected,10,0,0.0,10,1.0,0,0,0,0,fusion32_fpcr_ridge0.03_s0.25:8; fusion32_fpcr_ridge0.03_s0.1:1; fusion_fpcr_ridge0.03_s0.5:1
+B_fixed_30s,CO,0.0,fusion_sym,10,0,0.0,9,0.9,0,1,0,0,fusion_fpcr_ridge0.03_s0.5:4; fusion_fpcr_ridge0.3_s0.5:2; fusion32_fpcr_ridge0.3_s0.5:1; fusion_fpcr_ridge3.0_s1.0:1; fusion_fpcr_ridge0.03_s0.25:1; fusion32_sim_ridge0.03_s0.5:1
+B_fixed_30s,CO,0.0,fusion_sym_origgrid,10,0,0.0,9,0.9,0,1,0,0,fusion_fpcr_ridge0.03_s0.5:4; fusion_fpcr_ridge0.3_s0.5:2; fusion32_fpcr_ridge0.3_s0.5:1; fusion_fpcr_ridge3.0_s1.0:1; fusion_fpcr_ridge0.03_s0.25:1; fusion32_sim_ridge0.03_s0.5:1
+B_fixed_30s,CO,0.0,inner_cv_selected,10,0,0.0,9,0.9,0,1,0,0,fusion_fpcr_ridge0.03_s0.5:4; fusion_fpcr_ridge0.3_s0.5:2; fusion32_fpcr_ridge0.3_s0.5:1; fusion_fpcr_ridge3.0_s1.0:1; fusion_fpcr_ridge0.03_s0.25:1; fusion32_sim_ridge0.03_s0.5:1
+B_fixed_30s,CO,5.0,fusion_sym,10,0,0.0,10,1.0,0,0,0,0,fusion_fpcr_ridge3.0_s0.5:6; fusion32_fpcr_ridge3.0_s0.5:1; fusion_fpcr_ridge3.0_s1.0:1; fusion32_fpcr_ridge0.03_s0.1:1; fusion_fpcr_ridge0.03_s0.5:1
+B_fixed_30s,CO,5.0,fusion_sym_origgrid,10,0,0.0,10,1.0,0,0,0,0,fusion_fpcr_ridge3.0_s0.5:7; fusion32_fpcr_ridge3.0_s0.5:1; fusion_fpcr_ridge3.0_s1.0:1; fusion_fpcr_ridge0.03_s0.5:1
+B_fixed_30s,CO,5.0,inner_cv_selected,10,0,0.0,10,1.0,0,0,0,0,fusion_fpcr_ridge3.0_s0.5:6; fusion32_fpcr_ridge3.0_s0.5:1; fusion_fpcr_ridge3.0_s1.0:1; fusion32_fpcr_ridge0.03_s0.1:1; fusion_fpcr_ridge0.03_s0.5:1
+B_fixed_30s,CO,15.0,fusion_sym,10,0,0.0,10,1.0,0,0,0,0,fusion_fpcr_ridge3.0_s0.5:7; fusion32_fpcr_ridge3.0_s0.5:1; fusion_fpcr_ridge0.3_s0.5:1; fusion_fpcr_ridge0.03_s0.5:1
+B_fixed_30s,CO,15.0,fusion_sym_origgrid,10,0,0.0,10,1.0,0,0,0,0,fusion_fpcr_ridge3.0_s0.5:7; fusion32_fpcr_ridge3.0_s0.5:1; fusion_fpcr_ridge0.3_s0.5:1; fusion_fpcr_ridge0.03_s0.5:1
+B_fixed_30s,CO,15.0,inner_cv_selected,10,0,0.0,10,1.0,0,0,0,0,fusion_fpcr_ridge3.0_s0.5:7; fusion32_fpcr_ridge3.0_s0.5:1; fusion_fpcr_ridge0.3_s0.5:1; fusion_fpcr_ridge0.03_s0.5:1
+B_fixed_30s,CO2,0.0,fusion_sym,10,0,0.0,9,0.9,0,1,0,0,fusion_fpcr_ridge0.03_s0.5:6; fusion_fpcr_ridge0.03_s0.25:2; fusion32_fpcr_ridge0.03_s0.5:1; fusion_sim_ridge0.03_s0.5:1
+B_fixed_30s,CO2,0.0,fusion_sym_origgrid,10,0,0.0,9,0.9,0,1,0,0,fusion_fpcr_ridge0.03_s0.5:6; fusion_fpcr_ridge0.03_s0.25:2; fusion32_fpcr_ridge0.03_s0.5:1; fusion_sim_ridge0.03_s0.5:1
+B_fixed_30s,CO2,0.0,inner_cv_selected,10,0,0.0,9,0.9,0,1,0,0,fusion_fpcr_ridge0.03_s0.5:6; fusion_fpcr_ridge0.03_s0.25:2; fusion32_fpcr_ridge0.03_s0.5:1; fusion_sim_ridge0.03_s0.5:1
+B_fixed_30s,CO2,5.0,fusion_sym,10,0,0.0,10,1.0,0,0,0,0,fusion32_fpcr_ridge0.03_s0.25:4; fusion_fpcr_ridge0.03_s0.25:3; fusion_fpcr_ridge0.03_s0.5:3
+B_fixed_30s,CO2,5.0,fusion_sym_origgrid,10,0,0.0,10,1.0,0,0,0,0,fusion32_fpcr_ridge0.03_s0.25:4; fusion_fpcr_ridge0.03_s0.25:3; fusion_fpcr_ridge0.03_s0.5:3
+B_fixed_30s,CO2,5.0,inner_cv_selected,10,0,0.0,10,1.0,0,0,0,0,fusion32_fpcr_ridge0.03_s0.25:4; fusion_fpcr_ridge0.03_s0.25:3; fusion_fpcr_ridge0.03_s0.5:3
+B_fixed_30s,CO2,15.0,fusion_sym,10,0,0.0,10,1.0,0,0,0,0,fusion_fpcr_ridge0.03_s0.5:7; fusion32_fpcr_ridge0.03_s0.25:2; fusion_fpcr_ridge0.03_s0.25:1
+B_fixed_30s,CO2,15.0,fusion_sym_origgrid,10,0,0.0,10,1.0,0,0,0,0,fusion_fpcr_ridge0.03_s0.5:7; fusion32_fpcr_ridge0.03_s0.25:2; fusion_fpcr_ridge0.03_s0.25:1
+B_fixed_30s,CO2,15.0,inner_cv_selected,10,0,0.0,10,1.0,0,0,0,0,fusion_fpcr_ridge0.03_s0.5:7; fusion32_fpcr_ridge0.03_s0.25:2; fusion_fpcr_ridge0.03_s0.25:1

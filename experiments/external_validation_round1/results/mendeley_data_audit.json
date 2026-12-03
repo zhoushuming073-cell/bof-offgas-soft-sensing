@@ -1,0 +1,18 @@
+{
+  "source_file": "Indoor Fire Dataset with Distributed Multi-Sensor Nodes_Industrial Hall.csv",
+  "sha256": "b431b611a44e4282510bd53158aaa71512554481433d8f3a90f9475c17134839",
+  "rows": 248502,
+  "columns_count": 23,
+  "columns": ["Date","Sensor_ID","CO2_Room","scenario_label","progress_label","experiment_number","H2_Room","PM05_Room","PM100_Room","PM10_Room","PM25_Room","PM40_Room","PM_Room_Typical_Size","PM_Total_Room","VOC_Room_RAW","Valid_Experiment","fire","nuisance","Temperature_Room","Humidity_Room","CO_Room","anomaly_label","anomaly_scenario"],
+  "sensor_nodes": 9,
+  "sensor_ids": ["sensornode0006","sensornode0007","sensornode0008","sensornode0009","sensornode0010","sensornode0011","sensornode0012","sensornode0013","sensornode0015"],
+  "time_start_utc": "2023-07-10 07:30:27+00:00",
+  "time_end_utc": "2023-07-13 12:43:12+00:00",
+  "median_sampling_interval_seconds_by_sensor": 10.0,
+  "gaps_over_10_5_seconds": 27,
+  "missing_measurement_values": {"CO_Room":0,"CO2_Room":0,"H2_Room":0,"Temperature_Room":0,"Humidity_Room":0},
+  "uv_column_present": false,
+  "co_column_present": true,
+  "co2_column_present": true,
+  "units_documented_in_csv": false
+}
