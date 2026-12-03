@@ -1,0 +1,21 @@
+{
+  "source_file": "Zenodo 火焰光谱数据集.zip",
+  "sha256": "925aa32cdb9ba8af7bef180b1ee0997f9f29e97b9c23a504c19463918c5828ca",
+  "set1_spectra": 3030,
+  "set2_spectra": 3030,
+  "wavelength_channels": 1024,
+  "wavelength_min_nm": 282.375,
+  "wavelength_max_nm": 551.368,
+  "unique_conditions_each_set": 303,
+  "technical_replicates_per_condition": {"set1":[10],"set2":[10]},
+  "condition_grid_identical": true,
+  "target_names_from_author_code": ["CH4_pct","CO2_pct","equivalence_ratio_phi"],
+  "target_min": {"CH4_pct":0.0,"CO2_pct":0.0,"equivalence_ratio_phi":0.77},
+  "target_max": {"CH4_pct":100.0,"CO2_pct":10.0,"equivalence_ratio_phi":1.25},
+  "spectral_counts_min_max": {"set1":[1010,39894],"set2":[1026,42054]},
+  "saturated_65535_pixels": {"set1":0,"set2":0},
+  "zero_pixels": {"set1":0,"set2":0},
+  "independent_time_series_available": false,
+  "oxygen_delivery_available": false,
+  "BOF_offgas_analyzer_available": false
+}

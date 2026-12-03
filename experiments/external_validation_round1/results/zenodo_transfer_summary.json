@@ -1,0 +1,14 @@
+{
+  "selected_components_SET1_CV":{"raw":40,"SNV":20},
+  "external_metrics":[
+    {"model":"PLS_raw_40","n_components_selected_on_SET1":40,"evaluation_unit":"303 condition means; 10 technical replicates averaged","r2_CH4_pct":0.4715334920127381,"r2_CO2_pct":-1.143781094168331,"r2_phi":0.8012531722855368,"mae_CH4_pct":13.009560945249481,"mae_CO2_pct":3.854108008373949,"mae_phi":0.04857647472719921,"rmse_CH4_pct":19.54252509999213,"rmse_CO2_pct":4.997880818049717,"rmse_phi":0.06971094706019011},
+    {"model":"PLS_SNV_20","n_components_selected_on_SET1":20,"evaluation_unit":"303 condition means; 10 technical replicates averaged","r2_CH4_pct":0.9331120954359231,"r2_CO2_pct":0.7680160592434898,"r2_phi":0.9135046074190301,"mae_CH4_pct":4.419501747305327,"mae_CO2_pct":1.0651837447091363,"mae_phi":0.032210284876660854,"rmse_CH4_pct":6.9525759123439705,"rmse_CO2_pct":1.6440864044561736,"rmse_phi":0.0459883012177034}
+  ],
+  "median_spectral_correlation":0.9958919736577447,
+  "median_cosine_similarity":0.9980645413299671,
+  "median_mean_intensity_ratio":0.9942136342092486,
+  "overall_mean_intensity_ratio":0.9815429217726941,
+  "n_conditions":303,
+  "replicates_per_condition":10,
+  "SET2_labels_used_for_selection":false
+}

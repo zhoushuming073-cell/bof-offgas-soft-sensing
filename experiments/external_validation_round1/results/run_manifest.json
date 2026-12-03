@@ -1,0 +1,12 @@
+{
+  "run_date":"2026-12-03","random_seed":20261203,
+  "python":"3.13.5","numpy":"2.3.5","pandas":"2.2.3","scipy":"1.17.0","scikit_learn":"1.8.0","matplotlib":"3.10.8",
+  "inputs":{
+    "mendeley_csv":{"file":"Indoor Fire Dataset with Distributed Multi-Sensor Nodes_Industrial Hall.csv","sha256":"b431b611a44e4282510bd53158aaa71512554481433d8f3a90f9475c17134839"},
+    "zenodo_zip":{"file":"Zenodo 火焰光谱数据集.zip","sha256":"925aa32cdb9ba8af7bef180b1ee0997f9f29e97b9c23a504c19463918c5828ca"}
+  },
+  "mendeley":{"rows":248502,"columns":23,"sensor_nodes":9,"median_interval_seconds":10,"uv_column_present":false,"known_delay_trials":9088,"trials_per_method_per_common_mode_level":568},
+  "zenodo":{"spectra_per_set":3030,"wavelength_channels":1024,"unique_conditions":303,"technical_replicates_per_condition":10,"set2_used_for_hyperparameter_selection":false,"evaluation_unit":"condition means"},
+  "scope":"Both datasets are non-BOF. Mendeley uses artificial known-delay injection into real traces. Zenodo is flame chemiluminescence under acquisition-condition shift. Neither directly validates BOF transport delay, oxygen-coordinate utility, or BOF deployment.",
+  "raw_data_committed_to_github":false
+}

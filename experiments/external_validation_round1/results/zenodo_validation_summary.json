@@ -1,0 +1,12 @@
+{
+  "selected_pls_components_by_SET1_group_cv":{"raw":40,"SNV_per_spectrum":20},
+  "selected_ridge_alpha_by_SET1_group_cv":0.1,
+  "domain_shift_summary":{"median_paired_condition_spectral_pearson":0.9958919736577447,"median_paired_condition_cosine_similarity":0.9980645413299671,"median_SET2_to_SET1_mean_intensity_ratio":0.9942136342092486,"overall_SET2_to_SET1_mean_intensity_ratio":0.9815429217726941},
+  "external_metrics":[
+    {"model":"PLS_raw_40","preprocessing":"raw","r2_CH4_pct":0.4715334920127381,"r2_CO2_pct":-1.143781094168331,"r2_equivalence_ratio_phi":0.8012531722855368,"mae_CH4_pct":13.009560945249481,"mae_CO2_pct":3.854108008373949,"mae_equivalence_ratio_phi":0.04857647472719921},
+    {"model":"PLS_SNV_per_spectrum_20","preprocessing":"SNV_per_spectrum","r2_CH4_pct":0.9331120954359231,"r2_CO2_pct":0.7680160592434898,"r2_equivalence_ratio_phi":0.9135046074190301,"mae_CH4_pct":4.419501747305327,"mae_CO2_pct":1.0651837447091363,"mae_equivalence_ratio_phi":0.032210284876660854},
+    {"model":"SET1_target_mean","r2_CH4_pct":0.0,"r2_CO2_pct":0.0,"r2_equivalence_ratio_phi":0.0},
+    {"model":"Ridge_raw_alpha_0.1","preprocessing":"StandardScaler per wavelength","r2_CH4_pct":0.4922995803755411,"r2_CO2_pct":-1.0467501272785555,"r2_equivalence_ratio_phi":0.7976100193057137,"mae_CH4_pct":12.768689619881254,"mae_CO2_pct":3.780778137862488,"mae_equivalence_ratio_phi":0.05070669878528257}
+  ],
+  "original_matlab_prediction_script_audit":{"target_array_has_3_columns":true,"SecondSetPrediction_uses_sortrows_YVal_column_4":true,"as_written_column_index_is_inconsistent_with_loaded_targets":true,"original_matlab_network_reproduced":false}
+}
