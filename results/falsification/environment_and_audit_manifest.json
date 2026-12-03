@@ -1,0 +1,74 @@
+{
+  "seed": 20261202,
+  "elapsed_seconds": 510.655,
+  "python_version": "3.12.16 (main, Nov 17 2026, 23:02:19) [GCC 13.3.0]",
+  "platform": "Linux-6.18.65-x86_64-with-glibc2.39",
+  "cpu_count": 2,
+  "package_versions": {
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scipy": "1.17.0",
+    "scikit_learn": "1.8.0"
+  },
+  "paths": {
+    "repo_root": "/home/antigravity/zhoushuming073-cell/bof-offgas-soft-sensing",
+    "replay_dir": "/home/antigravity/zhoushuming073-cell/bof-offgas-soft-sensing/data/replay_q3",
+    "raw_dir": "/home/antigravity/zhoushuming073-cell/bof-offgas-soft-sensing/data/replay_q3/raw",
+    "cache_dir": "/home/antigravity/zhoushuming073-cell/bof-offgas-soft-sensing/data/replay_q3/cache",
+    "cache_h1_dir": "/home/antigravity/zhoushuming073-cell/bof-offgas-soft-sensing/data/replay_q3/cache_h1",
+    "lag_windows_h1": "/home/antigravity/zhoushuming073-cell/bof-offgas-soft-sensing/data/replay_q3/q2_lag_windows_h1.csv",
+    "archive_sha256_verified": "True"
+  },
+  "zero_leakage_audit": {
+    "scored_points_per_gas_10heats": 12449,
+    "baseline_h1_repro_max_abs_diff": 2.7533531010703882e-14,
+    "truncated_prefix_total_checks": 140,
+    "truncated_prefix_global_max_abs_diff": 4.973799150320701e-14,
+    "truncated_prefix_by_pipeline": {
+      "exp1_candidates_sym": {
+        "checks": 50,
+        "max_abs_diff": 4.973799150320701e-14
+      },
+      "exp2_spec_only_pref": {
+        "checks": 30,
+        "max_abs_diff": 4.973799150320701e-14
+      },
+      "exp4a_physics_narrow_lines": {
+        "checks": 60,
+        "max_abs_diff": 4.973799150320701e-14
+      }
+    },
+    "q0_startup_values": {
+      "6B03205": 0.0,
+      "6B03206": 0.0,
+      "6B03270": 0.0,
+      "6B03271": 0.0,
+      "6C02057": 0.0,
+      "6C02058": 0.0,
+      "6C02059": 0.0,
+      "6C02060": 0.0,
+      "6C02107": 0.0,
+      "6C02108": 0.0
+    },
+    "full_vs_spec_only_max_r2_diff": 2.220446049250313e-16
+  },
+  "output_csv_files": [
+    "exp1_folds.csv",
+    "exp1_prefix_checks.csv",
+    "exp1_selection_counts.csv",
+    "exp1_summary.csv",
+    "exp2_decomposition_folds.csv",
+    "exp2_decomposition_summary.csv",
+    "exp2_permutation_runs.csv",
+    "exp2_permutation_summary.csv",
+    "exp3_paired_significance.csv",
+    "exp3_subset_folds.csv",
+    "exp3_subset_summary.csv",
+    "exp4_prefix_checks.csv",
+    "exp4a_physics_folds.csv",
+    "exp4a_physics_summary.csv",
+    "exp4b_loso_heats.csv",
+    "exp4b_loso_summary.csv",
+    "prefix_consistency_audit.csv"
+  ]
+}
