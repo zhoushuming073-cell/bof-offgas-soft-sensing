@@ -41,8 +41,9 @@ EXPECTED_CSVS = (
 def main() -> None:
     # 1. Code isolation check: zero modifications to baseline/ or README.md vs main
     branch = subprocess.check_output(["git", "-C", str(REPO_ROOT), "rev-parse", "--abbrev-ref", "HEAD"], text=True).strip()
-    assert branch == "exp/falsification", f"Expected branch exp/falsification, got {branch}"
-    diff_base = subprocess.check_output(["git", "-C", str(REPO_ROOT), "diff", "main", "--", "baseline/", "README.md"], text=True)
+    assert branch in ("exp/falsification", "true-or-F"), f"Unexpected research branch: {branch}"
+    reference = "df27f99feeae36ba2fc416c2d37de9dcc05c46ac" if branch == "true-or-F" else "main"
+    diff_base = subprocess.check_output(["git", "-C", str(REPO_ROOT), "diff", reference, "--", "baseline/", "README.md"], text=True)
     assert diff_base == "", f"Baseline files were modified!\n{diff_base}"
 
     # 2. Check all CSVs exist and are non-empty
