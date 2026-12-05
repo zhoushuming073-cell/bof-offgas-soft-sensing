@@ -96,22 +96,60 @@ def solve_game(p, costs, pi_minus_max, q0):
         2 * (1 - pi_minus_max) ** 2 * S_R ** 2 / (D ** 2 * delta ** 2)
     )
     exact_kl = np.array([kl(p[j], p_star[j]) for j in range(3)])
+    p_t_star, p_m_star, p_p_star = map(float, p_star)
+    d_star = p_p_star - p_m_star
+    bracketed_lf = bool(
+        d_star > 0 and p_m_star <= p_t_star <= p_p_star
+    )
+    # At the half-space boundary R*=r0, the rectangle upper corner
+    # (pi_-,pi_+)=(pi_minus_max,1) is feasible iff these weak inequalities hold.
+    corner_feasible_lf = bool(
+        bracketed_lf
+        and d_star <= 1 - pi_minus_max + 1e-9
+        and p_m_star >= pi_minus_max * p_p_star - 1e-9
+    )
+    if corner_feasible_lf:
+        kappa_lf = d_star / (1 - pi_minus_max)
+        f_lf = p_m_star - kappa_lf * pi_minus_max
+        q_lf = (p_t_star - f_lf) / kappa_lf
+        lf_corner_witness = {
+            "q": float(q_lf),
+            "pi_minus": float(pi_minus_max),
+            "pi_plus": 1.0,
+            "f": float(f_lf),
+            "s": float(p_p_star),
+            "kappa": float(kappa_lf),
+        }
+    else:
+        lf_corner_witness = None
+
     return {
         "D": D,
         "R": R,
-        "q_upper": q_u,
+        "q_upper_rectangle_outer_bound": q_u,
         "q0": q0,
-        "margin": delta,
+        "margin_from_outer_bound": delta,
         "r0": r0,
         "false_safe_halfspace_coefficients": a.tolist(),
-        "characteristic_rate_D_star": t_star,
-        "exact_cost_coefficient_1_over_D_star": 1 / t_star,
+        "simple_halfspace_rate": t_star,
+        "simple_halfspace_cost_coefficient": 1 / t_star,
         "least_favourable_alternative": p_star.tolist(),
         "least_favourable_boundary_residual": float(a @ p_star),
+        "least_favourable_bracketed": bracketed_lf,
+        "upper_corner_feasible_at_least_favourable_point": corner_feasible_lf,
+        "least_favourable_null_witness": lf_corner_witness,
+        "simple_root_is_exact_global_rate": corner_feasible_lf,
+        "global_rate_interpretation": (
+            "Exact global characteristic rate: the half-space minimizer is feasible "
+            "under the bounded-purity null."
+            if corner_feasible_lf else
+            "Only a lower bound from an outer half-space: the least-favourable point "
+            "does not belong to the bounded-purity null. Use the global polytope solver."
+        ),
         "kl_by_stream": exact_kl.tolist(),
         "kl_per_cost_by_stream": (exact_kl / costs).tolist(),
-        "optimal_cost_fractions_w": w.tolist(),
-        "sample_count_fractions": count_shares.tolist(),
+        "optimal_cost_fractions_w_for_halfspace": w.tolist(),
+        "sample_count_fractions_for_halfspace": count_shares.tolist(),
         "local_quadratic_cost_using_r0": cost_quad_r0,
         "local_quadratic_cost_using_R": cost_quad_R,
         "relative_gap_local_r0": float(cost_quad_r0 / (1 / t_star) - 1),
@@ -119,7 +157,6 @@ def solve_game(p, costs, pi_minus_max, q0):
         "all_three_constraints_active": bool(
             np.max(np.abs(exact_kl / costs - t_star)) < 1e-8
         ),
-        "bracketed_least_favourable_point": bool(p_star[2] > p_star[1]),
     }
 
 
