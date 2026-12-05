@@ -108,7 +108,11 @@ where q is a probability distribution on the finite powerset of coordinates and 
 
 **What is not covered exactly:** Xing's hypotheses are simple and finite. The selected subset is chosen before the current vector is observed. The current target policy may inspect X first and then decide whether to acquire G, and the false set is continuous and composite. Separate positive/negative anchor populations are not literally coordinates of the original target vector.
 
-**Novelty consequence:** the max–min KL/cost allocation and its sequential lower-bound logic are not new. The nested conditional action and anchor-population semantics are model differences, not by themselves a new information-theoretic principle.
+**Finite-action product-vector embedding.** More strongly, any finite family of independent experiment controls \(P_i^u\), with additive costs \(c_u\), can be embedded algebraically into Xing's subset-sampling model. Form a product vector \(Z=(Y^1,\ldots,Y^K)\), with independent coordinate \(Y^u\sim P_i^u\) under simple hypothesis i, and assign subset cost \(C(B)=\sum_{u\in B}c_u\). Then
+\[
+D(P_i^B\Vert P_j^B)=\sum_{u\in B}D(P_i^u\Vert P_j^u).
+\]
+For a subset distribution q, expected cost and information depend only on coordinate inclusion probabilities \(\pi_u=q\{B:u\in B\}\). After rescaling the \(\pi_u\)'s to lie in [0,1], the same information-cost ratio is obtained. Therefore the finite-action coefficient for independent target-policy/anchor experiments is not new even if the operational sampling architecture differs. This embedding still requires **finite simple hypotheses**, independent experiment coordinates and additive costs; it does not turn a continuous composite null into Xing's original theorem.
 
 ### Proposed procedure
 
@@ -171,7 +175,16 @@ The policy uses generalized likelihood ratios between composite hypothesis sets,
 
 **Mapping:** Stage 14's high-power first-order attainability is not a first composite-controlled-sensing asymptotic optimality theorem. Its pilot/e-process construction is a different proof strategy, not automatically a new optimality result.
 
-### Exact partial embedding of the latent-risk model
+### Exact Stage 16 submodel embedding
+
+In the one-stratum Stage 16 model, let the observable parameter vector be \(\vartheta=(h,f,s)\), with controls \(u\in\{T,-,+\}\) observing Bernoulli parameters h, f and s, respectively. Each control is a one-parameter Bernoulli exponential family. For \(s>f\),
+\[
+q=\frac{h-f}{s-f}\le q_0
+\iff h-(1-q_0)f-q_0s\le0.
+\]
+The safe and unsafe parameter regions are therefore separated convex half-spaces (intersected with the physical interior constraints). With finite controls and unit observation costs, this is a direct special case of Deshmukh et al.'s composite controlled-sensing model. Their results already cover the corresponding lower bound, optimal control proportions, correctness and first-order asymptotic attainability. The Stage 16 Schur-complement calculation is a local explicit evaluation of that model, not a new composite-testing principle. Their paper does not itself establish the arbitrary non-uniform-cost theorem.
+
+### Exact partial embedding of the stratified latent-risk model
 
 For known stratum probabilities \(p_j\), equation (2) shows that the safe and unsafe parameter regions in \((h_1,\ldots,h_K,f,s)\) are affine half-spaces, intersected with the physical constraints \(0<f<h_j<s<1\). The observations from separately sampled stratum-j reference measurements and positive/negative anchors are Bernoulli, hence single-parameter exponential-family observations.
 
