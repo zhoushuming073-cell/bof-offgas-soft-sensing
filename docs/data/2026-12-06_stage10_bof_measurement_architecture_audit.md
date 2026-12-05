@@ -71,11 +71,11 @@ This requires held-out heats and leakage-safe prediction generation. It cannot b
 
 | Scheme | What the current files support | Missing condition |
 |---|---|---|
-| Separate C / V / D | Spectrum and CO/CO2/O2 columns are row-aligned in the exported table | No V; no validated C measurement equation; no proof of synchronized acquisition |
-| CO risk label also audits | Spectrum and CO target share a row; D can be computed after frozen predictions | No independently observed V flag aligned to the same heat/time |
-| One C/V/D bundle | The table contains several co-listed fields | It does not contain the required structural flag or validated calibration reference, and row co-location is not proof of simultaneous physical acquisition |
+| Separate C / V / D | C, spectrum and CO/CO2/O2 fields exist as separate or derived streams | Separate unpaired C/V/D streams cannot validate the V-D dependence; C is not yet defined by a validated measurement equation |
+| CO risk label also audits | A narrow V_sat flag can be computed from each spectrum row, and D can be computed from the CO label after frozen predictions; they are co-indexed by heat/sequence | Physical synchronization is unverified; this only audits ADC saturation, not general structural failure; a separate valid C calibration stream is still needed |
+| One C/V/D bundle | Spectrum, process variables and gas labels are co-listed by row | No validated same-scale C reference is present; row co-location alone does not prove one physical acquisition bundle |
 
-Therefore the current BOF data cannot yet identify the full three-channel acquisition architecture. They can support a heat-held-out spectral prediction study for CO (and potentially CO2), subject to leakage and cluster-size limitations. They cannot validate the Stage 9 structural-audit guarantee as currently defined.
+Therefore the current BOF data cannot yet identify the full three-channel C/V/D acquisition architecture. They may support Scheme II for the narrowly defined ADC-saturation flag V_sat paired with D, conditional on validating the sequence-to-time alignment and using held-out heat predictions. They do not support the broader structural-audit guarantee or a full CVD bundle until a same-scale calibration reference C and physical acquisition timing are documented.
 
 ## 6. Other uploaded datasets
 
@@ -85,10 +85,11 @@ The Zenodo flame archive contains flame spectra and associated experiment files,
 
 ## 7. Consequences for the joint-information model
 
-1. Retain the general action-level KL formulation, but do not instantiate C or V from the current BOF columns by naming convenience.
-2. A valid Scheme II requires an independently adjudicated V flag paired with the same heat/time unit as the CO label. Otherwise the conditional mean E[D|V=0] is not observed.
-3. Scheme III requires an actual acquisition workflow returning the validated calibration reference, V flag and risk label from the same experimental unit. A spreadsheet row alone does not prove this.
-4. If no V label can be obtained, narrow the scientific objective to sign-only or risk-only transfer certification. Do not claim structural-validity certification.
+1. Retain the general action-level KL formulation. The only directly observable candidate V is V_sat, an exact ADC-censoring flag; it supports a narrow saturation-conditioned question, not a generic transfer-failure claim.
+2. Scheme II can pair V_sat with D on the same heat/sequence row once frozen predictors are evaluated against the CO label. This pairing is still conditional on the unresolved physical timebase and acquisition synchronization.
+3. C remains unidentified. Neither CO2 nor cumulative oxygen consumption can be renamed as a same-scale calibration reference without a validated measurement equation and unit conversion.
+4. Scheme III requires an actual acquisition workflow returning C, V and the CO risk label from the same experimental unit. A spreadsheet row alone does not prove this.
+5. If saturation is too sparse or not the scientifically relevant violation, narrow the objective to sign-only/risk-only certification or obtain a separately adjudicated structural flag. Do not claim broad structural-validity certification.
 5. For predictive experiments, split by whole heat, use nested tuning within training heats, and report heat-level uncertainty. Do not use random row splits as the primary generalization estimate.
 6. Obtain units, timestamps, analyzer identity, optical instrument identity, heat/campaign metadata, gas-sampling lag and synchronization protocol before estimating action costs or cross-group transfer.
 
