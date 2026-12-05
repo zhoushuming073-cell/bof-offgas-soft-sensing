@@ -1,0 +1,256 @@
+{
+  "status": "numerical global-game approximation; synthetic only; no BOF validation; no formal interval global-optimality certificate",
+  "model": {
+    "theta": [
+      0.3,
+      0.1,
+      0.9,
+      0.05,
+      0.9
+    ],
+    "q0": 0.32,
+    "purity_bounds": {
+      "pi_minus": [
+        0,
+        0.1
+      ],
+      "pi_plus": [
+        0.85,
+        1
+      ]
+    },
+    "action_order": [
+      "target_proxy",
+      "negative_proxy",
+      "positive_proxy",
+      "negative_paired_VG",
+      "positive_paired_VG"
+    ],
+    "costs": [
+      0.3,
+      0.2,
+      0.2,
+      2,
+      2
+    ],
+    "design_weight_convention": "Expenditure shares omega sum to one; sample shares are proportional to omega_a/c_a."
+  },
+  "full_five_action_game": {
+    "gamma_estimate": 0.00036635553191567515,
+    "characteristic_cost_coefficient": 2729.588918095475,
+    "restricted_game_lp_value": 0.00036635632064793835,
+    "best_response_value": 0.00036635553191567515,
+    "exchange_residual": 7.887361378714104e-10,
+    "least_favourable_alternative": [
+      0.32,
+      0.09147278,
+      0.89014705,
+      0.05554411,
+      0.90631276
+    ],
+    "expenditure_shares": [
+      0.44094816,
+      0.09950744,
+      0.04441942,
+      0.26685815,
+      0.14826683
+    ],
+    "sample_count_shares": [
+      0.61318836,
+      0.20756456,
+      0.09265534,
+      0.05566447,
+      0.03092727
+    ],
+    "action_KL": [
+      0.000109975534,
+      0.0000732843511,
+      0.0000731663623,
+      0.000732636262,
+      0.000731705042
+    ],
+    "action_KL_per_cost": [
+      0.00036659,
+      0.00036642,
+      0.00036583,
+      0.00036632,
+      0.00036585
+    ],
+    "multi_start_DE_verification": {
+      "seeds": [
+        20261206,
+        20261207,
+        20261208,
+        20261209,
+        20261210
+      ],
+      "best_response_values": [
+        0.00036635553191567515,
+        0.0003663555319221699,
+        0.0003663555319188731,
+        0.0003663555319170778,
+        0.00036635553191820047
+      ],
+      "conclusion": "All five runs converged to the same objective to numerical precision."
+    },
+    "local_Fisher_comparison": {
+      "local_information_per_cost": 1.8461468620735522,
+      "margin": 0.02,
+      "local_quadratic_cost_coefficient": 2708.343579114886,
+      "global_cost_coefficient": 2729.588918095475,
+      "relative_difference": 0.0078433
+    },
+    "numerical_caveat": "The restricted-game LP and best-response residual is an exchange diagnostic. Differential evolution and multistart L-BFGS-B do not certify the global inner minimum."
+  },
+  "action_ablations": {
+    "no_negative_paired": {
+      "available_actions": [
+        "target_proxy",
+        "negative_proxy",
+        "positive_proxy",
+        "positive_paired_VG"
+      ],
+      "gamma_estimate": 0.00009975952007712827,
+      "restricted_game_lp_value": 0.00009978710160621672,
+      "exchange_residual": 2.7581529088452025e-8,
+      "characteristic_cost_coefficient": 10024.105962286687,
+      "expenditure_shares": [
+        0.23935724797252989,
+        0,
+        0.013832752130078103,
+        0.7468100001522533
+      ],
+      "sample_count_shares": [
+        0.6432123566467309,
+        0,
+        0.055758059376911424,
+        0.301029585003671
+      ]
+    },
+    "no_positive_paired": {
+      "available_actions": [
+        "target_proxy",
+        "negative_proxy",
+        "positive_proxy",
+        "negative_paired_VG"
+      ],
+      "gamma_estimate": 0.00013815883836308012,
+      "restricted_game_lp_value": 0.00013818592900870038,
+      "exchange_residual": 2.7090645620260175e-8,
+      "characteristic_cost_coefficient": 7238.045801832884,
+      "expenditure_shares": [
+        0.2600976002607878,
+        0.058651184046149676,
+        0,
+        0.6812512156930626
+      ],
+      "sample_count_shares": [
+        0.57765826643489,
+        0.19539016084624916,
+        0,
+        0.22695157271886082
+      ]
+    },
+    "proxy_only": {
+      "gamma_exactly": 0,
+      "characteristic_cost_coefficient": "infinite",
+      "reason": "Stage 20 provides a safe/unsafe parameter pair with identical target, negative-anchor and positive-anchor proxy rates."
+    },
+    "cost_reduction_from_using_both_pairs": {
+      "versus_no_negative_paired": 0.7276975195229476,
+      "versus_no_positive_paired": 0.6228831658671925
+    }
+  },
+  "separate_anchor_necessity": {
+    "q0": 0.32,
+    "original_purity_bounds": {
+      "pi_minus": [
+        0,
+        0.1
+      ],
+      "pi_plus": [
+        0.85,
+        1
+      ]
+    },
+    "positive_paired_action_necessary": {
+      "safe_parameter": [
+        0.3,
+        0.1,
+        0.9,
+        0,
+        0.9
+      ],
+      "unsafe_parameter": [
+        0.32,
+        0.1,
+        0.85,
+        0,
+        0.96
+      ],
+      "safe_proxy_rates": [
+        0.34,
+        0.1,
+        0.82
+      ],
+      "unsafe_proxy_rates": [
+        0.34,
+        0.1,
+        0.82
+      ],
+      "negative_paired_KL": 0,
+      "positive_paired_KL": 0.043350859644225,
+      "count_lower_bound_coefficient": 23.067593312032866,
+      "cost_lower_bound_coefficient_if_cost_2": 46.13518662406573
+    },
+    "negative_paired_action_necessary": {
+      "safe_parameter": [
+        0.3,
+        0.1,
+        0.9,
+        0.05,
+        1
+      ],
+      "unsafe_parameter": [
+        0.32,
+        0.07647058823529412,
+        0.9,
+        0.07714285714285714,
+        1
+      ],
+      "safe_proxy_rates": [
+        0.34,
+        0.14,
+        0.9
+      ],
+      "unsafe_proxy_rates": [
+        0.34,
+        0.14,
+        0.9
+      ],
+      "negative_paired_KL": 0.009275698720070015,
+      "positive_paired_KL": 0,
+      "count_lower_bound_coefficient": 107.80858997029303,
+      "cost_lower_bound_coefficient_if_cost_2": 215.61717994058606
+    },
+    "lower_bound": "E_thetaS[N_a] * KL(P_thetaS^a || P_thetaU^a) >= kl(1-beta, alpha)"
+  },
+  "joint_sufficiency": {
+    "negative_paired_action": "Identifies pi_minus from the V marginal and f from G|V=0; P(V=0) >= 0.90.",
+    "positive_paired_action": "Identifies pi_plus from the V marginal and s from G|V=1; P(V=1) >= 0.85.",
+    "target_proxy": "Identifies q=(p_T-f)/(s-f) because s>f.",
+    "conclusion": "Target proxy plus both paired anchor actions identify the full latent parameter over the stated purity rectangle, including pi_minus=0 and pi_plus=1. This gives positive Gamma at every fixed safe theta with s>f when these three actions have positive design weights.",
+    "caveat": "No uniform positive lower bound over the whole open parameter space as q approaches q0 or s-f approaches zero."
+  },
+  "prior_art": {
+    "degenne_serre": "Theorem 6.9 gives inf expected observations for level-delta tests as (1+o(1))*log(1/delta)/D_star when 0<D_star<infinity. Theorem 4.5 reduces the bipolar rate to KL_inf on finite alphabets. Theorem 6.10 and Corollary 6.13 provide instance-adaptive existence for dominated models, but the dominated-model expert construction is not explicit.",
+    "scale": "Theorems 5.2 and 5.3 establish finite-sample feasibility and first-order cost optimality for simple hypotheses with a fixed pool and report-contingent AI-to-human escalation. Theorems 6.1 and 6.3 handle pilot-calibrated unknown AI channels.",
+    "novelty_boundary": "No claim of a new general sequential-testing or generic selective-adjudication theorem. Candidate increment is the bounded-purity two-anchor geometry and endpoint-dependent calibration necessity."
+  },
+  "scope": [
+    "All rates and parameters are synthetic and are not estimates from BOF data.",
+    "Numerical global optimization is strongly cross-checked but not formally certified.",
+    "Theorem 6.9 is one-sided; it does not itself provide a finite-sample two-sided alpha/beta procedure uniformly over the safe composite set.",
+    "No robustness to heat-level dependence or channel drift has been established."
+  ]
+}
