@@ -366,7 +366,63 @@ For the smooth, dominated Stage 14 model, the bipolar rate \(D^*\) should be com
 
 ---
 
-## 7. Continuous actions are a limit of finite-action designs
+## 7. Closest partial-identification sequential prior: Skiredj et al. (2026)
+
+**Reference:** A. Skiredj, A. Skiredj & A. El Fallah Seghrouchni, “Sequential Certification of Partially Identified Product Targets: Information Limits and Adaptive Sampling,” arXiv:2611.07567v1, submitted 2026-11-05. [Full manuscript](https://arxiv.org/html/2611.07567v1). This is a preprint.
+
+### Model assumptions
+
+- There are finitely many independent Bernoulli ticket streams \(\theta_j\in(0,1)\).
+- Querying ticket j costs \(c_j>0\); queries can be adaptive.
+- A scalar target is only partially identified because an unobserved terminal gate cannot be queried.
+- The observable parameter \(\theta\) determines an identified interval and a set \(A_\theta\) of acceptable numerical answers.
+- A procedure must be globally honest over all observable parameters and all compatible hidden-gate values; if no acceptable answer exists, honest finite termination is impossible.
+- Efficiency is studied at fixed strictly feasible interior points as \(\delta\downarrow0\), with positive known costs.
+
+### Proposition 2.1 — exact observable fiber
+
+The paper derives the exact interval of target values compatible with the observable Bernoulli ticket means and an unobserved gate. It then derives the set of answers accurate for every point in that interval. This is the same logical separation required by the bounded-purity model: first compute the population identified set; only then address sampling uncertainty.
+
+### Theorem 3.1 — complete characteristic-cost result
+
+For its product/gate model, the optimal high-confidence expected cost satisfies
+\[
+\lim_{\delta\downarrow0}
+\frac{B^*(\theta;\varepsilon,\delta)}{\log(1/\delta)}
+=\frac1{D^*(\theta)},
+\]
+where \(D^*\) is an answer-and-allocation information game over acceptable answers, cost fractions, and observable alternatives that make the selected answer invalid. The theorem includes an independent-pilot attaining construction that is globally honest.
+
+The theorem is proved for the paper's particular product/gate geometry; it is not automatically a theorem for every partially identified functional. Nevertheless, the finite-ticket information game, answer-dependent bad sets, change-of-measure lower bound, and pilot/confirmation architecture are directly relevant to the Stage 20 bounded-purity candidate.
+
+### Theorem 10.4 — precision-aware pilot and joint limits
+
+The paper also gives a charged, precision-aware pilot and checkpoint certification procedure for joint confidence/precision regimes near product cancellation. It explicitly controls expected cost, including unsuccessful pilots. This further rules out generic claims that a pilot-cost-aware sequential design for a partially identified target is new.
+
+### Mapping to the bounded-purity candidate
+
+The Stage 20 observable vector is
+\[
+\vartheta=(p_T,p_-,p_+),
+\]
+with three independent Bernoulli streams and costs \((c_T,c_-,c_+)\). The sharp identified set is \(Q(\vartheta)=[q_L(\vartheta),q_U(\vartheta)]\), where the endpoints are the two LP value functions in Stage 20.
+
+Define acceptable answers
+\[
+A_\vartheta=
+\begin{cases}
+\{\mathrm{SAFE}\},&q_U(\vartheta)<q_0,\\
+\{\mathrm{UNSAFE}\},&q_L(\vartheta)>q_0,\\
+\varnothing,&q_L(\vartheta)\le q_0\le q_U(\vartheta).
+\end{cases}
+\]
+This turns the bounded-purity problem into a three-ticket, partially identified, answer-dependent sequential certification problem. The exact geometry differs from the product target in Skiredj et al., but the high-confidence information-game framework is close enough that a new general theorem of the same form would be difficult to defend. A direct application requires checking continuity of the LP value functions, strict feasibility, and the geometry of the answer-specific bad sets, especially at active-set switches.
+
+**Novelty consequence:** sequential certification of a partially identified scalar target with independent priced Bernoulli streams, a characteristic information game, and a charged pilot is already an explicit 2026 preprint contribution. The Stage 20 model may provide a new application-specific identified set and a computable three-ticket information game, but not a new general sequential-certification principle.
+
+---
+
+## 8. Continuous actions are a limit of finite-action designs
 
 The remaining formal difference from the finite-arm literature is that \(\mathcal R\) is uncountable. This alone is unlikely to be a strong novelty claim.
 
@@ -412,7 +468,7 @@ This proposition shows that the continuous-action **design coefficient** is the 
 
 ---
 
-## 8. Theorem-by-theorem novelty audit of Stage 14
+## 9. Theorem-by-theorem novelty audit of Stage 14
 
 | Stage 14 result | Existing overlap | Novelty verdict |
 |---|---|---|
@@ -437,7 +493,7 @@ The existing papers do not present this exact industrial acquisition architectur
 
 ---
 
-## 9. Research decision: stop stacking generic theorems and change the question
+## 10. Research decision: stop stacking generic theorems and change the question
 
 ### Claims to retire
 
