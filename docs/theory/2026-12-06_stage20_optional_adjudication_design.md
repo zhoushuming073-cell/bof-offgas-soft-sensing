@@ -363,9 +363,11 @@ Thus a design that is uniformly informative over the full endpoint-purity parame
 
 The generic five-action Fisher design is standard. The potential contribution is the **identification-regime-dependent calibration requirement**: proxy-only evidence is sufficient when the Stage 19 identified set lies entirely on one side of the threshold, impossible when it crosses, and costly paired adjudication becomes necessary to leave the crossing regime. The O(log(1/alpha)) lower bound formalizes why this is not merely a pilot-estimation problem.
 
-The next proof gate is to compute the model-specific \(\Gamma(\vartheta)\), characterize its least-favourable paired-calibration alternatives, and verify the finite-arm composite-null theorem's conditions. Do not develop a new generic sequential-optimality theorem. Only after this calculation should we decide whether the endpoint-purity necessity result is sufficiently distinct from SCALE and latent-class validation design.
+Stage 22 now supplies a numerical five-action saddle candidate and the exact paired-action KL chain-rule decomposition. It also shows why the proxy-only minimax shortcut cannot be reused: the shared-channel five-action alternative family is nonconvex in joint action-law space. The candidate equalizes all five cost-normalized KL divergences, but differential evolution and multistart SLSQP do not certify the global inner minimum. See [Stage 22 theory](2026-12-06_stage22_five_action_global_game.md), [solver](../../scripts/stage22_five_action_game.py), and [results](../../results/stage22_five_action_game/summary.json).
 
-**Decision:** continue to the global composite-null and sequential-attainability proof. No SCI Q2 readiness claim. No BOF empirical validation.
+The next proof gate is now a global lower bound or analytic saddle proof for this nonconvex five-action game, followed by sensitivity analysis over purity bounds and costs. Do not develop a new generic sequential-optimality theorem. The endpoint-purity necessity result must still be distinguished from SCALE and latent-class validation design.
+
+**Decision:** continue only as a model-specific candidate pending global certification and an operational BOF sampling protocol. No SCI Q2 readiness claim. No BOF empirical validation.
 
 ## References
 
