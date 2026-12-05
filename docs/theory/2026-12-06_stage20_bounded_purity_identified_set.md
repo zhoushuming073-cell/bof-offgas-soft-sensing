@@ -138,7 +138,7 @@ The simple endpoints in (20.1) correspond to the two purity corners
 \[
 (0,\underline\pi_+),\qquad(\bar\pi_-,1).
 \]
-They are sharp exactly when these corners are feasible in the closure \(\mathcal F\). If either violates (20.5), (20.6) or (20.7), the corresponding endpoint must move to another vertex of the feasible polygon.
+For \(0<R<1\), both corresponding corners must be feasible in the closure \(\mathcal F\) for the two simple endpoints to be sharp. If either violates (20.5), (20.6) or (20.7), the corresponding endpoint moves to another vertex of the feasible polygon. At the degenerate cases \(R=0\) or \(R=1\), one coordinate drops out of q, so corner feasibility is sufficient but not necessary; solve the LP directly.
 
 The simple interval remains an outer bound because \(\mathcal F\) is a subset of the purity rectangle. It cannot understate the identified set, but it can be too conservative and falsely label an identifiable safe case as “not certifiable.”
 
