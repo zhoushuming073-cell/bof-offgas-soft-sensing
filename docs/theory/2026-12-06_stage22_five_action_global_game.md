@@ -177,9 +177,21 @@ D_a/c_a=0.00227293613.
 \]
 The KKT residual is \(1.53\times10^{-11}\). The numerical inner optimizer returns the same objective from 21 successful deterministic starts. These checks support a saddle candidate; they do not rule out a remote, lower nonconvex minimum.
 
-The candidate cost coefficient is 439.95957 per unit \(\log(1/\alpha)\). The Stage 20 local Fisher design gives 433.33497 from the quadratic approximation and 447.90611 from its fixed-allocation nonlinear profile-KL check. The numerical candidate improves the latter by about 1.77%, while remaining about 1.53% above the local quadratic coefficient. This is a finite-margin design comparison, not a universal efficiency claim.
+A preliminary interval branch-and-bound calculation was then run for the fixed candidate expenditure shares. After 500,000 expanded boxes, its interval relaxation gives
+\[
+0.00194131895\leq
+\inf_{\vartheta'\in\Theta_0}J(\widehat w,\vartheta')
+\leq0.00227293613.
+\]
+Since \(\Gamma\geq\inf_{\vartheta'}J(\widehat w,\vartheta')\), while the feasible equalizing alternative gives \(\Gamma\leq0.00227293613\), the resulting preliminary range is
+\[
+\boxed{0.00194131895\leq\Gamma\leq0.00227293613,}
+\]
+or a characteristic-cost interval of approximately \([439.96,515.11]\). The interval lower-bound logic uses independent enclosures of the Bernoulli KL terms over each parameter box. The current implementation uses floating-point arithmetic without formally verified directed rounding, and the gap remains material; it is a useful global lower-bound prototype, not a formal certificate.
 
-**Interpretation of the numerical status:** because \(\widehat\vartheta'\) is a feasible unsafe alternative and equalizes all five normalized divergences, it gives an upper bound \(\Gamma\le0.00227293613\). The inner numerical search is not a certified lower bound. Therefore 439.95957 is a candidate characteristic-cost coefficient, not yet a proved exact coefficient.
+The Stage 20 local Fisher design gives 433.33497 from the quadratic approximation and 447.90611 from its fixed-allocation nonlinear profile-KL check. The numerical saddle candidate improves the latter by about 1.77%, while remaining about 1.53% above the local quadratic coefficient. This is a finite-margin design comparison, not a universal efficiency claim.
+
+**Interpretation of the numerical status:** 439.95957 is the lower endpoint of the current characteristic-cost interval, not a proved exact coefficient. The next step is to tighten and formally verify the interval lower bound or derive an analytic global saddle proof.
 
 Reproducible code and output are in:
 - scripts/stage22_five_action_game.py
