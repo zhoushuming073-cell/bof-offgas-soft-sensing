@@ -311,6 +311,10 @@ Koning & van Meer show that a fixed-horizon valid test can be converted into an 
 
 Their result does not solve the expected-cost-optimal adaptive allocation problem. A distinct contribution would need to establish the sharp cost frontier and attain it under the bounded-purity identified-set geometry, not merely wrap a fixed-horizon test in an anytime-valid process.
 
+### Ham et al. (2026), SCALE: selective scoring and sequential escalation
+
+SCALE is the closest direct prior for nested follow-up. It already derives a transcript-KL decomposition, a report-dependent residual-information frontier, a cost lower bound, finite-sample feasibility, first-order optimality, and a pilot-calibrated extension that explicitly charges the paired pilot cost. Its exact human label and two simple prevalence hypotheses differ from the bounded-purity model, but it rules out novelty claims based only on conditional verification, report-dependent escalation, pilot calibration, or generic sequential cost optimality. The residual candidate is the partially identified reference channel and the composite decision boundary, not the nested action structure itself. [SCALE manuscript](https://arxiv.org/html/2609.28859v1).
+
 ### Degenne & Serré (2026 preprint) and controlled sensing
 
 For a finite set of acquisition actions, Degenne & Serré's composite-null finite-arm testing result is directly relevant; Nitinawarat–Veeravalli provide precedent for non-uniform control costs in finite controlled Markov models. The continuous-action extension and the specific feasible-purity geometry remain to be assessed, but generic sequential information allocation is not a novelty claim.
