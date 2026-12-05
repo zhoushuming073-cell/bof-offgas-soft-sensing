@@ -393,32 +393,34 @@ q=(1-R)\pi_-+R\pi_+.
 
 ### First exact identification calculation
 
-Under the stated purity intervals, and provided the resulting f and \(\kappa\) remain in the interior parameter domain, the sharp prevalence interval is
+The algebraic identity gives the outer interval
 \[
-\boxed{
-q\in
 \left[
 R\underline\pi_+,\;
 (1-R)\bar\pi_-+R
-\right].
-}
-\tag{18.3}
+\right],
 \]
-Its width is
-\[
-\bar\pi_-(1-R)+(1-\underline\pi_+)R.
-\]
-The upper endpoint relevant to a safety certificate is
-\[
-q_U(R)=\bar\pi_-+(1-\bar\pi_-)R.
-\]
+but this interval is sharp only if the two endpoint purity pairs \((0,\underline\pi_+)\) and \((\bar\pi_-,1)\) also satisfy the probability constraints \(0\le f<s\le1\). The constraints are not automatic.
 
-This gives an infinite-sample decision boundary:
-- if \(q_U(R)<q_0\), safety is identifiable from the proxy streams under the maintained assumptions;
-- if \(q_L(R)<q_0<q_U(R)\), the identified set crosses the safety threshold. No amount of additional proxy-only sampling can uniformly certify safety, because safe and unsafe latent configurations generate the same observable rates;
-- if \(q_L(R)>q_0\), the target is uniformly on the unsafe side.
+For an arbitrary observed triple, reconstruct
+\[
+\kappa=\frac{p_+-p_-}{\pi_+-\pi_-},\quad
+f=p_--\kappa\pi_-,\quad s=f+\kappa.
+\]
+The feasible purity pairs must satisfy the purity rectangle and
+\[
+\pi_+-\pi_-\ge D,\quad
+p_-(\pi_+-\pi_-)-D\pi_-\ge0,\quad
+(1-p_-)(\pi_+-\pi_-)-D(1-\pi_-)\ge0,
+\]
+where \(D=p_+-p_-\). These are linear inequalities in \((\pi_-,\pi_+)\). The sharp identified interval is therefore obtained by minimizing and maximizing \((1-R)\pi_-+R\pi_+\) over the resulting feasible polygon. If the simple endpoint corners are feasible, the closed form above applies; otherwise solve the two-dimensional LP. See [Stage 20's exact derivation and counterexamples](2026-12-06_stage20_bounded_purity_identified_set.md).
 
-This is a partial-identification boundary, not a finite-sample power statement.
+The population decision boundary must use the feasibility-corrected \(q_L,q_U\):
+- if \(q_U<q_0\), safety is identified under the maintained assumptions;
+- if \(q_L<q_0<q_U\), the identified set crosses the threshold, so no amount of proxy-only sampling can uniformly certify safety;
+- if \(q_L>q_0\), the target is uniformly on the unsafe side.
+
+This is a population-identification boundary, not a finite-sample power statement.
 
 ### Local proxy-only sampling-cost calculation
 
@@ -447,7 +449,7 @@ A_+=R^2p_+(1-p_+),
 \[
 S_R=\sqrt{A_Tc_T}+\sqrt{A_-c_-}+\sqrt{A_+c_+}.
 \]
-For a true upper-bound margin \(\delta=q_0-q_U(R)>0\), the local information calculation suggests the proxy-only cost coefficient
+If the upper rectangle corner is feasible and remains the active LP vertex, then for a true upper-bound margin \(\delta=q_0-q_U>0\), the local information calculation suggests the proxy-only cost coefficient
 \[
 \boxed{
 B^*_{\rm proxy}
@@ -462,7 +464,7 @@ Since \(D=\kappa(\pi_+-\pi_-)\), the weak-identification penalty scales as
 \[
 \{\kappa(\pi_+-\pi_-)\}^{-2}\delta^{-2}.
 \]
-Equation (18.4) is a local candidate lower-bound/attainability coefficient; it still requires a formal sequential proof and uniformity conditions.
+Equation (18.4) is only a local candidate coefficient for that active-set region. If another LP vertex is active, differentiate the corresponding LP value function instead. It still requires a formal sequential proof and uniformity conditions.
 
 ### Research questions and required theorems
 
