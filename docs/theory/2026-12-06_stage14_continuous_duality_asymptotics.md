@@ -482,14 +482,24 @@ For the target-reference branch, the dual multiplier \(\mu_C\) solves
 \[
 \int_0^1[\mu_C b_C(u,0.2)-c_G(u)]_+du=c_0.
 \]
-The ratio \(b_C(u,0.2)/c_G(u)\) is strictly increasing on [0,1], so the active region is [u*,1], where
+Writing h=0.2+0.2u, one has \(b_C(u,0.2)=\operatorname{kl}(h,1.04h)\) and \(c_G(u)=0.1+0.5h\). Direct differentiation gives
+\[
+\frac{d}{dh}\frac{\operatorname{kl}(h,1.04h)}{0.1+0.5h}
+=\frac{(0.1+0.5h)b'(h)-0.5b(h)}{(0.1+0.5h)^2},
+\]
+where
+\[
+b'(h)=-\log(1.04)+\log\frac{1-1.04h}{1-h}-1+
+\frac{1.04(1-h)}{1-1.04h}.
+\]
+This derivative is positive for \(h\in[0.2,0.4]\) (its minimum is approximately 0.0036726), so the active region is [u*,1], where
 \[
 \mu_C b_C(u^*,0.2)=c_G(u^*).
 \]
 Numerical quadrature and scalar root finding give:
 
 - Threshold \(u^*=0.2573406212\).
-- Target audit density \(x^*=3484.7384633\).
+- Target acquisition rate \(x_0^*=3484.7384633\).
 - Optimal audit probability \(r^*(u)=1\{u\ge u^*\}\).
 - Negative-anchor rate \(z_-^*=634.5590371\).
 - Positive-anchor rate \(z_+^*=768.0903877\).
