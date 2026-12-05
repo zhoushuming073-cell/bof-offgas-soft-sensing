@@ -110,7 +110,9 @@ Define
 \end{aligned}
 \tag{20.8}
 \]
-Then the sharp identified interval, interpreted as the closure when the model imposes strict interior inequalities, is
+The strict-interior model \(0<f<s<1\) is nonempty if and only if there exists a point in the purity rectangle for which all three inequalities (20.5)--(20.7) are strict. This is checkable by maximizing a common slack \(\epsilon\ge0\) subject to each of the three linear inequalities having slack at least \(\epsilon\). A positive optimum is equivalent to strict feasibility.
+
+If a strict-feasible point exists, the closure of the strict-feasible set equals \(\mathcal F\): take any weakly feasible point and form its convex combination with a strict-feasible point. Every positive mixture weight satisfies all three strict inequalities and converges to the original point as the weight tends to zero. The sharp infimum/supremum under the strict model are therefore the extrema over \(\mathcal F\):
 \[
 \boxed{
 q_L=\min_{(\pi_-,\pi_+)\in\mathcal F}
@@ -130,7 +132,7 @@ Both endpoints are solutions of two-variable linear programs. If \(\mathcal F\) 
 
 Necessity follows by solving the three observable-rate equations for \((f,\kappa,s,q)\), obtaining (20.3)–(20.7).
 
-Conversely, take any \((\pi_-,\pi_+)\in\mathcal F\) with \(\pi_+>\pi_-\), reconstruct \((f,\kappa,s)\) using (20.3), and set q using (20.4). The constraints ensure \(0\le f<s\le1\). Substitution recovers exactly \(p_-,p_+,p_T\). Thus every point in \(\mathcal F\) corresponds to a latent data-generating configuration consistent with the observables and purity bounds. No smaller prevalence set is identified under these assumptions. The image of the compact polytope under the linear map (20.4) is an interval, proving (20.9). For the strict interior model, boundary values are sharp infima/suprema and may not be attained. □
+Conversely, take any \((\pi_-,\pi_+)\in\mathcal F\), reconstruct \((f,\kappa,s)\) using (20.3), and set q using (20.4). The constraints ensure \(0\le f<s\le1\), so every point in \(\mathcal F\) is a weakly valid latent configuration reproducing exactly \(p_-,p_+,p_T\). If the strict model is nonempty, the convex-mixture argument above shows every weakly feasible point is a limit of strict-interior configurations. Hence no smaller closed prevalence set is identified, and the LP extrema are the sharp infimum/supremum. The image of the compact polytope under the linear map (20.4) is an interval, proving (20.9). □
 
 ### When does the simple formula apply?
 
