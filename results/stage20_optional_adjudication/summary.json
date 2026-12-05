@@ -101,5 +101,79 @@
         "exact_cost_coefficient_per_log_alpha": 447.9061139181007
       }
     ]
+  },
+  "separate_anchor_necessity": {
+    "q0": 0.28,
+    "purity_bounds": {
+      "pi_minus": [
+        0,
+        0.25
+      ],
+      "pi_plus": [
+        0.7,
+        1
+      ]
+    },
+    "positive_paired_action_necessary": {
+      "safe_parameter": [
+        0.25,
+        0.1,
+        0.9,
+        0,
+        0.75
+      ],
+      "unsafe_parameter": [
+        0.3076923076923077,
+        0.1,
+        0.75,
+        0,
+        0.923076923076923
+      ],
+      "safe_proxy_rates": [
+        0.3,
+        0.1,
+        0.7
+      ],
+      "unsafe_proxy_rates": [
+        0.3,
+        0.1,
+        0.7
+      ],
+      "negative_paired_kl": 0,
+      "positive_paired_kl": 0.19327947144708574,
+      "positive_paired_count_lower_bound_per_log_alpha": 5.173855208279431,
+      "positive_paired_cost_lower_bound_per_log_alpha_if_cost_2": 10.347710416558861
+    },
+    "negative_paired_action_necessary": {
+      "safe_parameter": [
+        0.25,
+        0.1,
+        0.9,
+        0.125,
+        1
+      ],
+      "unsafe_parameter": [
+        0.31818181818181823,
+        0.02,
+        0.9,
+        0.20454545454545453,
+        1
+      ],
+      "safe_proxy_rates": [
+        0.3,
+        0.2,
+        0.9
+      ],
+      "unsafe_proxy_rates": [
+        0.3,
+        0.2,
+        0.9
+      ],
+      "negative_paired_kl": 0.09560088996155208,
+      "positive_paired_kl": 0,
+      "negative_paired_count_lower_bound_per_log_alpha": 10.460153670140217,
+      "negative_paired_cost_lower_bound_per_log_alpha_if_cost_2": 20.920307340280434
+    },
+    "scope": "Both paired action types are separately necessary for a uniform guarantee when the purity parameter space includes pi_minus=0 and pi_plus=1; not necessarily at every interior point."
   }
 }
