@@ -29,7 +29,7 @@ D^*(p)=
 \sum_{j\in\{T,-,+\}}\frac{w_j}{c_j}
 \operatorname{kl}(p_j,p_j').
 \]
-Under the interior condition that the minimizing boundary point remains bracketed, this game has an exact one-dimensional inverse-KL solution. Its reciprocal is the first-order expected cost coefficient in the Skiredj et al. answer-and-allocation framework.
+Under the interior condition that the minimizing boundary point remains bracketed, this game has an exact one-dimensional inverse-KL solution. Its reciprocal is the characteristic cost; it becomes the first-order expected-cost coefficient only after verifying the answer-set regularity and global-honesty conditions of the Skiredj et al. framework for this LP-defined identified set.
 
 The Stage 19 local Neyman coefficient is recovered as the small-margin quadratic expansion of this exact \(D^*\). Thus the local result is correct in its active-corner regime, but it is not a separate new sequential principle.
 
