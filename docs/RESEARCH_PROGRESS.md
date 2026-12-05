@@ -21,10 +21,11 @@ Last updated: 2026-12-06
 - Formalization commit: [8073946](https://github.com/zhoushuming073-cell/bof-offgas-soft-sensing/commit/8073946d95e5db7f2ee15fdc4f5ba0104ff70b60).
 
 ## Stage 3 — Honest certification and unequal costs
-- T9–T13: full-class false-certificate control, threshold F(t)=gamma/2, matching order lower bound, capped anytime-valid three-way decision, cost-sensitive allocation and calibrated structural-envelope guarantee.
-- 15000 synthetic trajectories; assumptions and limitations recorded.
-- [Stage 3 note](theory/2026-12-06_honest_risk_certification.md). Commit cc8c7b81ce233e5cc47065cff4500ed361941516.
-- No leading-constant claim for honest certification, no empirical BOF validation.
+- T9–T13: full-class false-certificate control, threshold F(t)=gamma/2, conditional lower bound, capped anytime-valid three-way decision, cost-sensitive allocation and calibrated structural-envelope guarantee.
+- T14–T18: exact fixed-subset structural-width obstruction for asymmetric boxes; anytime-valid three-action confidence sequence with finite-cap power conditions; continuous cost-aware width allocation; additive and violation-mass transfer robustness; beta-mixing confidence bounds and joint cost/time design.
+- Reproduced the prior 3,000-trajectory T11 stress table independently; separate Stage 4 audit reports 10,000-trajectory dependence and invalid-box stresses. These are simulations, not BOF validation.
+- [Stage 3 base note](theory/2026-12-06_honest_risk_certification.md), [Stage 3 extensions](theory/2026-12-06_stage3_robust_temporal_extensions.md).
+- Status: conditional results only. T14's necessity needs endpoint-realizable laws; T15's union-bound CS is a conservative baseline; T16 optimizes a Hoeffding proxy, not all sequential policies; T17 needs a defensible slack or violation-mass cap; T18 needs a known beta-mixing envelope or independent heat-level units. No general minimax or empirical BOF claim.
 
 ## Stage 4 — Falsification and feasibility audit
 - Identified exact weighted-box modulus interpretation of threshold; standalone theoretical novelty downgraded. Full equivalence audit incomplete.
