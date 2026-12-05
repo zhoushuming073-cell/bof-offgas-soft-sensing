@@ -15,12 +15,12 @@ A structural validity indicator V is defined at the sampled experimental-unit le
 - theta_j=(1-q_j)mu_{0j}+q_j mu_{1j}.
 The interval [m_j-s_j,m_j+s_j] is a *conditional mean restriction on the non-violating subpopulation*, not a pointwise claim about every D observation. The support interval applies to both groups.
 
-Three independent data streams are used; samples are not reused across streams in this theorem:
+The baseline cost model uses three disjoint data streams:
 1. Calibration: C_{j,l} in [c^-_j,c^+_j], independent, with E C_{j,l}=m_j; range R^C_j=c^+_j-c^-_j. This is a measurement-equation assumption. If no physically defensible calibration observable has this expectation, calibration cannot be claimed.
 2. Random audit: select target experimental units randomly within every stratum and obtain an exact gold-standard V flag. Audit flags are iid Bernoulli(q_j). A noisy flag requires a separately validated sensitivity/specificity correction; it is not covered here.
 3. Risk certification: independent representative target units with paired labels, observing D. Within-heat serial dependence is unrestricted only if each sampled unit is a separate independent heat and D is first aggregated to one bounded heat-level observation.
 
-The calibration, audit and certification units must be independent across the three streams. If the same label is reused, the joint dependence must be modeled; it cannot be counted three times.
+For the simple split-stream cost formula below, the streams are disjoint. Statistical validity itself does not require cross-stream independence: if one independent experimental unit yields several observables, each marginal confidence statement remains valid and a union bound controls their joint failure. Safe reuse is formalized in S5C-T21. Samples used to choose the certification subset must not also enter a fixed-look risk estimate unless selection is accounted for; use fresh risk labels after the subset is frozen.
 
 ## 2. S5C-T14 — Simultaneous calibration and randomized-audit bounds
 Choose error allocations delta_C, delta_A in (0,1). In stratum j take n^C_j calibration observations and n^A_j randomized audits, with n^A_j>=1. Define
@@ -259,3 +259,15 @@ Key limitations: exact gold-standard violation flags; known pi_j and support; a 
 A reproducible NumPy simulation was subsequently run in [stage5_split_stream_validation.py](../../scripts/stage5_split_stream_validation.py), with detailed results in [the experiment record](../../results/stage5_split_stream_validation/README.md). Seed 20261206; 5,000 replications each for Delta=0,+0.175,-0.175. Each of three strata received 10,000 independent calibration observations and 10,000 random audit flags. The design used alpha=beta=.05, delta_C=delta_A=.01, alpha_R=beta_R=.03, and gamma_design=.170.
 
 Observed null false certificates were 3/5,000 (0.06%); positive and negative correct certification were each 4,999/5,000 (99.98%). Mean full risk labels were about 172.83, with only stratum 3 selected for full labels; all three strata still received audits. Under hypothetical proxy costs 0.0001 and full-label cost 1, total split-stream cost was about 178.83 versus a direct-label continuous upper bound 266.11 (32.8% illustrative saving). This is not a universal saving: at equal unit costs, separate calibration and audits dominate. The simulation validates only this synthetic iid design and does not establish BOF applicability or replace the proof.
+
+
+## S5C-T21 — Safe reuse of audit/calibration observables
+Suppose each fresh full risk-label unit in stratum j also returns an exact V flag at no additional marginal acquisition cost. The fixed-look risk subset S is chosen using the earlier calibration/audit pilot; subsequent risk labels are fresh conditional on S. If the audit precision plan requires N^A_j total flags and n^R_j full risk labels are already collected, only
+\[
+n^{A,\mathrm{extra}}_j=(N^A_j-n^R_j)_+
+\]
+additional audit-only units are needed. The pooled audit count is max(N^A_j,n^R_j). Compared with disjoint acquisition, cost falls from c^R_j n^R_j+c^A_jN^A_j to c^R_j n^R_j+c^A_j(N^A_j-n^R_j)_+, a saving of c^A_j min(N^A_j,n^R_j). If each full risk unit also returns a calibration observable with the required marginal mean and support, the analogous calibration saving is c^C_j min(N^C_j,n^R_j). The resulting cost is weakly lower, strictly lower whenever a positive overlap is used and the marginal bundle cost is as assumed.
+
+Proof: the risk and audit confidence inequalities are marginal statements about iid observations within each channel. Dependence between D and V on the same unit does not invalidate either marginal inequality; a union bound controls simultaneous failure. The risk sample must be fresh after S is selected. Audit observations used to choose S are not silently recycled into a fixed-look risk estimator. If adaptive reuse is desired, use a valid confidence sequence or a joint likelihood construction. If V requires a separate destructive assay, or C is a source-only reference unavailable on target risk units, the corresponding overlap is zero and no saving is available.
+
+In the illustrative simulation, S={3}, n^R_3 about 173 and N^A_3=10,000. If the risk label yields V at no extra cost, the extra audit count in stratum 3 falls by about 173; at c^A=.0001 this saves only .0173. If it also yields C, the additional saving is another .0173. Most audit cost remains in strata 1 and 2, which are intentionally not given full risk labels. This shows why the canonical shared-information Stage 5 likelihood design may be more efficient than the split-stream baseline and must be compared on the same observation model.
