@@ -34,3 +34,11 @@ Last updated: 2026-12-06
 - Exploratory source-only ridge benchmark on flame SET1/SET2: gain +.0025571 versus -.0036605; not BOF validation and no device-causal claim.
 - [Audit](theory/2026-12-06_stage4_falsification_audit.md), [script](../scripts/stage4_falsification.py).
 - Decision: REVISE. Focus on physically supported structural restrictions, prospective independent heats, established method comparisons and robust calibration. If external BOF data unavailable, narrow or stop BOF-specific claims.
+
+## Stage 5 — Endogenous structural trust and minimum joint cost
+- T14: coupling obstruction to skipping unverified decision-relevant strata. T15: anytime structural failure alarms and finite audit power, with explicit exploration coverage conditions.
+- T16–T17: full-class honest joint risk/structure certification; KL max-min information rate, equivalent semi-infinite allocation LP, and information reuse cost comparison.
+- T18: split pilot calibration plus joint fixed-look testing attains the minimax leading constant in the compact independent Bernoulli model at a specified high-power limit. Fixed-beta expected-cost caveat recorded.
+- Executed three-stratum numerical optimization: risk-only coefficient 2215.47, audit-only 2523.13, joint 2772.80, approximately 41.5% reuse saving relative to separate procedures. Pointwise asymptotic coefficients, not measured BOF costs or global numerical minimax optimum.
+- [Theory note](theory/2026-12-06_stage5_endogenous_structural_trust.md) ([4737f11](https://github.com/zhoushuming073-cell/bof-offgas-soft-sensing/commit/4737f11235f26389066e793dffd2e8cb239e21f8)); [numerical solver](../scripts/stage5_joint_information_cost.py).
+- Status: conditional proofs and numerical sanity check only. Independent representative target labels, known masses/costs and defensible broad parameter bounds unverified for BOF. Established controlled-sensing and active-inference literature is close. Next investigate decision-relevant violations and finite-budget comparison, not compulsory verification of all coordinates regardless of utility.
