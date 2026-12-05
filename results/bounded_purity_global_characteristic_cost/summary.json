@@ -1,0 +1,140 @@
+{
+  "status": "global characteristic-rate calculation by inverse-KL/LP bisection; synthetic only; no BOF validation or new general sequential theorem",
+  "method": {
+    "false_safe_observable_set": "Perspective polytope in (f,kappa,z_T,z_minus,z_plus)",
+    "information_rate": "D*=inf_{p' in B0} max_j kl(p_j,p'_j)/c_j",
+    "numerical_solver": "Bisection in t; each feasibility query is a HiGHS linear program",
+    "strict_channel": "Weak closure used for the infimum; witnesses on f=0 are limits of strict-interior null configurations when strict null is nonempty"
+  },
+  "examples": {
+    "stage21_simple_corner_benchmark": {
+      "p": [
+        0.34,
+        0.14,
+        0.82
+      ],
+      "costs": [
+        1,
+        2,
+        3
+      ],
+      "q0": 0.4,
+      "pi_minus_max": 0.1,
+      "pi_plus_min": 0.85,
+      "global_D_star": 0.0003401137604861754,
+      "global_characteristic_cost": 2940.1927124928748,
+      "global_least_favourable_p": [
+        0.3524254281645074,
+        0.12753023426692972,
+        0.802215817917972
+      ],
+      "null_witness": {
+        "f": 0.05256516832886434,
+        "kappa": 0.7496506495891077,
+        "s": 0.802215817917972,
+        "q": 0.4,
+        "pi_minus": 0.10000000130614788,
+        "pi_plus": 1
+      },
+      "stage21_halfspace_rate": 0.0003401137771443257,
+      "halfspace_lf_p": [
+        0.35242542847047176,
+        0.12753023396965207,
+        0.802215817472114
+      ],
+      "halfspace_lf_in_true_null": true,
+      "interpretation": "The simple-corner scalar root is globally exact; the two solvers agree to numerical precision."
+    },
+    "counterexample_A": {
+      "p": [
+        0.2,
+        0.01,
+        0.9
+      ],
+      "costs": [
+        1,
+        1,
+        1
+      ],
+      "q0": 0.25,
+      "pi_minus_max": 0.1,
+      "pi_plus_min": 0.9,
+      "population_identified_interval": [
+        0.19213483146067414,
+        0.2222222222222222
+      ],
+      "global_D_star": 0.0013099195150289913,
+      "global_characteristic_cost": 763.4056814382736,
+      "global_least_favourable_p": [
+        0.2209872162013669,
+        0.0057272773450406924,
+        0.8839488677733695
+      ],
+      "null_witness": {
+        "f": 0,
+        "kappa": 0.8839488687626701,
+        "s": 0.8839488687626701,
+        "q": 0.25,
+        "pi_minus": 0.006479196406867062,
+        "pi_plus": 1
+      },
+      "stage21_halfspace_rate": 0,
+      "halfspace_lf_p": [
+        0.2,
+        0.01,
+        0.9
+      ],
+      "halfspace_lf_in_true_null": false,
+      "interpretation": "The rectangle outer half-space contains the safe point because the upper purity corner is infeasible. The surrogate rate is zero, but the exact global null polytope is separated and D*>0."
+    },
+    "counterexample_B": {
+      "p": [
+        0.2,
+        0.1,
+        0.99
+      ],
+      "costs": [
+        1,
+        1,
+        1
+      ],
+      "q0": 0.25,
+      "pi_minus_max": 0.1,
+      "pi_plus_min": 0.9,
+      "population_identified_interval": [
+        0.11111111111111113,
+        0.20112359550561798
+      ],
+      "global_D_star": 0.0054733739675369535,
+      "global_characteristic_cost": 182.7026630979511,
+      "global_least_favourable_p": [
+        0.24394657979054357,
+        0.07153693952547419,
+        0.9757863221537928
+      ],
+      "null_witness": {
+        "f": 0,
+        "kappa": 0.975786323150999,
+        "s": 0.975786323150999,
+        "q": 0.25,
+        "pi_minus": 0.07331209592247,
+        "pi_plus": 1
+      },
+      "stage21_halfspace_rate": 0.0026126013482132377,
+      "stage21_halfspace_cost": 382.7602709781581,
+      "halfspace_lf_p": [
+        0.22992919959799707,
+        0.07971088728120129,
+        0.9810207611819761
+      ],
+      "halfspace_lf_in_true_null": false,
+      "interpretation": "The simple-corner half-space minimizer is infeasible. Its rate is a lower bound on the global rate and its reciprocal overstates the global cost coefficient by more than a factor of two."
+    }
+  },
+  "scope": [
+    "The global null polytope includes q>=q0, purity bounds and the target-bracketing restriction.",
+    "No optimal cost-share vector is reported for non-corner cases; the solver returns D* and a least-favourable witness.",
+    "The result is a model-specific information-game computation, not a new sequential optimality theorem.",
+    "No BOF validation; independent Bernoulli streams and a common channel remain assumptions."
+  ]
+}
