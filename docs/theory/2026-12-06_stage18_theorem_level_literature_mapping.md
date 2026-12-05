@@ -12,7 +12,7 @@ The generic mathematical claims in Stage 14 are **not, by themselves, a substant
 - Stage 16's Schur complement is efficient Fisher information after profiling nuisance parameters; its square-root allocation is Neyman allocation. Neither algebraic object is new. The combination of composite alternatives and non-uniform costs is not exactly one of the three papers' theorem statements, but is a natural weighted extension of their existing information-rate arguments.
 - Stage 17's positive-coverage requirement is a nonparametric positivity/identification condition. Its capped square-root propensity is a Neyman-type two-phase allocation. Salim–Welsh (2009) already optimize two-phase sampling in a no-gold-standard latent-class setting; Amorim et al. (2021) study two-phase validation with covariate measurement error. These are close methodological precedents, although their objectives are estimator precision rather than sequential false-certificate control.
 
-The remaining candidate gap is narrower: **sequential, cost-optimal, one-sided certification of a partially identified latent-risk functional when calibration cohorts are themselves imperfect, covariate-dependent verification is selected after observing the covariate, and the reference channel is unknown**. This candidate is formulated in Section 8. It is not yet an originality claim; Hui–Walter latent-class identification, Obradović (2024) partial identification under imperfect references, and sequential inference for moment inequalities must be reviewed before proceeding to a paper claim.
+A direct 2026 preprint, Ham et al.'s SCALE, is even closer to the nested-observation and pilot-calibration architecture than the three requested papers: it already proves a cost lower bound, a report-dependent follow-up frontier, finite-sample validity, first-order optimality, and pilot-calibrated unknown AI accuracy for two simple hypotheses. The remaining candidate gap is narrower: **sequential, cost-optimal, one-sided certification of a partially identified latent-risk functional when calibration cohorts are themselves imperfect, covariate-dependent verification is selected after observing the covariate, and no exact target labels are available**. This candidate is formulated in Section 9. It is not yet an originality claim; Hui–Walter latent-class identification, Obradović (2024) partial identification under imperfect references, and sequential inference for moment inequalities must be reviewed before proceeding to a paper claim.
 
 ---
 
@@ -284,7 +284,50 @@ They show how to induce an anytime-valid sequential test from a fixed-horizon va
 
 ---
 
-## 7. Revised novelty decision
+## 7. Ham et al. (2026): SCALE — the closest direct nested-sensing comparator
+
+**Reference:** D. W. Ham, X. Zhao, S. Jasin and F. Yang (2026), “Human–AI-Powered Hypothesis Testing: Cost-Aware Selective AI Scoring and Sequential Human Escalation,” arXiv:2609.28859v1. Preprint, posted 24–25 September 2026. https://arxiv.org/abs/2609.28859.
+
+This paper must be treated as a direct comparator, not a peripheral citation. It studies hidden binary labels (X_isim{m Bernoulli}(p_h)) under two **simple** hypotheses (H_0:p=p_0) and (H_1:p=p_1). A fixed pool of items is acquired in advance. For each item, the policy may query a finite-alphabet noisy AI report, query an exact human label directly, or query the human after observing the AI report. Costs are charged for item acquisition, AI queries and human queries. The AI-output law is known in the main theorem and is later estimated from paired AI–human pilot data.
+
+### Theorem-level map
+
+- **Lemma 4.5:** the two prescribed error probabilities force transcript KL divergences in both directions to exceed (operatorname{kl}(1-eta,alpha)) and (operatorname{kl}(1-alpha,eta)).
+- **Theorem 4.6:** gives an exact adaptive KL decomposition into AI-only information, direct-human information and report-conditional residual information from human follow-up.
+- **Lemma 4.7:** defines the follow-up frontier
+  [
+  \Psi_h(s)=\max_{0\le\eta(r)\le1,\;\sum_r g_h(r)\eta(r)\le s}
+  \sum_r g_h(r)\eta(r)d^{(h)}(r),
+  \]
+  where (eta(r)) is the report-dependent human-escalation probability and (d^{(h)}(r)) is the residual KL information from the exact label after report r. This is a finite-dimensional linear program with a dual threshold rule.
+- **Theorem 4.11:** proves a lower bound on worst-case expected total cost.
+- **Theorem 5.2:** establishes finite-sample feasibility of SCALE using a sequential main stage and a precommitted fallback test.
+- **Theorem 5.3:** proves first-order attainment of the lower bound as both type-I and type-II error levels vanish in the paper's balanced regime.
+- **Theorems 6.1–6.3 and Corollaries 6.4–6.5:** extend the method to unknown AI-output probabilities using paired pilot data; the paper proves guarded finite-sample validity and first-order optimality, including the pilot acquisition cost.
+
+### Exact overlap with Stages 14–17
+
+| BOF element | SCALE counterpart | Assessment |
+|---|---|---|
+| Conditional second-stage verification | Human follow-up probability (eta(r)) after observing AI report r | Same nested-action principle. Stage 14's bang-bang rule is the continuous-covariate analogue of SCALE's report-dependent follow-up LP; not a new principle. |
+| Marginal value of verification | Residual KL (d^{(h)}(r)) and concave frontier (Psi_h(s)) | Direct conceptual and mathematical overlap. |
+| Joint cost/information allocation | Lower bound over AI-only, human-only and AI-then-human actions | Generic cost-aware nested sensing is already covered. |
+| Unknown measurement channel | Paired AI–human pilot estimates (f_0,f_1) | Stage 14's pilot-plus-confirmation argument is not novel in itself. |
+| Separate positive/negative anchor actions | Human labels on pilot items stratified by true label | Related calibration information, but SCALE treats the human label as exact and the pilot as a separate paired sample. |
+| Composite safety threshold | (p=p_0) versus (p=p_1), two simple hypotheses | Not covered by SCALE. Its conclusion explicitly identifies composite hypotheses as future work. |
+| Continuous covariate and unrestricted (eta(x)) | Finite AI-report alphabet and scalar prevalence p | Not covered literally; continuous report/covariate extensions are left open. |
+| Imperfect calibration cohorts with bounded unknown purity | Exact human ground-truth labels in SCALE | Not covered. SCALE's pilot has an exact label; it does not address partial identification caused by uncertain anchor purity. |
+| Adaptive number of acquired target units | Fixed pool size selected before data; stopping/actions occur within the pool | Different sampling architecture. SCALE does not optimize an unbounded sample-arrival stopping time. |
+
+### What remains genuinely different
+
+The strongest distinction is not that the BOF model has a continuous variable or an extra anchor action. It is that the target proxy channel can be **structurally non-identifying**: some false latent-risk states have exactly the same target ((X,G)) law as the safe state and can only be separated by independently sampled calibration cohorts. For such alternatives, a pilot of (o(\log(1/\alpha))) observations cannot supply the required log-evidence; the calibration action itself must be sampled on the order of (\log(1/\alpha)). SCALE's paired pilot estimates an AI model that is common to the two simple prevalence hypotheses, while its human labels on the main pool directly distinguish those hypotheses. This is a different identifiability geometry.
+
+Even this distinction is not yet a novelty claim. The proposed bounded-purity version in Section 9 removes the exact-label assumption and turns the target into a set-valued risk decision. That is the direction worth testing against the latent-class and partial-identification literature.
+
+---
+
+## 8. Revised novelty decision
 
 ### Claims to withdraw or sharply narrow
 
@@ -301,15 +344,15 @@ Do not claim as novel:
 
 ### Candidate surviving contribution
 
-The most defensible remaining candidate is not “a new optimal sensing rule.” It is a **decision-specific sequential identification problem** in which the calibration populations are themselves imperfect and only partially known.
+The most defensible remaining candidate is not “a new optimal sensing rule.” SCALE already has report-dependent escalation, a cost lower bound and first-order optimality. It is instead a **decision-specific sequential identification problem** in which the calibration populations are themselves imperfect and only partially known.
 
-The current Stage 14–17 model assumes independently known-status positive and negative anchors. That assumption is also the main industrial feasibility blocker. Replace exact anchors with calibration cohorts whose latent positive fractions are only bounded, then ask whether a risk certificate is possible at all and how much sequential sampling/validation is required.
+The current Stage 14–17 model assumes independently known-status positive and negative anchors. That assumption is also the main industrial feasibility blocker. Replace exact anchors with calibration cohorts whose latent positive fractions are only bounded, then ask whether a risk certificate is possible at all and how much sequential sampling/validation is required. This explicitly moves beyond SCALE's exact-human-label pilot, rather than claiming that pilot calibration itself is new.
 
 This is more substantive than adding another action to the old LP because it changes the statistical object from point identification to a partially identified risk set.
 
 ---
 
-## 8. Concrete new question: sequential certification with bounded-purity anchors
+## 9. Concrete new question: sequential certification with bounded-purity anchors
 
 ### Model
 
@@ -462,3 +505,4 @@ Equation (18.4) is a local candidate lower-bound/attainability coefficient; it s
 6. Obradović, F. (2024). Measuring diagnostic test performance using imperfect reference tests: A partial identification approach. *Journal of Econometrics*, 244(1), 105842. https://doi.org/10.1016/j.jeconom.2024.105842
 7. Koning, N. W., & van Meer, S. (2026). Anytime validity is free: inducing sequential tests. *Journal of the Royal Statistical Society: Series B*, 88(4), 1366–1384. https://doi.org/10.1093/jrsssb/qkag050
 8. Hui, S. L., & Walter, S. D. (1980). Estimating the error rates of diagnostic tests. *Biometrics*, 36, 167–171.
+9. Ham, D. W., Zhao, X., Jasin, S., & Yang, F. (2026). Human–AI-Powered Hypothesis Testing: Cost-Aware Selective AI Scoring and Sequential Human Escalation. arXiv:2609.28859v1. https://arxiv.org/abs/2609.28859.
