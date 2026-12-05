@@ -25,6 +25,7 @@ python scripts/bounded_purity_global_characteristic_cost.py
 python scripts/stage20_optional_adjudication_design.py
 python scripts/stage21_three_ticket_characteristic_cost.py
 python scripts/stage22_five_action_game.py
+python scripts/stage22_interval_lower_bound.py
 ~~~
 
 Synthetic outputs are stored under the corresponding results/ subdirectories. They are methodological checks, not industrial validation.
