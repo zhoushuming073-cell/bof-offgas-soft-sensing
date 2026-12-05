@@ -1,0 +1,107 @@
+{
+  "date": "2026-12-06",
+  "status": "synthetic finite-alternative anchor calibration study; no BOF validation",
+  "target_table_rows_W_columns_G": [
+    [
+      0.468,
+      0.192
+    ],
+    [
+      0.132,
+      0.208
+    ]
+  ],
+  "worlds": {
+    "A": {
+      "prevalence": 0.4,
+      "f": 0.2,
+      "s": 0.7,
+      "eta_given_W": [
+        0.1818181818,
+        0.8235294118
+      ]
+    },
+    "B": {
+      "prevalence": 0.6,
+      "f": 0.04,
+      "s": 0.64,
+      "eta_given_W": [
+        0.4181818182,
+        0.9529411765
+      ]
+    },
+    "Q2": {
+      "prevalence": 0.4761904762,
+      "f": 0.2,
+      "s": 0.62,
+      "eta_given_W": [
+        0.2164502165,
+        0.9803921569
+      ]
+    },
+    "Q3": {
+      "prevalence": 0.5454545455,
+      "f": 0.04,
+      "s": 0.7,
+      "eta_given_W": [
+        0.3801652893,
+        0.8663101604
+      ]
+    }
+  },
+  "max_abs_target_table_difference": 1.1102230246251565e-16,
+  "qmax": 0.45,
+  "anchor_cost_lp": {
+    "KL_negative_Q3": 0.1760303370516564,
+    "KL_positive_Q2": 0.014035966483718049,
+    "continuous_counts_negative_positive": [
+      5.6808389778,
+      71.2455391768
+    ],
+    "continuous_cost_coefficient": 76.9263781546,
+    "integer_counts_negative_positive": [
+      18,
+      214
+    ],
+    "integer_cost": 232
+  },
+  "eprocess": {
+    "threshold": 20,
+    "replications_per_world": 20000,
+    "seed": 3,
+    "results": {
+      "A": {
+        "certificates": 5177,
+        "rate": 0.25885,
+        "wilson95": [
+          0.2528264146,
+          0.2649662044
+        ]
+      },
+      "B": {
+        "certificates": 3,
+        "rate": 0.00015,
+        "wilson95": [
+          0.0000510148,
+          0.0004409636
+        ]
+      },
+      "Q2": {
+        "certificates": 72,
+        "rate": 0.0036,
+        "wilson95": [
+          0.0028599057,
+          0.0045307477
+        ]
+      },
+      "Q3": {
+        "certificates": 58,
+        "rate": 0.0029,
+        "wilson95": [
+          0.0022441939,
+          0.0037467283
+        ]
+      }
+    }
+  }
+}
