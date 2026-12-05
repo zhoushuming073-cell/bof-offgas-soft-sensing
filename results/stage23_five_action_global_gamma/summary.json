@@ -1,0 +1,202 @@
+{
+  "status": "Synthetic five-action global characteristic-rate analysis at q0=0.32. Preliminary floating-point interval-relaxation bracket only; not a formally verified global certificate and not BOF validation.",
+  "model": {
+    "true_theta_q_f_s_pi_minus_pi_plus": [
+      0.3,
+      0.1,
+      0.9,
+      0.05,
+      0.9
+    ],
+    "q0": 0.32,
+    "purity_bounds": {
+      "pi_minus": [
+        0,
+        0.1
+      ],
+      "pi_plus": [
+        0.85,
+        1
+      ]
+    },
+    "costs": [
+      0.3,
+      0.2,
+      0.2,
+      2,
+      2
+    ],
+    "action_order": [
+      "target_proxy",
+      "negative_proxy",
+      "positive_proxy",
+      "negative_paired_VG",
+      "positive_paired_VG"
+    ],
+    "alternative_candidate_q_f_s_pi_minus_pi_plus": [
+      0.32,
+      0.09147308986313168,
+      0.8901394784101768,
+      0.055544743973692336,
+      0.9063170937452649
+    ],
+    "expenditure_shares": [
+      0.4410845164772829,
+      0.0995255139654706,
+      0.044386204792515406,
+      0.2668515160094924,
+      0.14815224875523172
+    ],
+    "sample_count_shares": [
+      0.6132965593992977,
+      0.20757469262904923,
+      0.09257377781513325,
+      0.055655699936886315,
+      0.03089927021963333
+    ],
+    "average_cost_per_acquired_observation": 0.4171286022216651,
+    "action_KL": [
+      0.00010990667582084189,
+      0.00007327111721378617,
+      0.00007327111721394924,
+      0.000732711172138706,
+      0.0007327111721386374
+    ],
+    "cost_normalized_action_KL": [
+      0.00036635558606947297,
+      0.00036635558606893086,
+      0.0003663555860697462,
+      0.000366355586069353,
+      0.0003663555860693187
+    ],
+    "gamma_candidate_and_upper_bound": 0.00036635558606933365,
+    "candidate_cost_coefficient_per_log_alpha": 2729.5885146152723,
+    "one_sided_q_boundary_derivative": 0.036516046670481174,
+    "pure_minmax_differential_evolution_value": 0.00036635558608608294,
+    "KKT_residual_norm": 2.9938042523089267e-11,
+    "inner_multistart": {
+      "successful_starts_including_candidate": 101,
+      "requested_starts_including_candidate": 101,
+      "best_value": 0.00036635558606928486,
+      "worst_value": 0.0003663555860761152,
+      "range": 6.830365266441429e-15
+    },
+    "global_optimality_status": "Not certified; candidate alternative gives Gamma <= gamma_candidate."
+  },
+  "interval_branch_and_bound": {
+    "fixed_design_expenditure_shares": [
+      0.4410845164772829,
+      0.0995255139654706,
+      0.044386204792515406,
+      0.2668515160094924,
+      0.14815224875523172
+    ],
+    "fixed_design_inner_feasible_upper": 0.00036635558606932573,
+    "interval_relaxation_lower_bound": 0.0003288166826925073,
+    "nodes_expanded": 1000000,
+    "remaining_boxes": 834588,
+    "tolerance": 1e-7,
+    "max_nodes": 1000000,
+    "elapsed_seconds": 45.6395959854126,
+    "gamma_interval_preliminary": [
+      0.0003288166826925073,
+      0.00036635558606933365
+    ],
+    "characteristic_cost_interval_preliminary": [
+      2729.5885146152723,
+      3041.208225238223
+    ],
+    "relative_rate_gap_from_upper": 0.10246575950863768,
+    "status": "Preliminary interval-relaxation bracket; ordinary floating-point implementation, no formally verified directed rounding."
+  },
+  "endpoint_necessity": {
+    "positive_paired_action_necessary": {
+      "safe_theta": [
+        0.3,
+        0.1,
+        0.9,
+        0,
+        0.9
+      ],
+      "unsafe_theta": [
+        0.32,
+        0.1,
+        0.85,
+        0,
+        0.96
+      ],
+      "proxy_rates_both": [
+        0.34,
+        0.1,
+        0.82
+      ],
+      "negative_paired_law_both": [
+        0,
+        0,
+        0.1,
+        0.9
+      ],
+      "negative_paired_KL": 0,
+      "positive_paired_KL": 0.043350859644225,
+      "positive_paired_count_per_log_alpha_as_beta_to_zero": 23.067593312032866,
+      "positive_paired_cost_per_log_alpha_if_cost_2": 46.13518662406573
+    },
+    "negative_paired_action_necessary": {
+      "safe_theta": [
+        0.3,
+        0.1,
+        0.9,
+        0.05,
+        1
+      ],
+      "unsafe_theta": [
+        0.32,
+        0.07647058823529411,
+        0.9,
+        0.07714285714285717,
+        1
+      ],
+      "proxy_rates_both": [
+        0.34,
+        0.14,
+        0.9
+      ],
+      "positive_paired_law_both": [
+        0.9,
+        0.1,
+        0,
+        0
+      ],
+      "negative_paired_KL": 0.009275698720070011,
+      "positive_paired_KL": 0,
+      "negative_paired_count_per_log_alpha_as_beta_to_zero": 107.80858997029306,
+      "negative_paired_cost_per_log_alpha_if_cost_2": 215.6171799405861
+    },
+    "scope": "Separate necessity for a uniform guarantee over a parameter space containing pi_-=0 and pi_+=1; not pointwise necessity at every interior parameter."
+  },
+  "joint_sufficiency": {
+    "sufficient_action_support": [
+      "target_proxy",
+      "negative_paired_VG",
+      "positive_paired_VG"
+    ],
+    "proof_summary": "The negative paired law identifies pi_minus and f; the positive paired law identifies pi_plus and s; the target proxy then identifies q=(p_T-f)/(s-f). This is valid at pi_minus=0 and pi_plus=1. On a compact alternative set, positive weights on these three actions give positive information at a fixed strict-safe point.",
+    "negative_proxy_only_and_positive_proxy_only": "Not needed for identification once paired actions are used; may improve cost efficiency."
+  },
+  "prior_art_mapping": {
+    "degenne_serre": {
+      "paper": "Degenne and Serre (2026), The optimal rates of sequential testing and bandit identification, arXiv:2612.05673v1",
+      "theorem_6_9": "For fixed instance mu and nonempty alternative set Lambda, if 0<D*<infinity, the infimum expected number of observations among level-delta tests is (1+o(1))*log(1/delta)/D*.",
+      "finite_alphabet_reduction": "Proposition 6.14 gives the finite-alphabet finite-arm KL design representation.",
+      "weighted_cost_extension": "Derived by optimizing block designs under c dot n cost, equivalently expenditure shares w_a=c_a lambda_a; not a literal heterogeneous-cost statement in Theorem 6.9.",
+      "scope": "Pointwise oracle result; no practical uniformly adaptive policy or uniform type-II guarantee over all safe parameters is supplied by Theorem 6.9 itself."
+    },
+    "scale": {
+      "paper": "Ham, Zhao, Jasin and Yang (2026), Human-AI-Powered Hypothesis Testing: Cost-Aware Selective AI Scoring and Sequential Human Escalation, arXiv:2609.28859v1",
+      "model": "Simple hypotheses for a binary label; finite-alphabet known strictly positive AI-output laws in the main model; exact human labels; fixed item pool; item, AI and human costs.",
+      "results": "Theorem 4.6 transcript-KL decomposition; Lemma 4.7 selective-escalation frontier; Theorem 5.2 finite-sample feasibility; Theorem 5.3 first-order cost optimality; Theorems 6.1 and 6.3 and Corollary 6.5 pilot-calibration validity and charged-pilot optimality.",
+      "overlap": "Cost-aware selective verification, KL accounting, pilot calibration and first-order cost design are prior art.",
+      "difference": "Our composite threshold and two bounded-purity anchor cohorts with a shared unknown channel and target population never adjudicated are not the SCALE model."
+    }
+  }
+}

@@ -13,6 +13,7 @@ This repository develops a research programme for statistically defensible soft 
 - [Stage 20 — optional anchor adjudication](docs/theory/2026-12-06_stage20_optional_adjudication_design.md) — pairwise calibration lower bounds and local five-action Fisher design.
 - [Stage 21 — three-ticket characteristic cost](docs/theory/2026-12-06_stage21_three_ticket_characteristic_cost.md) — simple-corner formula and its feasibility qualification.
 - [Stage 22 — five-action characteristic game](docs/theory/2026-12-06_stage22_five_action_global_game.md) — nonconvex max–min game and numerical saddle candidate; global optimality remains unproved.
+- [Stage 23 — global rate, anchor necessity/sufficiency and prior-art audit](docs/theory/2026-12-06_stage23_global_gamma_necessity_sufficiency_and_prior_art.md) — q0=0.32 numerical enclosure, endpoint-purity constructions, joint-identification proof, and Degenne–Serré/SCALE mapping.
 
 ## Reproducibility
 
@@ -26,6 +27,8 @@ python scripts/stage20_optional_adjudication_design.py
 python scripts/stage21_three_ticket_characteristic_cost.py
 python scripts/stage22_five_action_game.py
 python scripts/stage22_interval_lower_bound.py
+python scripts/stage23_five_action_global_gamma.py
+python scripts/stage23_interval_lower_bound.py
 ~~~
 
 Synthetic outputs are stored under the corresponding results/ subdirectories. They are methodological checks, not industrial validation.

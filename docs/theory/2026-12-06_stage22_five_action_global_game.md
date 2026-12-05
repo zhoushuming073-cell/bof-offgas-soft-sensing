@@ -208,7 +208,7 @@ The possible model-specific increment is narrower: two bounded-purity calibratio
 
 ## 6. Next proof and empirical gates
 
-1. **Global numerical certification:** establish a global lower bound for the inner problem at the candidate design, or prove a structural convexity/saddle result. Multistart optimization alone is insufficient.
+1. **Global numerical certification:** tighten and formally verify the interval-relaxation lower bound at the candidate design, preferably with directed rounding or an independently checkable certificate. Multistart optimization alone is insufficient.
 2. **Sensitivity:** map the game over \(q_0-q\), purity widths, channel separation and action-cost ratios. Identify when one paired cohort is enough and when both are necessary.
 3. **Model robustness:** relax the common-channel assumption and test cohort-specific sensitivity/specificity, heat-level dependence and finite-population sampling. The iid action-stream model is not a substitute for an industrial sampling design.
 4. **Operational definition:** specify what \(V\) means in BOF off-gas soft sensing, what constitutes direct adjudication, and the actual costs and sampling unit.
@@ -222,3 +222,8 @@ The possible model-specific increment is narrower: two bounded-purity calibratio
 2. Ham, D. W., Zhao, X., Jasin, S., & Yang, F. (2026). *Human–AI-Powered Hypothesis Testing: Cost-Aware Selective AI Scoring and Sequential Human Escalation*. arXiv:2609.28859v1. https://arxiv.org/abs/2609.28859
 3. Skiredj, A., Skiredj, A., & El Fallah Seghrouchni, A. (2026). *Sequential Certification of Partially Identified Product Targets: Information Limits and Adaptive Sampling*. arXiv:2611.07567v1. https://arxiv.org/abs/2611.07567
 4. Hui, S. L., & Walter, S. D. (1980). Estimating the error rates of diagnostic tests. *Biometrics*, 36, 167–171.
+
+
+## Addendum — preliminary interval-relaxation lower bound
+
+**Interpretation of the numerical status:** because \(\widehat\vartheta'\) is a feasible unsafe alternative and equalizes all five normalized divergences, it gives an upper bound \(\Gamma\le0.00227293613\). A follow-up interval-relaxation branch-and-bound calculation at the candidate expenditure design, with 500,000 expanded nodes, gives a preliminary lower bound of 0.00194131895. The resulting numerical bracket is \([0.00194132,0.00227294]\), corresponding to a cost-coefficient interval \([439.96,515.11]\). The implementation uses floating-point arithmetic without formally verified directed rounding, so this is not a machine-certified interval. The saddle candidate is still not an exact characteristic-cost result.
