@@ -64,7 +64,7 @@ D_{\mathcal H}(p)=
 \tag{21.1}
 \]
 
-The simplex \(\Delta_3\) is compact and convex. The false-safe set is convex, and Bernoulli KL is convex in its second argument. The payoff is linear in w and convex in p'. After closing the parameter cube (the true p is interior, so endpoint KL values are interpreted by limits), Sion's minimax theorem gives
+The simplex \(\Delta_3\) and the outer half-space \(\mathcal H\) are convex; the simplex is compact. Bernoulli KL is convex in its second argument. The payoff is linear in w and convex in p'. After closing the parameter cube (the true p is interior, so endpoint KL values are interpreted by limits), Sion's minimax theorem gives
 \[
 \boxed{
 D_{\mathcal H}(p)=
