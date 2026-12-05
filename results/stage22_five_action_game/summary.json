@@ -1,17 +1,80 @@
 {
   "status": "synthetic five-action characteristic-game saddle candidate; no BOF validation; no global optimality certificate",
-  "true_parameter_q_f_s_pi_minus_pi_plus": [0.3, 0.1, 0.9, 0.05, 0.9],
+  "true_parameter_q_f_s_pi_minus_pi_plus": [
+    0.3,
+    0.1,
+    0.9,
+    0.05,
+    0.9
+  ],
   "q0": 0.35,
-  "purity_bounds": {"pi_minus": [0.0, 0.1], "pi_plus": [0.85, 1.0]},
-  "action_order": ["target_proxy", "negative_proxy", "positive_proxy", "negative_paired_VG", "positive_paired_VG"],
-  "costs": [0.3, 0.2, 0.2, 2.0, 2.0],
-  "alternative_saddle_candidate_q_f_kappa_pi_minus_pi_plus": [0.35, 0.0789646312384156, 0.7961965010201493, 0.06379355884845686, 0.9159285049006226],
-  "alternative_saddle_candidate_q_f_s_pi_minus_pi_plus": [0.35, 0.0789646312384156, 0.8751611322585648, 0.06379355884845686, 0.9159285049006226],
-  "expenditure_shares": [0.44452274552761745, 0.08170733982672881, 0.055614721504775824, 0.2555150918512437, 0.16264010128963413],
-  "sample_shares": [0.6232537837371178, 0.17183960512186902, 0.11696393252564426, 0.05373766001868094, 0.03420501859668783],
+  "purity_bounds": {
+    "pi_minus": [
+      0,
+      0.1
+    ],
+    "pi_plus": [
+      0.85,
+      1
+    ]
+  },
+  "action_order": [
+    "target_proxy",
+    "negative_proxy",
+    "positive_proxy",
+    "negative_paired_VG",
+    "positive_paired_VG"
+  ],
+  "costs": [
+    0.3,
+    0.2,
+    0.2,
+    2,
+    2
+  ],
+  "alternative_saddle_candidate_q_f_kappa_pi_minus_pi_plus": [
+    0.35,
+    0.0789646312384156,
+    0.7961965010201493,
+    0.06379355884845686,
+    0.9159285049006226
+  ],
+  "alternative_saddle_candidate_q_f_s_pi_minus_pi_plus": [
+    0.35,
+    0.0789646312384156,
+    0.8751611322585648,
+    0.06379355884845686,
+    0.9159285049006226
+  ],
+  "expenditure_shares": [
+    0.44452274552761745,
+    0.08170733982672881,
+    0.055614721504775824,
+    0.2555150918512437,
+    0.16264010128963413
+  ],
+  "sample_shares": [
+    0.6232537837371178,
+    0.17183960512186902,
+    0.11696393252564426,
+    0.05373766001868094,
+    0.03420501859668783
+  ],
   "average_cost_per_acquired_observation": 0.4206221998813755,
-  "action_kl": [0.0006818808393494503, 0.00045458722623294145, 0.00045458722623308197, 0.004545872262329645, 0.004545872262329584],
-  "cost_normalized_action_kl": [0.0022729361311648348, 0.0022729361311647073, 0.00227293613116541, 0.0022729361311648226, 0.002272936131164792],
+  "action_kl": [
+    0.0006818808393494503,
+    0.00045458722623294145,
+    0.00045458722623308197,
+    0.004545872262329645,
+    0.004545872262329584
+  ],
+  "cost_normalized_action_kl": [
+    0.0022729361311648348,
+    0.0022729361311647073,
+    0.00227293613116541,
+    0.0022729361311648226,
+    0.002272936131164792
+  ],
   "candidate_rate": 0.0022729361311648313,
   "candidate_characteristic_cost": 439.9595687220306,
   "candidate_information_per_observation": 0.000956047395680414,
@@ -33,5 +96,17 @@
     "stage20_local_profile_KL_cost_coefficient_per_log_alpha": 447.9061139181007,
     "numerical_saddle_candidate_cost_coefficient_per_log_alpha": 439.9595687220306,
     "relative_cost_reduction_vs_stage20_local_profile_design": 0.017741542142742706
+  },
+  "preliminary_interval_bound": {
+    "lower_bound_on_Gamma": 0.001941318946426998,
+    "upper_bound_on_Gamma": 0.00227293613116541,
+    "implied_characteristic_cost_interval": [
+      439.95956872191863,
+      515.113707533995
+    ],
+    "nodes_expanded": 500000,
+    "remaining_boxes": 426717,
+    "method": "Interval enclosures of each Bernoulli KL contribution over branch-and-bound boxes, at the candidate expenditure-share vector.",
+    "caveat": "The enclosure logic is valid in real arithmetic, but this floating-point implementation is not formally verified with directed rounding. The gap is still material; this is not a global saddle certificate."
   }
 }
