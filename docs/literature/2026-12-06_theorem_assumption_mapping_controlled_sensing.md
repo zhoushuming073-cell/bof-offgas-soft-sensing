@@ -259,7 +259,71 @@ This captures the key state-dependent availability mechanism in the controlled-M
 
 ---
 
-## 5. Critical additional comparison: Degenne & Serré (2026 preprint)
+## 5. Closest nested-action prior: Ham et al. (2026), SCALE
+
+**Reference:** D. W. Ham, X. Zhao, S. Jasin & F. Yang, “Human–AI-Powered Hypothesis Testing: Cost-Aware Selective AI Scoring and Sequential Human Escalation,” arXiv:2609.28859v1, submitted 2026-09-24. [Full manuscript](https://arxiv.org/html/2609.28859v1). This is a preprint, not yet peer-reviewed.
+
+This is the closest direct prior to the **nested conditional verification and pilot-calibrated cost design** in Stage 14.
+
+### Model assumptions
+
+- Each item has an unobserved binary ground-truth label \(X_i\sim\mathrm{Bernoulli}(p_h)\) under one of two **simple** hypotheses \(H_0:p=p_0\) and \(H_1:p=p_1\).
+- The acquired item pool size N is selected and paid for in advance.
+- An AI query returns a report from a finite alphabet \(\mathcal R\), with known strictly positive conditional pmfs \(f_x(r)=P(R=r\mid X=x)\).
+- A human query reveals the exact ground-truth label.
+- The policy may query AI only, query a human directly, query AI and then selectively escalate to a human conditional on the observed report, or stop.
+- Data acquisition, AI scoring and human review have separate costs.
+- The policy must satisfy both type-I and type-II error constraints.
+
+### Theorem 4.6 — adaptive transcript-KL decomposition
+
+The KL divergence between transcript laws decomposes into:
+1. information from direct AI-only observations;
+2. information from direct human labels;
+3. the additional **report-conditional residual KL** from a human label obtained after the AI report.
+
+This is the same basic accounting principle used in Stage 14: a second measurement of an item contributes only the information remaining after the first measurement is known.
+
+### Lemma 4.7 and Proposition 4.8 — report-dependent follow-up frontier
+
+For each testing direction h, the follow-up frontier \(\Psi_h(s)\) is nondecreasing, concave and continuous. It is the solution of a linear program allocating a limited expected human-escalation fraction across AI reports according to their residual information. The dual has a positive-part form, and the optimal report-dependent escalation rule is bang-bang except at ties.
+
+This is structurally very close to Stage 14's positive-part dual and bang-bang rule \(r^*(x)=1\{K_{\mu^*}(x)>c_G(x)\}\). The fact that the first-stage signal is called an AI report in SCALE and a covariate/reference predictor in Stage 14 does not make the selective follow-up principle new.
+
+### Theorem 4.11 — selective-scoring cost lower bound
+
+SCALE derives a cost lower bound for every feasible policy, combining item-acquisition cost, direct AI information, direct human information and report-dependent escalation information.
+
+**Mapping:** this directly overlaps with Stage 14's generic lower-bound decomposition and cost-aware selective verification. The specific KL kernels and latent-risk functional differ, but the general cost/information accounting principle is established.
+
+### Theorems 5.2 and 5.3 — finite-sample feasibility and first-order optimality
+
+Theorem 5.2 proves finite-sample type-I/type-II feasibility of SCALE using sequential likelihood boundaries and a full-human fallback on the pre-acquired pool. Theorem 5.3 proves first-order cost optimality in a balanced small-error regime.
+
+**Important distinction:** SCALE chooses the pool size in advance and then adapts sensing/stopping within that pool. Stage 14 allows the number of target units itself to be a stopping-time decision. However, sequential stopping and adaptive sensing are independently established by the controlled-sensing literature; the fixed-pool distinction does not rescue a generic asymptotic-optimality novelty claim.
+
+### Theorem 6.3 and Corollary 6.5 — unknown measurement channel and pilot cost
+
+SCALE estimates the AI-output channel from paired AI–human pilot observations, uses a guarded plug-in policy, and proves first-order optimality. Corollary 6.5 explicitly charges the one-time paired-pilot acquisition, AI and human costs and still obtains a first-order optimal total cost.
+
+**Mapping:** this is especially damaging to any claim that “unknown reference accuracy + pilot calibration + first-order cost optimality” is new. Stage 14's positive/negative anchor samples play the role of calibration observations for the imperfect reference channel. The difference is that SCALE's human label is exact and its hypotheses are simple; Stage 14's reference G remains imperfect and the false-safe set is composite.
+
+### Residual differences
+
+SCALE does not directly cover:
+- a continuous covariate X and an unrestricted function \(\eta(x)\);
+- a composite safety threshold \(q\le q_0\) versus \(q>q_0\);
+- an imperfect reference label even after the costly follow-up;
+- bounded-purity rather than known-status calibration cohorts;
+- heat-level dependence or process drift.
+
+These are the only plausible remaining directions. They need to be formulated as real statistical structure, not as relabelling AI as a reference sensor.
+
+**Novelty consequence:** Stage 14's nested follow-up, positive-part allocation, transcript-KL accounting, finite-sample validity, first-order optimality and pilot-cost inclusion are all present in SCALE or the preceding controlled-sensing literature. Do not claim them as new principles.
+
+---
+
+## 6. Critical additional comparison: Degenne & Serré (2026 preprint)
 
 **Reference:** R. Degenne & G. Serré, “The optimal rates of sequential testing and bandit identification,” arXiv:2612.05673v1, submitted 2026-12-03. [HTML manuscript](https://arxiv.org/html/2612.05673v1). This is a new preprint, not yet peer-reviewed.
 
@@ -302,7 +366,7 @@ For the smooth, dominated Stage 14 model, the bipolar rate \(D^*\) should be com
 
 ---
 
-## 6. Continuous actions are a limit of finite-action designs
+## 7. Continuous actions are a limit of finite-action designs
 
 The remaining formal difference from the finite-arm literature is that \(\mathcal R\) is uncountable. This alone is unlikely to be a strong novelty claim.
 
@@ -348,7 +412,7 @@ This proposition shows that the continuous-action **design coefficient** is the 
 
 ---
 
-## 7. Theorem-by-theorem novelty audit of Stage 14
+## 8. Theorem-by-theorem novelty audit of Stage 14
 
 | Stage 14 result | Existing overlap | Novelty verdict |
 |---|---|---|
@@ -373,7 +437,7 @@ The existing papers do not present this exact industrial acquisition architectur
 
 ---
 
-## 8. Research decision: stop stacking generic theorems and change the question
+## 9. Research decision: stop stacking generic theorems and change the question
 
 ### Claims to retire
 
