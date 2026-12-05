@@ -1,0 +1,123 @@
+{
+  "status": "exact population identification and LP checks; no BOF validation or finite-sample inference",
+  "assumptions": {
+    "shared_channel": true,
+    "latent_anchor_purity_bounds": {
+      "pi_minus": [
+        0,
+        0.1
+      ],
+      "pi_plus": [
+        0.9,
+        1
+      ]
+    },
+    "observed_target_bracketed": true,
+    "probability_closure": "0 <= f < s <= 1; endpoints on f=0 or s=1 are sharp limits for a strict-interior model",
+    "strict_model_feasibility": "Checked by maximizing a common slack over the three probability constraints; both synthetic examples have strict feasible interior points, with minimum-slack optimum 0.01."
+  },
+  "examples": {
+    "upper_corner_infeasible": {
+      "observed_rates": {
+        "p_target": 0.2,
+        "p_minus": 0.01,
+        "p_plus": 0.9
+      },
+      "D": 0.89,
+      "R": 0.21348314606741572,
+      "rectangle_outer_bound": {
+        "q_lower": 0.19213483146067414,
+        "q_upper": 0.29213483146067415
+      },
+      "sharp_identified_closure": {
+        "q_lower": 0.19213483146067414,
+        "q_upper": 0.2222222222222222
+      },
+      "lower_witness": {
+        "pi_minus": 0,
+        "pi_plus": 0.9,
+        "kappa": 0.9888888888888889,
+        "f": 0.01,
+        "s": 0.9988888888888889,
+        "q": 0.19213483146067414
+      },
+      "upper_witness": {
+        "pi_minus": 0.011111111111111112,
+        "pi_plus": 1,
+        "kappa": 0.9,
+        "f": 0,
+        "s": 0.9,
+        "q": 0.2222222222222222
+      },
+      "upper_rectangle_corner_feasible": false,
+      "width_overstatement": 0.07,
+      "decision_at_q0_0_25": {
+        "rectangle": "not certifiable from outer bound",
+        "sharp_identified_set": "population-level safe side is identified"
+      },
+      "strict_model_feasible": true,
+      "strict_feasibility_margin": 0.01
+    },
+    "lower_corner_infeasible": {
+      "observed_rates": {
+        "p_target": 0.2,
+        "p_minus": 0.1,
+        "p_plus": 0.99
+      },
+      "D": 0.89,
+      "R": 0.11235955056179776,
+      "rectangle_outer_bound": {
+        "q_lower": 0.10112359550561799,
+        "q_upper": 0.20112359550561798
+      },
+      "sharp_identified_closure": {
+        "q_lower": 0.11111111111111113,
+        "q_upper": 0.20112359550561798
+      },
+      "lower_witness": {
+        "pi_minus": 0,
+        "pi_plus": 0.9888888888888889,
+        "kappa": 0.9,
+        "f": 0.1,
+        "s": 1,
+        "q": 0.11111111111111113
+      },
+      "upper_witness": {
+        "pi_minus": 0.1,
+        "pi_plus": 1,
+        "kappa": 0.9888888888888889,
+        "f": 0.0011111111111111044,
+        "s": 0.99,
+        "q": 0.20112359550561798
+      },
+      "lower_rectangle_corner_feasible": false,
+      "width_overstatement": 0.010000000000000009,
+      "strict_model_feasible": true,
+      "strict_feasibility_margin": 0.01
+    }
+  },
+  "feasibility_polytope": {
+    "variables": [
+      "pi_minus",
+      "pi_plus"
+    ],
+    "constraints": [
+      "pi_plus - pi_minus >= D",
+      "p_minus*(pi_plus-pi_minus) - D*pi_minus >= 0",
+      "(1-p_minus)*(pi_plus-pi_minus) - D*(1-pi_minus) >= 0"
+    ],
+    "interpretation": [
+      "kappa <= 1",
+      "f >= 0",
+      "s <= 1"
+    ],
+    "sharp_endpoints": "two linear programs over the purity rectangle intersected with these half-spaces"
+  },
+  "local_cost_scope": "The Stage 18 delta-method coefficient using q_U=pi_minus_max+(1-pi_minus_max)R is valid only when the upper purity corner is feasible and remains the active LP vertex. Other active vertices require differentiating the LP value function; active-set switches are nonregular.",
+  "literature_scope": {
+    "obradovic_2024": "Sharp partial identification and uniform moment-inequality inference for imperfect reference tests; identification alone is not a novelty claim.",
+    "hui_walter_1980": "Point identification is possible with at least two conditionally independent tests in multiple populations with differing prevalences; independence requires scientific justification.",
+    "koning_van_meer_2026": "Anytime-valid sequentialization of fixed-horizon tests, including composite nulls; anytime validity alone is not novel.",
+    "degenne_serre_2026": "Composite-null finite-arm sequential testing; compare D* with the KL max-min rate."
+  }
+}
