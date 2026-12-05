@@ -238,7 +238,9 @@ Not established:
 - validity of any proposed purity bounds in BOF operations;
 - any empirical result on the uploaded industrial data.
 
-The anytime-validity construction itself is established methodology. Howard et al. develop general time-uniform confidence sequences; Koning and van Meer (2026) show that valid fixed-horizon tests can be sequentialized without losing their terminal test. Our LP projection is a transparent model-specific implementation, not a claim that confidence sequences or optional stopping are new.
+The anytime-validity construction itself is established methodology. Howard et al. develop general time-uniform confidence sequences; Koning and van Meer (2026) show that valid fixed-horizon tests can be sequentialized without losing their terminal test. In addition, Skiredj et al. (2026 preprint) already prove a characteristic-cost theorem for a partially identified scalar target with independent priced Bernoulli streams, including a charged pilot construction. SCALE (Ham et al., 2026 preprint) already studies nested first-stage signals followed by selective costly adjudication. These works block any generic novelty claim based only on partial identification, adaptive Bernoulli allocation, pilot calibration, or selective second-stage verification.
+
+The LP projection here is a transparent model-specific implementation, not a new confidence-sequence or sequential-certification principle. A defensible increment would have to arise from the exact feasibility-corrected common-channel geometry and an additional operationally justified action—most plausibly direct status adjudication of selected calibration units—and survive a theorem-level comparison with Skiredj et al. and SCALE.
 
 The next nontrivial question is whether direct adjudication of selected calibration units can shrink the purity intervals enough to cross the population-identification boundary, and how to allocate costs between target proxy sampling, anchor proxy sampling and direct adjudication. That requires a new value-of-information and cost-frontier analysis. The current three-stream proxy-only procedure cannot overcome an identified-set overlap.
 
@@ -248,3 +250,5 @@ The next nontrivial question is whether direct adjudication of selected calibrat
 2. Koning, N. W., & van Meer, S. (2026). Anytime validity is free: inducing sequential tests. *Journal of the Royal Statistical Society: Series B*, 88(4), 1366–1384. https://doi.org/10.1093/jrsssb/qkag050
 3. Obradović, F. (2024). Measuring diagnostic test performance using imperfect reference tests: A partial identification approach. *Journal of Econometrics*, 244(1), 105842. https://doi.org/10.1016/j.jeconom.2024.105842
 4. Hui, S. L., & Walter, S. D. (1980). Estimating the error rates of diagnostic tests. *Biometrics*, 36, 167–171.
+5. Skiredj, A., Skiredj, A., & El Fallah Seghrouchni, A. (2026). Sequential Certification of Partially Identified Product Targets: Information Limits and Adaptive Sampling. arXiv:2611.07567v1. https://arxiv.org/abs/2611.07567
+6. Ham, D. W., Zhao, X., Jasin, S., & Yang, F. (2026). Human–AI-Powered Hypothesis Testing: Cost-Aware Selective AI Scoring and Sequential Human Escalation. arXiv:2609.28859v1. https://arxiv.org/abs/2609.28859
