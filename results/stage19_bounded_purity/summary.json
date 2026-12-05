@@ -1,0 +1,147 @@
+{
+  "status": "exact one-stratum partial-identification result; synthetic only",
+  "true_latent_world": {
+    "f": 0.1,
+    "s": 0.9,
+    "q": 0.3,
+    "pi_minus": 0.05,
+    "pi_plus": 0.9
+  },
+  "observed_proxy_rates": {
+    "p_target": 0.34,
+    "p_negative": 0.14,
+    "p_positive": 0.82
+  },
+  "purity_bounds": {
+    "pi_minus": [
+      0,
+      0.1
+    ],
+    "pi_plus": [
+      0.85,
+      1
+    ]
+  },
+  "sharp_identified_set": {
+    "D": 0.68,
+    "R": 0.29411764705882343,
+    "q_lower": 0.24999999999999992,
+    "q_upper": 0.3647058823529411,
+    "identified_width": 0.11470588235294119
+  },
+  "endpoint_reconstructions": [
+    {
+      "pi_minus": 0,
+      "pi_plus": 0.85,
+      "f": 0.14,
+      "s": 0.9400000000000001,
+      "kappa": 0.8,
+      "q": 0.24999999999999992,
+      "reconstructed_rates": [
+        0.34,
+        0.14,
+        0.82
+      ],
+      "max_abs_rate_error": 0
+    },
+    {
+      "pi_minus": 0.1,
+      "pi_plus": 1,
+      "f": 0.06444444444444446,
+      "s": 0.82,
+      "kappa": 0.7555555555555555,
+      "q": 0.3647058823529411,
+      "reconstructed_rates": [
+        0.34,
+        0.14,
+        0.82
+      ],
+      "max_abs_rate_error": 1.11e-16
+    }
+  ],
+  "all_corner_reconstructions": [
+    {
+      "pi_minus": 0,
+      "pi_plus": 0.85,
+      "f": 0.14,
+      "s": 0.94,
+      "kappa": 0.8,
+      "q": 0.25
+    },
+    {
+      "pi_minus": 0.1,
+      "pi_plus": 1,
+      "f": 0.06444444444444446,
+      "s": 0.82,
+      "kappa": 0.7555555555555555,
+      "q": 0.3647058823529411
+    },
+    {
+      "pi_minus": 0,
+      "pi_plus": 1,
+      "f": 0.14,
+      "s": 0.8200000000000001,
+      "kappa": 0.68,
+      "q": 0.29411764705882343
+    },
+    {
+      "pi_minus": 0.1,
+      "pi_plus": 0.85,
+      "f": 0.04933333333333334,
+      "s": 0.9560000000000001,
+      "kappa": 0.9066666666666667,
+      "q": 0.32058823529411756
+    }
+  ],
+  "decision_regions": {
+    "threshold_0_35": {
+      "q0": 0.35,
+      "identified_set_crosses_threshold": true,
+      "proxy_only_uniform_certification": false,
+      "reason": "same observable rates admit both a safe and an unsafe latent world"
+    },
+    "threshold_0_40": {
+      "q0": 0.4,
+      "identified_set_entirely_safe": true,
+      "proxy_only_population_certifiable": true
+    }
+  },
+  "local_proxy_only_cost": {
+    "certifiable": true,
+    "margin": 0.03529411764705892,
+    "R_null_boundary": 0.33333333333333337,
+    "delta_R": 0.03921568627450994,
+    "A": [
+      0.2244,
+      0.059991695501730134,
+      0.012768166089965385
+    ],
+    "S_R": 1.0158103090688315,
+    "allocation_per_cost_budget": [
+      0.46633585725992255,
+      0.17049747603967888,
+      0.06422306355357323
+    ],
+    "cost_shares": [
+      0.46633585725992255,
+      0.34099495207935776,
+      0.1926691906607197
+    ],
+    "sample_counts_at_budget": [
+      4663.358572599225,
+      1704.9747603967887,
+      642.2306355357323
+    ],
+    "actual_cost": 10000,
+    "local_cost_coefficient_per_log_alpha": 2902.136017529557,
+    "profile_kl_optimizer_success": true,
+    "profile_kl_boundary_parameters": [
+      0.3523107224601866,
+      0.12895039538413622,
+      0.7990313766122851
+    ],
+    "profile_kl_exact": 3.3656366407581375,
+    "profile_kl_quadratic": 3.4457378770663194,
+    "profile_kl_exact_over_quadratic": 0.9767535317061379
+  }
+}
