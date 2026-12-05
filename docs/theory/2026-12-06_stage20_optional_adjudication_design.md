@@ -326,17 +326,44 @@ Established in this stage:
 3. A five-action local efficient-information design can quantify the cost-optimal mixture of target proxy, anchor proxy and paired anchor adjudication.
 
 Not established:
-- a global minimax allocation over the full composite unsafe set;
+- a numerical solution of the global five-action information game \(\Gamma(\vartheta)\); its general finite-arm composite-null sequential theory is already available and should be applied rather than reproved;
 - a finite-sample confidence sequence for the nonlinear latent parameter set;
-- a matching sequential upper bound under adaptive action selection;
+- a model-specific verification that the Degenne–Serré finite-arm theorem and its weighted-cost extension apply at every parameter point, including endpoint-purity boundaries;
 - uniform attainability at purity-boundary points where some paired-cell probabilities vanish;
 - superiority over the multi-population latent-class and sequential controlled-sensing literature.
+
+### Global five-action information game and prior-art implication
+
+Let \(\mathcal A=\{T_G,-_G,+_G,-_{VG},+_{VG}\}\), and let \(P_\vartheta^a\) be the finite-alphabet observation law under action a. For a safe parameter \(\vartheta\), define
+\[
+\Gamma(\vartheta)=
+\sup_{w\in\Delta_5}
+\inf_{\vartheta':q'\ge q_0}
+\sum_{a\in\mathcal A}
+\frac{w_a}{c_a}
+D_{\rm KL}(P_\vartheta^a\Vert P_{\vartheta'}^a).
+\tag{20.9}
+\]
+This is the cost-normalized finite-arm composite-null information game. The stopped-KL lower bound is
+\[
+E_\vartheta[C_\tau]\ge
+\frac{\operatorname{kl}(1-\beta,\alpha)}{\Gamma(\vartheta)}
+\]
+whenever \(\Gamma(\vartheta)>0\).
+
+The two pairs in Theorem 20.2 imply:
+- if \(w_{+_{VG}}=0\), Pair A is an unsafe alternative with zero information under every action assigned positive weight, so \(\Gamma(\vartheta_{S,A})=0\);
+- if \(w_{-_{VG}}=0\), Pair B similarly gives \(\Gamma(\vartheta_{S,B})=0\).
+
+Thus a design that is uniformly informative over the full endpoint-purity parameter space must assign positive weight to both paired actions. When both paired actions are present, their joint observation-law map identifies \((f,s,\pi_-,\pi_+)\) over the stated purity rectangle, and the target proxy identifies q. On a compact parameter subset with probabilities bounded away from degenerate cells and a strict safe margin, this yields positive \(\Gamma\). Boundary cases require separate support/regularity treatment.
+
+**Prior-art consequence:** with five finite actions and finite observation alphabets, this is a finite-arm composite-null sequential-testing problem. Degenne & Serré (2026), Theorem 6.9, directly supplies the unweighted finite-arm composite-null expected-sample-size framework. A cost-weighted design replaces pull fractions by expenditure fractions \(w_a=c_an_a/\sum_b c_bn_b\); this is a routine weighted extension, with non-uniform-cost precedent in Nitinawarat–Veeravalli (2015), Theorem 5.1. Therefore a global lower bound and matching first-order sequential upper bound are not open as a general theoretical principle. The remaining work is to verify the exact regularity conditions, compute \(\Gamma(\vartheta)\) for the five-action model, and establish whether the endpoint-purity geometry yields a useful explicit design.
 
 ### Novelty assessment
 
 The generic five-action Fisher design is standard. The potential contribution is the **identification-regime-dependent calibration requirement**: proxy-only evidence is sufficient when the Stage 19 identified set lies entirely on one side of the threshold, impossible when it crosses, and costly paired adjudication becomes necessary to leave the crossing regime. The O(log(1/alpha)) lower bound formalizes why this is not merely a pilot-estimation problem.
 
-The next proof gate is to characterize the full composite null's least-favourable paired-calibration alternatives and establish a matching e-process upper bound with a cost-optimal design. Only after that should we decide whether the result is sufficiently distinct from SCALE and latent-class validation design.
+The next proof gate is to compute the model-specific \(\Gamma(\vartheta)\), characterize its least-favourable paired-calibration alternatives, and verify the finite-arm composite-null theorem's conditions. Do not develop a new generic sequential-optimality theorem. Only after this calculation should we decide whether the endpoint-purity necessity result is sufficiently distinct from SCALE and latent-class validation design.
 
 **Decision:** continue to the global composite-null and sequential-attainability proof. No SCI Q2 readiness claim. No BOF empirical validation.
 
@@ -345,3 +372,4 @@ The next proof gate is to characterize the full composite null's least-favourabl
 1. Ham, D. W., Zhao, X., Jasin, S., & Yang, F. (2026). Human–AI-Powered Hypothesis Testing: Cost-Aware Selective AI Scoring and Sequential Human Escalation. arXiv:2609.28859v1. https://arxiv.org/abs/2609.28859
 2. Deshmukh, A., Bhashyam, S., & Veeravalli, V. V. (2021). Sequential controlled sensing for composite multihypothesis testing. *Sequential Analysis*, 40, 259–289. https://doi.org/10.1080/07474946.2021.1912525
 3. Nitinawarat, S., & Veeravalli, V. V. (2015). Controlled sensing for sequential multihypothesis testing with controlled Markovian observations and non-uniform control cost. *Sequential Analysis*, 34(1), 1–24. https://doi.org/10.1080/07474946.2014.961864
+4. Degenne, R., & Serré, G. (2026). The optimal rates of sequential testing and bandit identification. arXiv:2612.05673v1. https://arxiv.org/abs/2612.05673
