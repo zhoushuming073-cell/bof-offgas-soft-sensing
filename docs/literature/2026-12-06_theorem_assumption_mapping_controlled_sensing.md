@@ -382,34 +382,44 @@ Retain Stage 14 as:
 
 The current model assumes genuinely known negative and positive anchor populations. The existing BOF feasibility audit has not established that such independently verified populations exist at useful scale. If they do not exist, the present model is not the right physical model, regardless of how elegant its dual is.
 
-### Candidate replacement research question
+### Immediate continuation after the Stage 14 audit
 
-A more defensible direction is:
+The repository has already advanced beyond Stage 14: Stage 16 derives a one-stratum weak-identification frontier, and Stage 17 derives a nonparametric coverage obstruction and a capped square-root audit propensity. These are the current candidate line, not an invitation to restart with another generic theorem.
 
-**Finite-sample robust safety certification for an industrial soft sensor when both the reference channel and the calibration labels are imperfect.**
+A separate comparison against Salim–Welsh (2009) and Amorim et al. (2021) now shows that:
+- the Stage 17 square-root propensity is a cost-adjusted Neyman allocation;
+- the Stage 16 Schur complement is a nuisance-profiled efficient-information calculation;
+- the exact blind-region result is a positivity/coverage obstruction familiar from missing-data and two-phase sampling.
 
-Instead of assuming perfectly known-status anchors, let the negative and positive calibration populations have bounded but unknown contamination:
+See [the Stage 17 two-phase validation comparison](2026-12-06_stage17_two_phase_validation_comparison.md).
+
+The next defensible step is therefore to integrate the actual cheap proxy W and heat-level sampling into the current model, and compare its local design against model-based and design-based validation schemes under the same estimand, cost and error criterion. This requires explicit treatment of the ten-heat clustering and within-heat dependence; row-level independence is invalid.
+
+### Contaminated-anchor model as a fallback, not the immediate main path
+
+If the BOF measurement audit confirms that no known-status anchors exist, a possible alternative is finite-sample robust safety certification with imperfect calibration labels. Let the negative and positive calibration populations have bounded but unknown contamination:
 \[
 P(V=1\mid A_-)\le\varepsilon_-,
 \qquad
 P(V=0\mid A_+)\le\varepsilon_+.
 \]
-Then the anchor observations no longer identify f and s pointwise. The problem becomes one of partial identification:
+The problem would become partial identification:
 - derive the sharp identified set for \((f,s,q)\);
-- determine when the safety threshold is identifiable/certifiable at all;
+- determine when the safety threshold is identifiable/certifiable;
 - build a finite-sample confidence region with time-uniform coverage;
-- allocate a limited validation budget across target observations and imperfect calibration populations to minimize the worst-case width of the identified risk interval;
-- certify safety only when the robust upper confidence bound is below \(q_{\max}\).
+- allocate a limited validation budget to minimize the worst-case width of the identified risk interval.
 
-This is only a **candidate**, not yet a validated new contribution. Its value depends on whether BOF process records, laboratory measurements, maintenance events, or engineering interventions can justify credible bounds \(\varepsilon_-,\varepsilon_+\). If no defensible calibration or contamination information exists, the correct result may be a non-identifiability theorem and a data-collection recommendation, not an optimization algorithm.
+This is only a candidate. It is not automatically novel: Salim–Welsh already study two-phase prevalence estimation without a gold-standard test using random-effects latent-class models. Any replacement must demonstrate a decision-specific sequential certification result that is not just a re-expression of latent-class estimation.
 
 ### Required gates before new theorem development
 
-1. Establish what the BOF target risk event actually is and how it is observed.
-2. Audit whether any negative/positive anchors exist and whether their label purity can be bounded independently.
-3. Identify whether the reference channel's sensitivity/specificity can plausibly be treated as constant across X.
-4. Establish whether P_X is known, estimated, or subject to distribution shift.
-5. Only then formulate the robust identified set and its statistical confidence procedure.
+1. Define the target risk event and establish an observable or independently adjudicated label.
+2. Determine whether V_sat is the intended target or only a narrow sensor-quality proxy.
+3. Identify a physically valid calibration observable C and its measurement equation; CO2 or cumulative oxygen consumption cannot be relabelled as C without validation.
+4. Establish whether positive/negative anchor samples exist, or whether credible contamination bounds can be justified.
+5. Recover heat timestamps, acquisition synchronization, analyzer identity, units and campaign metadata.
+6. Use whole heats as the independent resampling/splitting units; ten heats are a very small cluster count.
+7. Only then formulate the next confidence and design problem.
 
 ---
 
