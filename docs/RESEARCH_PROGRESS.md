@@ -43,6 +43,15 @@ Last updated: 2026-12-06
 - [Theory note](theory/2026-12-06_stage5_endogenous_structural_trust.md) ([4737f11](https://github.com/zhoushuming073-cell/bof-offgas-soft-sensing/commit/4737f11235f26389066e793dffd2e8cb239e21f8)); [numerical solver](../scripts/stage5_joint_information_cost.py).
 - Status: conditional proofs and numerical sanity check only. Independent representative target labels, known masses/costs and defensible broad parameter bounds unverified for BOF. Established controlled-sensing and active-inference literature is close. Next investigate decision-relevant violations and finite-budget comparison, not compulsory verification of all coordinates regardless of utility.
 
+### Stage 5 supplement — Split-stream calibration and randomized audit
+- S5C-T14–S5C-T15: independent calibration confidence, randomized per-stratum violation audits, and contamination-mixture structural intervals.
+- S5C-T16: honest positive/negative/abstain certification using audit-inflated intervals and independent risk labels.
+- S5C-T17: cost-adjusted subset threshold based on audited interval widths; S5C-T18: cube-root calibration/audit allocation for a planned structural width.
+- S5C-T19: explicit three-cost optimization over calibration, audit and full-label certification; S5C-T20: information lower bound for detecting a violation-rate increase.
+- This is a conservative disjoint-stream alternative, not a replacement for canonical Stage 5's shared-label joint-information design. It assumes an exact gold-standard violation flag and a calibration observable with a validated mean equation. No BOF validation.
+- [Split-stream theory note](theory/2026-12-06_stage5_randomized_audit_joint_cost.md). Commits: [5e64892](https://github.com/zhoushuming073-cell/bof-offgas-soft-sensing/commit/5e64892a1eea894e41c9322619ab1dad597fe82e), [db66918](https://github.com/zhoushuming073-cell/bof-offgas-soft-sensing/commit/db669183f3ea17cdefc066b8b09e0c924df8fc07).
+- Next: implement and test coverage/power; compare its total cost against shared-label reuse before selecting a paper's main method.
+
 ## Stage 6 — Decision-relevant structural audit and minimum safe decision cost
 - S6-T19–T23: directional weighted damage, exact union-of-halfspaces representation, KL cost lower bound and allocation program, audit redundancy criterion and covering identity, and matching high-power asymptotic minimax coefficient under the compact independent Bernoulli model.
 - Fixed-subset fiber criterion distinguishes defensible omission from unsupported trust. Sign-only certification remains the least demanding decision objective; directional damage tolerance adds an explicit separate guarantee.
