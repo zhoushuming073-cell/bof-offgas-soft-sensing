@@ -20,7 +20,7 @@ Null false certificate rates 1.33%,53.76%,93.62%,1.42%; invalid box 99.89% wrong
 
 ## Repair
 With independent representative heats, G_i=sum D_it/T_i is bounded regardless of within-heat dependence, so apply Stage 3 to heat-level means. Equal-heat estimand E G differs from frame-weighted E(TG)/E(T); positive denominator allows sign testing of bounded heat totals if T has a known bound. No verified independence across actual heats; no beta-mixing rate estimated. Finite historical population inference is not future heat inference.
-For e(w)=distance(mu_T(w),[A(w),B(w)), projection yields |Delta-Delta_projected|<=2 E|h|e. A justified bound kappa on this term enlarges [L0,U0] to [L0-kappa,U0+kappa]. Without a calibrated bound no unconditional validity. Arbitrary omitted-stratum misspecification is not detectable by sampling H1 alone.
+For e(w)=distance(mu_T(w),[A(w),B(w)], projection yields |Delta-Delta_projected|<=2 E|h|e. A justified bound kappa on this term enlarges [L0,U0] to [L0-kappa,U0+kappa]. Without a calibrated bound no unconditional validity. Arbitrary omitted-stratum misspecification is not detectable by sampling H1 alone.
 
 ## External exploratory benchmark
 Fixed source-only group split (212 train,91 holdout; sklearn random_state=2026). Same holdout condition IDs in SET1 and SET2. Predict third stored response normalized by training range .77–1.25 using StandardScaler and Ridge(alpha=100); first 512 wavelengths versus all 1024, predictions clipped to [0,1]. No target fitting. Both predictors optical, not process versus optical BOF comparison.
