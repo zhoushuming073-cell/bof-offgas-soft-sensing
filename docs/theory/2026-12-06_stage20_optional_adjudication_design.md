@@ -118,6 +118,86 @@ E[C_{VG}]
 \]
 This bound is pair-specific. Uniform optimal design must optimize over all unsafe alternatives; the most informative paired cohort can change with the least-favourable alternative.
 
+## 3.1 Theorem 20.2 — both paired anchor types can be separately necessary
+
+The aggregate bound (20.3) does not by itself show that both paired actions are needed. Under purity intervals that include the endpoints \(\pi_-=0\) and \(\pi_+=1\), we can construct two separate indistinguishable pairs.
+
+### Pair A: positive paired adjudication is necessary
+
+Take \(q_0=0.28\), purity bounds \(\pi_-\in[0,0.25]\), \(\pi_+\in[0.70,1]\), and the two worlds
+\[
+\vartheta_{S,A}=(q,f,s,\pi_-,\pi_+)
+=(0.25,0.10,0.90,0,0.75),
+\]
+\[
+\vartheta_{U,A}
+=(0.30769231,0.10,0.75,0,0.92307692).
+\]
+Both have exactly the same proxy rates
+\[
+(p_T,p_-,p_+)=(0.30,0.10,0.70).
+\]
+The negative cohort is pure V=0 in both worlds, so its paired \((V,G)\) distribution is identical: V=0 and G is Bernoulli(0.10). The positive paired distributions differ, with
+\[
+d_{+,A}=D_{\rm KL}(P_{\vartheta_{S,A}}^{+_{VG}}
+\Vert P_{\vartheta_{U,A}}^{+_{VG}})
+=0.19327947.
+\]
+All other action laws are identical. Therefore every uniformly valid policy must satisfy
+\[
+\boxed{
+E_{\vartheta_{S,A}}[N_+^{VG}]
+\ge
+\frac{\operatorname{kl}(1-\beta,\alpha)}{0.19327947}.
+}
+\]
+If \(c_+^{VG}=2\), the positive paired-adjudication cost is at least
+\[
+10.34771\,\operatorname{kl}(1-\beta,\alpha).
+\]
+
+### Pair B: negative paired adjudication is necessary
+
+Take
+\[
+\vartheta_{S,B}
+=(0.25,0.10,0.90,0.125,1),
+\]
+\[
+\vartheta_{U,B}
+=(0.31818182,0.02,0.90,0.20454545,1).
+\]
+Both have exactly the same proxy rates
+\[
+(p_T,p_-,p_+)=(0.30,0.20,0.90).
+\]
+The positive cohort is pure V=1 in both worlds, so its paired \((V,G)\) distribution is identical: V=1 and G is Bernoulli(0.90). The negative paired distributions differ, with
+\[
+d_{-,B}=D_{\rm KL}(P_{\vartheta_{S,B}}^{-_{VG}}
+\Vert P_{\vartheta_{U,B}}^{-_{VG}})
+=0.09560089.
+\]
+All other action laws are identical. Therefore
+\[
+\boxed{
+E_{\vartheta_{S,B}}[N_-^{VG}]
+\ge
+\frac{\operatorname{kl}(1-\beta,\alpha)}{0.09560089}.
+}
+\]
+If \(c_-^{VG}=2\), the negative paired-adjudication cost is at least
+\[
+20.92031\,\operatorname{kl}(1-\beta,\alpha).
+\]
+
+### Consequence and scope
+
+The two pairs prove a uniform-design necessity statement over a parameter space containing both pure-anchor boundaries: positive paired adjudication is necessary at one admissible safe point, and negative paired adjudication is necessary at another. Both requirements are \(\Omega(\log(1/\alpha))\) when \(\beta\to0\).
+
+This does **not** imply that both paired actions are necessary at every interior parameter point. If the purity parameter space is bounded away from \(\pi_-=0\) and \(\pi_+=1\), one paired cohort may contain both latent classes and identify both f and s. The separate necessity is driven by allowing the endpoint-purity configurations.
+
+The proof is the same stopped-KL/data-processing argument as Theorem 20.1, but the constructed pairs isolate one paired action at a time. It is a model-specific identifiability result, not a new general sequential-testing theorem.
+
 ## 4. Interior observationally equivalent example
 
 Use the Stage 19 observable rates
