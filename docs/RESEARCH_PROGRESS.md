@@ -52,6 +52,8 @@ Last updated: 2026-12-06
 - [Split-stream theory note](theory/2026-12-06_stage5_randomized_audit_joint_cost.md). Commits: [5e64892](https://github.com/zhoushuming073-cell/bof-offgas-soft-sensing/commit/5e64892a1eea894e41c9322619ab1dad597fe82e), [db66918](https://github.com/zhoushuming073-cell/bof-offgas-soft-sensing/commit/db669183f3ea17cdefc066b8b09e0c924df8fc07).
 - Next: implement and test coverage/power; compare its total cost against shared-label reuse before selecting a paper's main method.
 
+- Reproducible split-stream validation: 5,000 synthetic runs per null/positive/negative world. Null false certificate 3/5,000; correct margin certification 4,999/5,000 in each direction. All three strata audited; only one selected for full labels. Hypothetical cheap-proxy scenario gave 32.8% saving versus direct-label Hoeffding upper bound; saving vanishes if proxy costs approach full-label costs.
+- [Simulation script](../scripts/stage5_split_stream_validation.py), [results](../results/stage5_split_stream_validation/README.md). This is a separate-stream synthetic check, not BOF validation.
 ## Stage 6 — Decision-relevant structural audit and minimum safe decision cost
 - S6-T19–T23: directional weighted damage, exact union-of-halfspaces representation, KL cost lower bound and allocation program, audit redundancy criterion and covering identity, and matching high-power asymptotic minimax coefficient under the compact independent Bernoulli model.
 - Fixed-subset fiber criterion distinguishes defensible omission from unsupported trust. Sign-only certification remains the least demanding decision objective; directional damage tolerance adds an explicit separate guarantee.
