@@ -64,7 +64,6 @@ def solve_continuous(c0=0.05):
     cost_shares = [costs[j] * counts_per_cost[j] for j in range(3)]
 
     grid = np.linspace(0, 1, 6)
-    rvals = [propensity(float(x), tau)]
     rvals = [propensity(float(x), tau) for x in grid]
 
     blind_mass = 0.2
