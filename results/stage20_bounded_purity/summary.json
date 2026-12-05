@@ -13,7 +13,8 @@
       ]
     },
     "observed_target_bracketed": true,
-    "probability_closure": "0 <= f < s <= 1; endpoints on f=0 or s=1 are sharp limits for a strict-interior model"
+    "probability_closure": "0 <= f < s <= 1; endpoints on f=0 or s=1 are sharp limits for a strict-interior model",
+    "strict_model_feasibility": "Checked by maximizing a common slack over the three probability constraints; both synthetic examples have strict feasible interior points, with minimum-slack optimum 0.01."
   },
   "examples": {
     "upper_corner_infeasible": {
@@ -53,7 +54,9 @@
       "decision_at_q0_0_25": {
         "rectangle": "not certifiable from outer bound",
         "sharp_identified_set": "population-level safe side is identified"
-      }
+      },
+      "strict_model_feasible": true,
+      "strict_feasibility_margin": 0.01
     },
     "lower_corner_infeasible": {
       "observed_rates": {
@@ -88,7 +91,9 @@
         "q": 0.20112359550561798
       },
       "lower_rectangle_corner_feasible": false,
-      "width_overstatement": 0.010000000000000009
+      "width_overstatement": 0.010000000000000009,
+      "strict_model_feasible": true,
+      "strict_feasibility_margin": 0.01
     }
   },
   "feasibility_polytope": {
