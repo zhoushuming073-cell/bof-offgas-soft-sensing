@@ -315,6 +315,12 @@ Their result does not solve the expected-cost-optimal adaptive allocation proble
 
 SCALE is the closest direct prior for nested follow-up. It already derives a transcript-KL decomposition, a report-dependent residual-information frontier, a cost lower bound, finite-sample feasibility, first-order optimality, and a pilot-calibrated extension that explicitly charges the paired pilot cost. Its exact human label and two simple prevalence hypotheses differ from the bounded-purity model, but it rules out novelty claims based only on conditional verification, report-dependent escalation, pilot calibration, or generic sequential cost optimality. The residual candidate is the partially identified reference channel and the composite decision boundary, not the nested action structure itself. [SCALE manuscript](https://arxiv.org/html/2609.28859v1).
 
+### Skiredj et al. (2026): sequential certification of partially identified targets
+
+Skiredj, Skiredj & El Fallah Seghrouchni (arXiv:2611.07567v1, 2026-11-05) study independent Bernoulli ticket streams with separate prices, a partially identified scalar target, an answer-dependent information game, globally honest sequential certification, and a charged pilot. Their Theorem 3.1 gives a sharp high-confidence expected-cost coefficient for their product/hidden-gate geometry; Theorem 10.4 treats precision-aware pilots and joint limits.
+
+The bounded-purity model is a three-ticket analogue: the observed parameters are ((p_T,p_-,p_+)), the identified interval is ([q_L,q_U]), and the answer set is SAFE, UNSAFE or empty depending on its relation to (q_0). Their exact product/gate theorem does not automatically cover our LP-defined interval, but the answer-dependent information-game framework is close. Any extension must prove continuity/strict-feasibility conditions for the LP value functions and handle active-set switches. A generic sequential-certification theorem for partially identified Bernoulli targets is not a defensible novelty claim. [Manuscript](https://arxiv.org/html/2611.07567v1).
+
 ### Degenne & Serré (2026 preprint) and controlled sensing
 
 For a finite set of acquisition actions, Degenne & Serré's composite-null finite-arm testing result is directly relevant; Nitinawarat–Veeravalli provide precedent for non-uniform control costs in finite controlled Markov models. The continuous-action extension and the specific feasible-purity geometry remain to be assessed, but generic sequential information allocation is not a novelty claim.
