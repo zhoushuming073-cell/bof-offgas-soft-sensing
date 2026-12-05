@@ -1,0 +1,70 @@
+{
+  "status": "exact model-specific inverse-KL information game; synthetic only; no BOF validation",
+  "model": {
+    "observed_Bernoulli_rates": {
+      "p_target": 0.34,
+      "p_minus": 0.14,
+      "p_plus": 0.82
+    },
+    "costs": {
+      "target": 1,
+      "negative_anchor": 2,
+      "positive_anchor": 3
+    },
+    "pi_minus_upper": 0.1,
+    "q0": 0.4,
+    "common_channel_and_upper_corner_active": true
+  },
+  "game": {
+    "D": 0.68,
+    "R": 0.29411764705882343,
+    "q_upper": 0.3647058823529411,
+    "margin": 0.03529411764705892,
+    "r0": 0.33333333333333337,
+    "false_safe_halfspace_coefficients": [
+      1,
+      -0.6666666666666666,
+      -0.33333333333333337
+    ],
+    "characteristic_rate_D_star": 0.00034011377714478756,
+    "exact_cost_coefficient": 2940.1925684836247,
+    "least_favourable_alternative": [
+      0.3524254284704799,
+      0.12753023396966615,
+      0.8022158174721051
+    ],
+    "least_favourable_boundary_residual": 7.77e-16,
+    "kl_by_stream": [
+      0.00034011377714478756,
+      0.0006802275542895751,
+      0.0010203413314343627
+    ],
+    "kl_per_cost_by_stream": [
+      0.00034011377714478756,
+      0.00034011377714478756,
+      0.00034011377714478756
+    ],
+    "optimal_cost_fractions": [
+      0.468718721,
+      0.30360619,
+      0.227675089
+    ],
+    "sample_count_fractions": [
+      0.67304656,
+      0.21797839,
+      0.10897505
+    ],
+    "all_three_constraints_active": true
+  },
+  "local_approximation": {
+    "cost_using_r0": 2941.4182240422874,
+    "relative_gap_vs_exact": -0.012944,
+    "cost_using_Stage19_R_weights": 2902.1360175295763,
+    "conclusion": "Stage 19 local Neyman coefficient is the small-margin quadratic limit of the exact characteristic cost; the finite-margin discrepancy is expected."
+  },
+  "scope": {
+    "exact_root_requires": "The false-safe set is the half-space induced by the active upper purity corner and the least-favourable projection remains inside p_plus > p_minus.",
+    "noncorner_case": "Must solve over the union of feasible-purity LP active-set regions; no closed form claimed.",
+    "novelty": "Model-specific evaluation of the existing answer/allocation information game; not a new general sequential optimality theorem."
+  }
+}
