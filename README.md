@@ -1,1 +1,36 @@
-# bof-offgas-soft-sensing
+# BOF Off-Gas Soft Sensing — Research Repository
+
+This repository develops a research programme for statistically defensible soft sensing in basic oxygen furnace (BOF) off-gas monitoring. The current theory studies imperfect proxy measurements, bounded-purity calibration cohorts, partial identification, and the information cost of selective direct adjudication.
+
+**Research status (6 December 2026):** theoretical prototypes and synthetic experiments are being developed. The current results are not yet validated on BOF production data and do not establish an SCI Q2-level novelty claim.
+
+## Research map
+
+- [Research progress log](docs/RESEARCH_PROGRESS.md) — chronological record of assumptions, theorem audits, corrections, experiments and decisions.
+- [Feasibility-corrected identified set](docs/theory/2026-12-06_bounded_purity_feasibility_correction.md) — exact LP projection under probability constraints.
+- [Anytime-valid confidence projection](docs/theory/2026-12-06_bounded_purity_anytime_confidence_projection.md) — beta-mixture confidence sequences and finite-sample false-safe control under iid streams and a common channel.
+- [Global proxy-only characteristic cost](docs/theory/2026-12-06_bounded_purity_global_characteristic_cost.md) — perspective-polytope representation and inverse-KL/LP computation.
+- [Stage 20 — optional anchor adjudication](docs/theory/2026-12-06_stage20_optional_adjudication_design.md) — pairwise calibration lower bounds and local five-action Fisher design.
+- [Stage 21 — three-ticket characteristic cost](docs/theory/2026-12-06_stage21_three_ticket_characteristic_cost.md) — simple-corner formula and its feasibility qualification.
+- [Stage 22 — five-action characteristic game](docs/theory/2026-12-06_stage22_five_action_global_game.md) — nonconvex max–min game and numerical saddle candidate; global optimality remains unproved.
+
+## Reproducibility
+
+The theory scripts require Python, NumPy and SciPy. Example commands:
+
+~~~bash
+python scripts/bounded_purity_identified_set_lp.py
+python scripts/bounded_purity_anytime_confidence_projection.py
+python scripts/bounded_purity_global_characteristic_cost.py
+python scripts/stage20_optional_adjudication_design.py
+python scripts/stage21_three_ticket_characteristic_cost.py
+python scripts/stage22_five_action_game.py
+~~~
+
+Synthetic outputs are stored under the corresponding results/ subdirectories. They are methodological checks, not industrial validation.
+
+## Maintained assumptions and limitations
+
+The current sequential results rely on explicit assumptions including fixed iid acquisition streams, a shared misclassification channel across calibration cohorts, bounded anchor purities, and a specified observation/action cost structure. These assumptions must be checked or replaced before drawing conclusions about BOF operation. In particular, within-heat dependence, channel drift, cohort-specific sensitivity/specificity, and the physical meaning and cost of direct adjudication remain open empirical design questions.
+
+The former competition repository is a separate archive and is not modified as part of this research project.
