@@ -55,7 +55,7 @@ The current files provide:
 - **Sequence:** within-heat row order.
 
 They do **not** explicitly provide:
-- **V:** a gold-standard structural-failure / transfer-restriction violation flag;
+- **V:** no explicit gold-standard structural-failure / transfer-restriction label. However, an exact *narrow sensor-quality proxy* can be derived from ADC saturation; see Section 8.
 - **C:** an independently documented calibration reference whose conditional expectation is known to equal the structural center m on the same scale as the conditional risk mean;
 - timestamps proving that spectrum, oxygen consumption, CO2 and CO were physically acquired synchronously rather than joined by sequence after acquisition.
 
@@ -99,3 +99,26 @@ The Zenodo flame archive contains flame spectra and associated experiment files,
 The data provide a promising paired spectral–process–gas record, but not the gold-standard structure-failure variable or validated calibration reference required by the current theory. The immediate empirical route is a heat-held-out CO soft-sensing study with the two wavelength-grid families handled explicitly. The full three-channel certification paper must wait for paired V/C acquisition metadata or be narrowed to a different, identifiable estimand.
 
 No raw data were uploaded to GitHub. No claims of device identity, physical synchrony, measurement units, independence across heats, or SCI readiness are made.
+
+
+## 8. Refinement: a directly observable but narrow candidate audit flag
+
+A raw spectral ADC clipping flag can be constructed without a learned model:
+\[
+V^{sat}_{h,t}=\mathbf 1\{\max_{k=1,\ldots,2047}X_{h,t,k}\ge65,535\}.
+\]
+A direct scan of the converted workbook exports found 14,805 spectral cells at the 16-bit ceiling, concentrated in 92 rows across eight heats (0.677% of all rows). Per-heat saturated rows were: 6B03206=1, 6B03271=1, 6C02057=12, 6C02058=40, 6C02059=7, 6C02060=5, 6C02107=15, 6C02108=11; 6B03205 and 6B03270 had none. This agrees with the repository's existing unresolved-issues audit of 14,805 clipped cells and its warning that 432 persistently saturated core cells lack clean local neighbors.
+
+This flag is exact for *observed ADC clipping*, but it is not a gold-standard label for every kind of structural transfer failure or natural spectral artifact. It can instantiate V only after narrowing the scientific claim to a saturation-conditioned risk restriction. Saturated rows are sparse and clustered in only eight heats; the count 92 must not be treated as 92 independent units. Their positions are concentrated toward later within-heat sequence regions in several heats, so saturation is potentially confounded with blow stage and cumulative oxygen state. A comparison of CO means by saturation status is descriptive only and cannot establish a causal effect.
+
+With two frozen predictors and a held-out CO label, D_{h,t} can be computed on the same row as V_sat. Thus the current archive can support a **paired VD audit for the narrow ADC-saturation event** in principle. It does not yet support a broad physical-structure audit. C remains unresolved: neither CO2 nor cumulative oxygen consumption is a valid calibration reference for E[D|V=0] merely because it is present in the workbook. A same-scale measurement equation and physical units are required.
+
+## 9. Reconciliation with existing repository audits
+
+The current repository already contains substantial work that must not be duplicated:
+- reference/competition/UNRESOLVED_ISSUES.md documents the scenario-dependent timebase reconstruction, unresolved exact wall-clock times for 6C02057, gas-channel unit ambiguity, ADC clipping and unlabelled natural spikes.
+- experiments/claim2_matched/README.md records fixed-horizon and leave-one-heat-out matched comparisons.
+- results/claim3_redesign/VERDICT.md retains a negative verdict on a validated accuracy-improving core algorithm and documents partial identification, sparse feedback and randomized paired risk-audit experiments on the same ten heats.
+- docs/theory/2026-12-06_stage8_finite_sample_efficiency.md contains the latest synthetic finite-sample evidence-efficiency comparisons.
+
+The uploaded Data.zip SHA-256 is cb662ce5ea17c247d0733ec8a4245fec37abf82d823a0ddc08597b300d95a727, matching the corrected archive hash pinned in research_data/ORIGINAL_DATA_ACCESS.md. The next empirical analysis must reuse the existing frozen predictions and audits where valid, not rerun model selection on the same ten heats and describe it as independent validation.
