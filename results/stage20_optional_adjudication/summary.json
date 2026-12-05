@@ -1,0 +1,105 @@
+{
+  "status": "synthetic five-action local design; no BOF validation",
+  "true_parameter_q_f_s_pi_minus_pi_plus": [
+    0.3,
+    0.1,
+    0.9,
+    0.05,
+    0.9
+  ],
+  "action_order": [
+    "target_proxy",
+    "negative_proxy",
+    "positive_proxy",
+    "negative_paired_VG",
+    "positive_paired_VG"
+  ],
+  "costs": [
+    0.3,
+    0.2,
+    0.2,
+    2,
+    2
+  ],
+  "pairwise_adjudication_lower_bound": {
+    "q0": 0.32,
+    "safe_parameter": [
+      0.26,
+      0.132,
+      0.932,
+      0.01,
+      0.86
+    ],
+    "unsafe_parameter": [
+      0.35470588235294126,
+      0.072,
+      0.8275555555555555,
+      0.09,
+      0.99
+    ],
+    "safe_proxy_rates": [
+      0.34,
+      0.14,
+      0.82
+    ],
+    "unsafe_proxy_rates": [
+      0.3400000000000001,
+      0.13999999999999999,
+      0.82
+    ],
+    "max_abs_proxy_rate_difference": 1.11e-16,
+    "negative_paired_kl_safe_to_unsafe": 0.08369331425943118,
+    "positive_paired_kl_safe_to_unsafe": 0.292328958280577,
+    "paired_count_lower_bound_per_kl": 3.4208037612209505,
+    "paired_cost_lower_bound_per_kl_if_both_cost_2": 6.841607522441901
+  },
+  "local_optimal_design": {
+    "success": true,
+    "weights": [
+      0.60540636,
+      0.23246123,
+      0.07790619,
+      0.05587538,
+      0.02835084
+    ],
+    "cost_shares": [
+      0.44067175,
+      0.11280478,
+      0.03780497,
+      0.27114243,
+      0.13757606
+    ],
+    "average_cost_per_observation": 0.41214783526479776,
+    "efficient_information_per_observation": 0.7608854327845137,
+    "efficient_information_per_cost": 1.8461468620735522,
+    "fisher_matrix_rank": 5,
+    "fisher_matrix_eigenvalues": [
+      0.29013949,
+      0.58453473,
+      1.0243437,
+      2.25571701,
+      5.31748188
+    ],
+    "proxy_only_fisher_rank": 3,
+    "proxy_only_efficient_information": 1.11e-16,
+    "local_cost_coefficient_delta_0_05_per_log_alpha": 433.33497265838173,
+    "profile_kl_checks": [
+      {
+        "delta": 0.05,
+        "null_q": 0.35,
+        "success": true,
+        "profile_kl_exact_per_observation": 0.0009201656830702667,
+        "profile_kl_quadratic_per_observation": 0.0009511067909806423,
+        "exact_over_quadratic": 0.967468313543978,
+        "least_favourable_parameter": [
+          0.35,
+          0.08164633,
+          0.8693389,
+          0.06382014,
+          0.91688037
+        ],
+        "exact_cost_coefficient_per_log_alpha": 447.9061139181007
+      }
+    ]
+  }
+}
