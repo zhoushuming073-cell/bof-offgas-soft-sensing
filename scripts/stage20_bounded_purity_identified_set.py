@@ -45,13 +45,27 @@ def identified_interval(p_target, p_minus, p_plus, pi_minus_max, pi_plus_min):
     hi = linprog(-objective, A_ub=A, b_ub=b, bounds=bounds, method="highs")
     if not lo.success or not hi.success:
         return {
-            "feasible": False,
+            "feasible_closure": False,
+            "strict_model_feasible": False,
             "message": "No latent parameter tuple satisfies the observed rates, purity bounds and probability constraints.",
             "D": d,
             "R": r,
             "A_ub": A.tolist(),
             "b_ub": b.tolist(),
         }
+
+    # Strict 0 < f < s < 1 is equivalent to strict positivity of all
+    # three slacks: y-x-D, p_minus*(y-x)-D*x, and
+    # (1-p_minus)*(y-x)-D*(1-x). Maximize their common minimum.
+    A_strict = np.column_stack([A, np.ones(3)])
+    strict = linprog(
+        np.array([0.0, 0.0, -1.0]),
+        A_ub=A_strict,
+        b_ub=b,
+        bounds=bounds + [(0.0, None)],
+        method="highs",
+    )
+    strict_margin = float(strict.x[2]) if strict.success else 0.0
 
     def reconstruct(x):
         pi_m, pi_p = map(float, x)
@@ -77,7 +91,10 @@ def identified_interval(p_target, p_minus, p_plus, pi_minus_max, pi_plus_min):
     rect_lo = r * pi_plus_min
     rect_hi = (1.0 - r) * pi_minus_max + r
     return {
-        "feasible": True,
+        "feasible_closure": True,
+        "strict_model_feasible": bool(strict.success and strict_margin > 1e-10),
+        "strict_feasibility_margin": strict_margin,
+        "strict_model_note": "The closure LP gives sharp infimum/supremum only when a strict-interior feasible point exists; otherwise the strict model is empty.",
         "D": d,
         "R": r,
         "sharp_closure": {
