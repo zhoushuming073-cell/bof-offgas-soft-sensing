@@ -22,7 +22,10 @@ def bern_kl(p, q):
 def cat_kl(p, q):
     p = np.asarray(p, dtype=float)
     q = np.asarray(q, dtype=float)
-    return float(np.sum(p * np.log(p / q)))
+    mask = p > 0
+    if np.any(q[mask] <= 0):
+        return float("inf")
+    return float(np.sum(p[mask] * np.log(p[mask] / q[mask])))
 
 
 def observable(theta):
@@ -206,6 +209,51 @@ def pairwise_adjudication_bound():
     }
 
 
+def separate_anchor_necessity():
+    # Pair A: the negative cohort is pure V=0, so only positive paired adjudication differs.
+    safe_a = np.array([0.25, 0.10, 0.90, 0.0, 0.75])
+    unsafe_a = np.array([0.2 / 0.65, 0.10, 0.75, 0.0, 0.6 / 0.65])
+    os_a, ou_a = observable(safe_a), observable(unsafe_a)
+    d_plus = cat_kl(os_a["PP"], ou_a["PP"])
+
+    # Pair B: the positive cohort is pure V=1, so only negative paired adjudication differs.
+    safe_b = np.array([0.25, 0.10, 0.90, 0.125, 1.0])
+    unsafe_b = np.array([0.28 / 0.88, 0.02, 0.90, 0.18 / 0.88, 1.0])
+    os_b, ou_b = observable(safe_b), observable(unsafe_b)
+    d_minus = cat_kl(os_b["MP"], ou_b["MP"])
+
+    def rates(obs):
+        return [obs["T"], obs["M"], obs["P"]]
+
+    return {
+        "q0": 0.28,
+        "purity_bounds": {"pi_minus": [0.0, 0.25], "pi_plus": [0.70, 1.0]},
+        "positive_paired_action_necessary": {
+            "safe_parameter": safe_a.tolist(),
+            "unsafe_parameter": unsafe_a.tolist(),
+            "safe_proxy_rates": rates(os_a),
+            "unsafe_proxy_rates": rates(ou_a),
+            "max_abs_proxy_rate_difference": float(np.max(np.abs(np.asarray(rates(os_a)) - np.asarray(rates(ou_a))))),
+            "negative_paired_kl": cat_kl(os_a["MP"], ou_a["MP"]),
+            "positive_paired_kl": d_plus,
+            "positive_paired_count_lower_bound_per_log_alpha": 1.0 / d_plus,
+            "positive_paired_cost_lower_bound_per_log_alpha_if_cost_2": 2.0 / d_plus,
+        },
+        "negative_paired_action_necessary": {
+            "safe_parameter": safe_b.tolist(),
+            "unsafe_parameter": unsafe_b.tolist(),
+            "safe_proxy_rates": rates(os_b),
+            "unsafe_proxy_rates": rates(ou_b),
+            "max_abs_proxy_rate_difference": float(np.max(np.abs(np.asarray(rates(os_b)) - np.asarray(rates(ou_b))))),
+            "negative_paired_kl": d_minus,
+            "positive_paired_kl": cat_kl(os_b["PP"], ou_b["PP"]),
+            "negative_paired_count_lower_bound_per_log_alpha": 1.0 / d_minus,
+            "negative_paired_cost_lower_bound_per_log_alpha_if_cost_2": 2.0 / d_minus,
+        },
+        "scope": "Both paired action types are separately necessary for a uniform guarantee when the purity parameter space includes pi_minus=0 and pi_plus=1; not necessarily at every interior point.",
+    }
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--output", default="")
@@ -220,6 +268,7 @@ def main():
                          "negative_paired_VG", "positive_paired_VG"],
         "costs": costs,
         "pairwise_adjudication_lower_bound": pairwise_adjudication_bound(),
+        "separate_anchor_necessity": separate_anchor_necessity(),
         "local_optimal_design": optimize_design(theta, costs),
     }
     output = json.dumps(result, indent=2)
