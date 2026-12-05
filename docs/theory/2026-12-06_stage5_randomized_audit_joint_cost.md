@@ -1,6 +1,6 @@
-# Stage 5 — Randomized structural audits and joint supervision-cost optimization
+# Stage 5 supplement — Split-stream calibration, randomized audits and joint supervision-cost optimization
 Date: 2026-12-06
-Status: conditional theory; T14–T20 proved under explicit sampling and audit assumptions. No BOF implementation or empirical validation yet. Extends Stages 1–4; it does not claim a new general theory of sequential testing.
+Status: alternative split-stream extension to the canonical shared-information Stage 5 note. S5C-S5C-T14–S5C-S5C-T20 are conditional results under explicit assumptions. Calibration, audit and risk labels are disjoint independent streams; this is conservative and must be compared against the canonical shared-label design. No BOF implementation or empirical validation. It does not claim a new general theory of sequential testing.
 
 ## 1. Estimand, strata and three independent data streams
 Freeze baseline and fusion predictors. For one independent target experimental unit (preferably a heat, not a frame), define the paired loss difference
@@ -22,7 +22,7 @@ Three independent data streams are used; samples are not reused across streams i
 
 The calibration, audit and certification units must be independent across the three streams. If the same label is reused, the joint dependence must be modeled; it cannot be counted three times.
 
-## 2. T14 — Simultaneous calibration and randomized-audit bounds
+## 2. S5C-T14 — Simultaneous calibration and randomized-audit bounds
 Choose error allocations delta_C, delta_A in (0,1). In stratum j take n^C_j calibration observations and n^A_j randomized audits, with n^A_j>=1. Define
 \[
 \hat m_j=n_C^{-1}\sum_l C_{j,l},\quad
@@ -44,7 +44,7 @@ On the audit event, q_j<=bar q_j and bar q_j<=q_j+2v_j. Thus all strata are cove
 
 Randomization is within each stratum: audited units are sampled uniformly from its target-unit population, not selected by model disagreement. For an online randomized stratum scheduler, require P(J_t=j|F_{t-1})>=p_min>0 for every j. Then P(stratum j is not audited in the next n opportunities)<= (1-p_min)^n, and under repeated conditionally randomized opportunities each stratum is audited infinitely often almost surely. A finite fixed-budget design instead imposes n^A_j>=1 for every stratum. Merely assigning positive probabilities without enough finite-budget opportunities does not guarantee that every stratum is observed in a short run.
 
-## 3. T15 — Robust structural interval under an audited violation fraction
+## 3. S5C-T15 — Robust structural interval under an audited violation fraction
 Clip the calibrated non-violating interval to physical support:
 \[
 a^0_j=\max(\ell_j,\hat m_j-s_j-u_j),\qquad
@@ -73,7 +73,7 @@ It obeys W_j<=2(s_j+u_j)+R_j bar q_j, after clipping. If bar q_j=1, W_j=R_j: the
 
 This is a contamination-mixture bound. It is not a claim that the audit proves the pointwise physical model true. It only bounds the target mass of violations and their worst-case contribution using the known support.
 
-## 4. T16 — Honest three-action risk certification
+## 4. S5C-T16 — Honest three-action risk certification
 Choose a subset S of strata for full risk-label acquisition. For j in S take n^R_j independent representative D observations and let Dbar_j be their mean. For j not in S use the midpoint c^S_j=(L^S_j+U^S_j)/2. Define
 \[
 \hat\Delta_S=\sum_{j\notin S}\pi_jc^S_j+
@@ -109,7 +109,7 @@ delta_C+delta_A+beta_R\le beta
 and satisfy the strict margin condition. A convenient choice is alpha_R=alpha-delta_C-delta_A and beta_R=beta-delta_C-delta_A, with delta_C+delta_A<min(alpha,beta).
 This yields full-parameter-space false-certificate control and power at both +/-gamma. It is not merely a binary test on the separated class.
 
-## 5. T17 — Cost-optimal risk-label subset and threshold
+## 5. S5C-T17 — Cost-optimal risk-label subset and threshold
 Let c^R_j>0 be the cost of one full risk label, w_j=pi_jR_j, z_j=W_j/R_j. For a fixed S define
 \[
 A_c(S)=\sum_{j\in S}w_j\sqrt{c^R_j},\quad
@@ -160,7 +160,7 @@ C_R^{LB}\ge
 \]
 This matches the upper bound in order as alpha_R,beta_R decrease, up to constants depending on epsilon. It is a conditional lower bound, not valid for arbitrary non-endpoint-realizable BOF observations or extra informative audit channels.
 
-## 6. T18 — Calibration and audit allocation for a target structural width
+## 6. S5C-T18 — Calibration and audit allocation for a target structural width
 For ex-ante planning, let q^0_j be a defensible design cap on the violation mass. It is a planning scenario, not a fact inferred from the audit. On the two-sided audit event, if q_j<=q^0_j then bar q_j<=q^0_j+2v_j. Consequently
 \[
 W_j\le 2s_j+R_jq^0_j+2u_j+2R_jv_j.
@@ -203,7 +203,7 @@ Integer ceilings, minimum audit quotas, and calibration feasibility are enforced
 
 If actual q_j exceeds q^0_j, the audit coverage result remains valid because the operational interval uses observed bar q_j. The planned width/cost guarantee may fail; recompute S and the risk budget from the realized W_j, acquire more labels if feasible, or abstain. Never retain the smaller planned width after an audit contradicts it.
 
-## 7. T19 — Unified three-cost optimization
+## 7. S5C-T19 — Unified three-cost optimization
 Fix epsilon>0 and use gamma_*=gamma-epsilon to make the strict certification margin explicit. For confidence splits satisfying delta_C+delta_A<min(alpha,beta), set alpha_R=alpha-delta_C-delta_A and beta_R=beta-delta_C-delta_A. The ex-ante continuous design problem is
 \[
 \min_{\delta_C,\delta_A,\{Wbar_j\},S,\{n^R_j\}}
@@ -220,11 +220,11 @@ subject to
 \[
 w^0_j<Wbar_j\le R_j
 \]
-for strata using the structural route. A stratum may instead use the label-only route Wbar_j=R_j; the randomized audit floor n^A_j>=1 is retained if ongoing no-blind-stratum monitoring is required. The objective explicitly includes calibration, audit and full-label certification costs. For fixed Wbar, the optimal risk subset and risk-label cost are given by T17; for fixed Wbar, the interior calibration/audit allocation is given by T18. The remaining outer optimization over Wbar and confidence splits is finite-dimensional and can be solved numerically; because route activation and integer ceilings create discrete choices, do not call the entire integer problem globally convex. Enumerate structural/label-only route choices or use mixed-integer branch-and-bound, then solve each continuous subproblem.
+for strata using the structural route. A stratum may instead use the label-only route Wbar_j=R_j. If ongoing no-blind-stratum monitoring is required, add the mandatory audit-floor cost sum_j c^A_j n^A_{j,min} to every design and impose n^A_j>=n^A_{j,min}; for active structural routes, the displayed interior KKT solution applies only when it exceeds this floor, otherwise solve the corresponding boundary problem. Calibration is not purchased for a label-only stratum. The objective explicitly includes calibration, audit and full-label certification costs. The split-stream design does not reuse audit/calibration observations as risk labels; the canonical Stage 5 shared-information design may be cheaper when the same observations can legitimately serve both roles. For fixed Wbar, the optimal risk subset and risk-label cost are given by S5C-T17; for fixed Wbar, the interior calibration/audit allocation is given by S5C-T18. The remaining outer optimization over Wbar and confidence splits is finite-dimensional and can be solved numerically; because route activation and integer ceilings create discrete choices, do not call the entire integer problem globally convex. Enumerate structural/label-only route choices or use mixed-integer branch-and-bound, then solve each continuous subproblem.
 
 An equivalent post-audit operational optimization replaces planned Wbar_j by the realized audit-inflated W_j and chooses S,n^R to minimize remaining certification cost. This conditional re-optimization is valid because the structural confidence event was constructed independently of the risk-label stream.
 
-## 8. T20 — Audit cost is information-theoretically unavoidable
+## 8. S5C-T20 — Audit cost is information-theoretically unavoidable
 In one stratum consider testing H0:q=q0 against H1:q=q1, 0<q0<q1<1. Any audit test with false-invalid probability at most delta and detection probability at least 1-beta must, by stopped-experiment change of measure and data processing, satisfy
 \[
 n^A D_{KL}(\mathrm{Bern}(q_1)\Vert\mathrm{Bern}(q_0))
@@ -240,13 +240,13 @@ For q0 bounded away from 0 and 1 and q1-q0=eta small, KL is of order eta^2/[q0(1
 Similarly, estimating m_j to accuracy u_j from bounded calibration observations has a two-point Bernoulli lower bound of order (R^C_j)^2 log(1/delta)/u_j^2. These bounds show that calibration and auditing are not free preprocessing; they consume genuine information and budget.
 
 ## 9. Properties and proof summary
-1. **Simultaneous validity:** T14–T15 give all structural intervals coverage at least 1-delta_C-delta_A. T16 adds risk-label tails. Hence false positive and false negative certificates are each controlled at their respective nulls; at Delta=0 their union is at most alpha.
+1. **Simultaneous validity:** S5C-T14–S5C-T15 give all structural intervals coverage at least 1-delta_C-delta_A. S5C-T16 adds risk-label tails. Hence false positive and false negative certificates are each controlled at their respective nulls; at Delta=0 their union is at most alpha.
 2. **Power:** If 2B(S)+e_alpha+e_beta<gamma, correct certification at either margin is at least 1-beta.
 3. **No permanently blind stratum:** every stratum has n^A_j>=1 in a finite audit cycle; a persistent randomized scheduler with probabilities bounded below audits each stratum infinitely often almost surely.
 4. **Monotone robustness:** for fixed calibration/audit observations, W_j is nondecreasing in bar q_j and in u_j, since partial derivatives are R_j-(b^0_j-a^0_j)>=0 and 2(1-bar q_j)>=0. More precise audit/calibration bounds cannot widen the structural interval. If bar q_j=1, the procedure falls back to full physical support.
 5. **Cost monotonicity:** higher per-unit costs cannot lower the minimum cost; larger gamma weakly reduces it; smaller alpha/beta weakly increases it. These follow by nesting of feasible sets and the explicit threshold/cost expressions.
-6. **Audit allocation:** the KKT solution in T18 is unique on the interior and allocates precision according to cube-root cost/range tradeoffs.
-7. **Risk allocation:** T17 is optimal within the fixed-subset Hoeffding design class; the cost-adjusted allocation is n^R_j proportional to pi_jR_j/sqrt(c^R_j).
+6. **Audit allocation:** the KKT solution in S5C-T18 is unique on the interior and allocates precision according to cube-root cost/range tradeoffs.
+7. **Risk allocation:** S5C-T17 is optimal within the fixed-subset Hoeffding design class; the cost-adjusted allocation is n^R_j proportional to pi_jR_j/sqrt(c^R_j).
 8. **Misspecification safety:** qbar is computed from the actual audit, not frozen at q0. A violated planning cap can increase cost or force abstention but cannot justify keeping an invalid narrow interval.
 
 ## 10. Synthetic algebra check and limitations
