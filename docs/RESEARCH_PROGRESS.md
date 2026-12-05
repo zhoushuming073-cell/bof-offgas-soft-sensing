@@ -110,3 +110,12 @@ Last updated: 2026-12-06
 - Molinari (2008) establishes misclassification partial identification; do not claim basic inversion or box bounds as new general theory. Stage 9 V-only redundancy is not generic at unequal costs (see Stage 10 correction).
 - [Theory](theory/2026-12-06_stage10_imperfect_structural_audit.md), [script](../scripts/stage10_noisy_audit.py). Theory commit c16cf0e8eed56cff8d74bf1efd8923455eb9a7be; code commit ac7e8b3c3c152e3514bc855d4196596c2d2d8160.
 - Decision: REVISE AND CONTINUE; not submission-ready for SCI Q2. Next gate: calibrated audit definition and independent validation labels; same-objective proxy/gold-standard cost frontier and full confidence-LP benchmark. No claim of industrial evidence or verified novelty.
+
+
+## Stage 10 — BOF measurement-architecture audit
+- Inspected all ten uploaded heat workbooks after conversion for inspection. Total 13,589 rows, 2,047 spectral channels plus cumulative oxygen consumption, CO2 and CO, with consecutive within-heat sequence and no missingness in the three process/target columns.
+- Identified two non-identical wavelength-grid families: 6B heats 340.535–1,027.963 (median step .3385), 6C heats 339.390–1,023.303 (median step .3370). Their cause/device identity is not documented.
+- Within-heat lag-one correlations are very high: CO .998–1.000, CO2 .994–1.000, cumulative oxygen consumption about 1.000. Rows are not independent; whole heat is the minimum defensible split unit, with only ten clusters.
+- The current BOF files have no explicit gold-standard structural-failure flag V, no validated calibration reference C on the conditional-risk scale, and no timestamps proving physical synchronization. D is derived only after two frozen predictions are evaluated against the same held-out CO label.
+- Conclusion: full C/V/D structural-audit certification is BLOCKED by measurement architecture. Data can support heat-held-out CO soft-sensing experiments, but not the full Stage 9 structural-validity claim. Indoor-fire and Zenodo flame files are different domains and cannot supply BOF V/C labels.
+- [Measurement audit](data/2026-12-06_stage10_bof_measurement_architecture_audit.md). Raw user data were not uploaded to GitHub. No BOF performance experiment run in this audit.
