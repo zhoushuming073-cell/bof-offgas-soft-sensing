@@ -50,3 +50,8 @@ Last updated: 2026-12-06
 - Verified covering identity against direct LP on 200 random boxes, maximum discrepancy 2.22e-16. Not empirical coverage or BOF validation.
 - [Theory note](theory/2026-12-06_stage6_decision_relevant_audit.md) ([8e49858](https://github.com/zhoushuming073-cell/bof-offgas-soft-sensing/commit/8e4985886e88455b9e69cbd4cd2bbad2570b5260)); [numerical script](../scripts/stage6_decision_audit.py).
 - Stage-qualified theorem IDs used because Stage 3 extensions and Stage 5 both use T14–T18. No prior notes overwritten. Current-mean damage is not future physical drift; external tolerance justification, representative independent heats, and novelty audit remain necessary. Next: finite-sample anytime-valid dynamic certification and same-objective benchmark comparisons.
+
+## Stage 7 — Entry result (after Stage 6 checkpoint)
+- S7-P1: common beta-mixture likelihood confidence process controls any false directional certificate over all adaptive sampling times, with reuse of pilot/audit labels and no split of alpha between directions. Exact finite-sample correction recorded.
+- Forced randomized audits with rate t^(-a), 0<a<1, imply eventual correct certification with probability >=1-alpha for strictly safe interior-model worlds; finite-cap power and sequential expected-cost optimality remain open.
+- [Entry note](theory/2026-12-06_stage7_anytime_entry.md) (193df3cd0f928f9c3d07ca5e2aaf38a8627ed314). Preliminary proof only; no new simulation or empirical claim. Next implement clipped empirical KL projection and compare identical decision objectives at fixed caps.
