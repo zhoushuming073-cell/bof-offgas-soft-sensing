@@ -89,7 +89,7 @@ A useful reference center \(c_j\in[a_j,b_j]\) need not be the interval midpoint.
 \[
 \rho_j^-=c_j-a_j,\qquad \rho_j^+=b_j-c_j.
 \]
-For midpoint imputation on unobserved strata,
+For reference-center imputation on unobserved strata,
 \[
 \widehat\Delta_S=
 \sum_{j\in S}\pi_j\bar D_j+\sum_{j\in O}\pi_jc_j,
