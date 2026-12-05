@@ -1,7 +1,7 @@
-# Stage 14 — Continuous-action strong duality, attainment, high-power achievability, and matched literature comparison
+# Stage 14 Supplement — Compact minimax proof, exact threshold benchmark, and matched literature comparison
 
 **Date:** 2026-12-06  
-**Status:** conditional theorem package plus synthetic numerical checks. No BOF validation and no claim that generic controlled-sensing optimality is new.
+**Status:** supplementary theorem proof and benchmark audit for the existing Stage 14 note ([main note](2026-12-06_stage14_continuous_duality_asymptotics.md)). The numerical example here is independent of the earlier Stage 14 synthetic example. No BOF validation and no claim that generic controlled-sensing optimality is new.
 
 ## Executive conclusions
 
