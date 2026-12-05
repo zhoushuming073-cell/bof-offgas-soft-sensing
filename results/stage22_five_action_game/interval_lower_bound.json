@@ -1,0 +1,16 @@
+{
+  "fixed_design_expenditure_shares": [0.44452274552761745, 0.08170733982672881, 0.055614721504775824, 0.2555150918512437, 0.16264010128963413],
+  "fixed_design_inner_feasible_upper": 0.0022729361311648317,
+  "interval_relaxation_lower_bound": 0.001941318946426998,
+  "nodes_expanded": 500000,
+  "remaining_boxes": 426717,
+  "tolerance": 2e-7,
+  "max_nodes": 500000,
+  "elapsed_seconds": 20.28081512451172,
+  "feasible_witness_q_f_kappa_pi_minus_pi_plus": [0.35, 0.07896463119410221, 0.7961965010118371, 0.06379355883569297, 0.9159285048950525],
+  "gamma_lower_bound_from_fixed_design": 0.001941318946426998,
+  "gamma_upper_bound_from_feasible_unsafe_alternative": 0.00227293613116541,
+  "gamma_interval": [0.001941318946426998, 0.00227293613116541],
+  "characteristic_cost_interval": [439.95956872191863, 515.113707533995],
+  "status": "preliminary interval branch-and-bound bound; real-arithmetic enclosure logic, but floating-point implementation is not formally verified with directed rounding"
+}
