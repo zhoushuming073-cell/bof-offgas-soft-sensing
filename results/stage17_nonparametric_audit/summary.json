@@ -1,0 +1,94 @@
+{
+  "date": "2026-12-06",
+  "status": "synthetic nonparametric local-design calculation; no BOF validation",
+  "continuous_solution": {
+    "truth": {
+      "q": 0.25,
+      "f": 0.1,
+      "s": 0.9,
+      "kappa": 0.8,
+      "eta": "0.125 + 0.25*x",
+      "h": "0.2 + 0.2*x"
+    },
+    "costs": {
+      "cheap_target": 0.05,
+      "reference": "1 + 10*x",
+      "negative_anchor": 2,
+      "positive_anchor": 3
+    },
+    "tau": 3.4702273621731377,
+    "propensity_grid": [
+      1,
+      0.8556767257946474,
+      0.6968161240596126,
+      0.6118406889834394,
+      0.5552363779477021,
+      0.5125865520566021
+    ],
+    "minimum_propensity": 0.5125865520566021,
+    "target_cost_per_target_unit": 3.810384398051492,
+    "effective_target_variance_factor": 0.3164119889111474,
+    "target_sqrt_cost_information": 1.0980215416390873,
+    "negative_anchor_variance_factor": 0.050625,
+    "positive_anchor_variance_factor": 0.005625,
+    "total_S": 1.5461234037406995,
+    "local_cost_coefficient_per_log_alpha_over_delta_squared": 7.470304936233517,
+    "sample_counts_per_unit_total_cost": [
+      0.18637940289265195,
+      0.10290189345950532,
+      0.028006348060225072
+    ],
+    "cost_shares": [
+      0.7101771689003141,
+      0.20580378691901063,
+      0.08401904418067521
+    ],
+    "blind_region_counterexample": {
+      "blind_region": "[0.8,1]",
+      "blind_mass": 0.2,
+      "risk_increment": 0.02,
+      "eta_max_before": 0.375,
+      "eta_max_after": 0.475,
+      "q_before": 0.25,
+      "q_after": 0.27,
+      "observed_law_difference": 0
+    }
+  },
+  "discretization": [
+    {
+      "bins": 20,
+      "sqrt_CV": 1.0981040475683073,
+      "direct_optimizer_sqrt_CV": 1.0981040475683073,
+      "max_abs_propensity_difference": 0,
+      "minimum_r": 0.5177218959198743
+    },
+    {
+      "bins": 40,
+      "sqrt_CV": 1.0980420411216043,
+      "direct_optimizer_sqrt_CV": 1.0980420411216043,
+      "max_abs_propensity_difference": 0,
+      "minimum_r": 0.5153059667939363
+    },
+    {
+      "bins": 80,
+      "sqrt_CV": 1.0980265536104084,
+      "direct_optimizer_sqrt_CV": 1.0980265536104084,
+      "max_abs_propensity_difference": 0,
+      "minimum_r": 0.5138931133695781
+    },
+    {
+      "bins": 160,
+      "sqrt_CV": 1.0980228079501448,
+      "direct_optimizer_sqrt_CV": 1.0980228079501448,
+      "max_abs_propensity_difference": 0,
+      "minimum_r": 0.51319261804523
+    },
+    {
+      "bins": 320,
+      "sqrt_CV": 1.0980218572562948,
+      "direct_optimizer_sqrt_CV": 1.0980218572562948,
+      "max_abs_propensity_difference": 0,
+      "minimum_r": 0.5128947550450773
+    }
+  ]
+}
