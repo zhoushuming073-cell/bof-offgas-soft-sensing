@@ -28,17 +28,24 @@ p_-^*\ge\bar\pi_-p_+^*.
 \]
 These are exactly the weak-feasibility conditions for the upper purity corner \((\pi_-,\pi_+)=(\bar\pi_-,1)\). If any condition fails, the scalar root is only a half-space lower bound and the global null-polytope problem in [the feasibility-corrected characteristic-cost addendum](2026-12-06_bounded_purity_global_characteristic_cost.md) must be solved.
 
-For three independent Bernoulli streams with costs \(c_T,c_-,c_+\), the characteristic information rate is
+For three independent Bernoulli streams with costs \(c_T,c_-,c_+\), define the outer-half-space rate
 \[
-D^*(p)=
+D_{\mathcal H}(p)=
 \sup_{w\in\Delta_3}
-\inf_{p'\in\mathcal B}
+\inf_{p'\in\mathcal H}
 \sum_{j\in\{T,-,+\}}\frac{w_j}{c_j}
 \operatorname{kl}(p_j,p_j').
 \]
-Under the interior condition that the minimizing boundary point remains bracketed, this game has an exact one-dimensional inverse-KL solution. Its reciprocal is the characteristic cost; it becomes the first-order expected-cost coefficient only after verifying the answer-set regularity and global-honesty conditions of the Skiredj et al. framework for this LP-defined identified set.
+The global rate uses the true null polytope \(\mathcal B_0\), not \(\mathcal H\):
+\[
+D^*(p)=
+\sup_{w\in\Delta_3}
+\inf_{p'\in\mathcal B_0}
+\sum_j\frac{w_j}{c_j}\operatorname{kl}(p_j,p_j').
+\]
+Since \(\mathcal B_0\subseteq\mathcal H\), \(D_{\mathcal H}(p)\le D^*(p)\). The scalar inverse-KL root computes \(D_{\mathcal H}\). It equals the global rate only when its least-favourable point belongs to \(\mathcal B_0\), as checked by (21.0).
 
-The Stage 19 local Neyman coefficient is recovered as the small-margin quadratic expansion of this exact \(D^*\). Thus the local result is correct in its active-corner regime, but it is not a separate new sequential principle.
+The Stage 19 local Neyman coefficient is recovered as the small-margin quadratic expansion of \(1/D_{\mathcal H}\). It equals the global local coefficient in the active-corner regime, but it is not a separate new sequential principle.
 
 ---
 
@@ -50,9 +57,9 @@ a=(1,-(1-r_0),-r_0)^\top,\qquad g=a^\top p<0.
 \]
 The information game is
 \[
-D^*(p)=
+D_{\mathcal H}(p)=
 \sup_{w\in\Delta_3}
-\inf_{p'\in\mathcal B}
+\inf_{p'\in\mathcal H}
 \sum_j\frac{w_j}{c_j}\operatorname{kl}(p_j,p_j').
 \tag{21.1}
 \]
@@ -60,14 +67,14 @@ D^*(p)=
 The simplex \(\Delta_3\) is compact and convex. The false-safe set is convex, and Bernoulli KL is convex in its second argument. The payoff is linear in w and convex in p'. After closing the parameter cube (the true p is interior, so endpoint KL values are interpreted by limits), Sion's minimax theorem gives
 \[
 \boxed{
-D^*(p)=
-\inf_{p'\in\mathcal B}
+D_{\mathcal H}(p)=
+\inf_{p'\in\mathcal H}
 \max_{j\in\{T,-,+\}}
 \frac{\operatorname{kl}(p_j,p_j')}{c_j}.
 }
 \tag{21.2}
 \]
-This is the standard information-game duality used in sequential testing; the model-specific work is identifying the correct half-space \(\mathcal B\).
+This is the standard information-game duality for the outer half-space. It does not by itself solve the global bounded-purity null problem.
 
 ### Inverse-KL intervals
 
@@ -93,21 +100,21 @@ A point p' has maximum normalized KL distance at most t exactly when each coordi
 Therefore the false half-space intersects the product KL ball exactly when \(\Phi(t)\ge0\). The smallest such radius is the characteristic rate:
 \[
 \boxed{
-D^*(p)=\inf\{t\ge0:\Phi(t)\ge0\}.
+D_{\mathcal H}(p)=\inf\{t\ge0:\Phi(t)\ge0\}.
 }
 \tag{21.3}
 \]
 Under the stated interior/bracketing condition, \(\Phi\) is continuous and strictly increasing at the crossing, so D* is the unique positive root of
 \[
 \boxed{
-u_T(D^*)-(1-r_0)\ell_-(D^*)-r_0\ell_+(D^*)=0.
+u_T(D_{\mathcal H})-(1-r_0)\ell_-(D_{\mathcal H})-r_0\ell_+(D_{\mathcal H})=0.
 }
 \tag{21.4}
 \]
 
 The least-favourable point for the outer half-space is
 \[
-p^*=(u_T(D^*),\ell_-(D^*),\ell_+(D^*)).
+p^*=(u_T(D_{\mathcal H}),\ell_-(D_{\mathcal H}),\ell_+(D_{\mathcal H})).
 \]
 It lies on the half-space boundary. Reconstructing the upper-corner latent witness gives
 \[
@@ -130,7 +137,7 @@ d_j'=
 \operatorname{kl}(p_j,x)\right|_{x=p_j^*}
 =\frac{p_j^*-p_j}{p_j^*(1-p_j^*)}.
 \]
-The KKT conditions for (21.2) give the optimal cost fractions
+The KKT conditions for the outer-half-space game give its optimal cost fractions
 \[
 \boxed{
 w_j^*=
@@ -173,12 +180,12 @@ S(r_0)=
 \]
 Then
 \[
-0=g+\sqrt{2D^*}\,S(r_0)+O(D^*),
+0=g+\sqrt{2D_{\mathcal H}}\,S(r_0)+O(D_{\mathcal H}),
 \]
 and hence
 \[
 \boxed{
-\frac1{D^*(p)}
+\frac1{D_{\mathcal H}(p)}
 =
 \frac{2(1-\bar\pi_-)^2S(r_0)^2}
 {D^2\delta^2}\{1+o(1)\}.
@@ -223,7 +230,7 @@ r_0=1/3.
 
 The scalar inverse-KL root is
 \[
-\boxed{D^*=0.0003401137771,\qquad 1/D^*=2940.19257.}
+\boxed{D_{\mathcal H}=0.0003401137771,\qquad 1/D_{\mathcal H}=2940.19257.}
 \]
 The least-favourable alternative is
 \[
@@ -231,7 +238,7 @@ p^*=(0.35242543,\ 0.12753023,\ 0.80221582).
 \]
 It satisfies the boundary equation to numerical precision and
 \[
-\operatorname{kl}(p_j,p_j^*)/c_j=D^*
+\operatorname{kl}(p_j,p_j^*)/c_j=D_{\mathcal H}
 \]
 for all three streams.
 
@@ -246,9 +253,9 @@ The corresponding normalized observation-count fractions are approximately
 
 The quadratic local approximation using r0 gives
 \[
-1/D^*_{\rm quad}=2941.41822,
+1/D_{\mathcal H,\rm quad}=2941.41822,
 \]
-only 0.0417% above the exact root coefficient. The Stage 19 approximation using R in the allocation weights gives 2902.13602, about 1.29% below the exact coefficient at this finite margin. The discrepancy vanishes as the safety margin shrinks.
+only 0.0417% above the exact root coefficient. The Stage 19 approximation using R in the allocation weights gives 2902.13602, about 1.29% below the exact coefficient at this finite margin. The discrepancy vanishes as the safety margin shrinks. The global-polytope solver in the addendum returns \(D^*\) and agrees with this root in this benchmark because the least-favourable point is feasible.
 
 These values are synthetic mathematical checks, not BOF estimates.
 
@@ -256,7 +263,7 @@ These values are synthetic mathematical checks, not BOF estimates.
 
 ## 4. Literature and novelty boundary
 
-Skiredj et al. (2026), Theorem 3.1, already establish the high-confidence expected-cost characteristic \(1/D^*\) for their partially identified product/gate model, with independent priced Bernoulli tickets and an answer-dependent information game. The present three-ticket reduction is a model-specific specialization of that framework, subject to the feasibility and regularity conditions stated above.
+Skiredj et al. (2026), Theorem 3.1, already establish the high-confidence expected-cost characteristic \(1/D^*\) for their partially identified product/gate model, with independent priced Bernoulli tickets and an answer-dependent information game. The global three-ticket game is a model-specific specialization of that framework. The scalar root in this note is only the outer-half-space reduction; the global-polytope addendum verifies when it equals the true rate.
 
 The exact scalar inverse-KL equation (21.4) is useful because it turns the Stage 20 safety boundary into a directly computable benchmark. It is not a new general information-theoretic theorem. The local square-root allocation is the standard quadratic expansion of the same game.
 
