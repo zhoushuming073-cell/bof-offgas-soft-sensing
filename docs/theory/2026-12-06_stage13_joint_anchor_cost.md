@@ -202,9 +202,9 @@ For each world, 20,000 Monte Carlo paths were generated (seed 3). The test certi
 | True world | Certificates / 20,000 | Rate |
 |---|---:|---:|
 | A (safe) | 5,177 | 25.885% |
-| B (unsafe) | 1 | 0.005% |
-| Q2 (unsafe) | 68 | 0.340% |
-| Q3 (unsafe) | 41 | 0.205% |
+| B (unsafe) | 3 | 0.015% |
+| Q2 (unsafe) | 72 | 0.360% |
+| Q3 (unsafe) | 58 | 0.290% |
 
 The empirical false-certification rates are below 5%; the finite-sample guarantee comes from the e-process argument, not from these Monte Carlo counts. Power is intentionally modest at the near-minimum information allocation. This experiment is a finite three-alternative illustration, not a full composite-null power study.
 
