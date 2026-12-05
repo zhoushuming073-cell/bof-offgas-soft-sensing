@@ -275,15 +275,15 @@ For a fixed instance \(\mu\), a nonempty composite null set \(\Lambda\), and \(0
 =(1+o(1))\frac{\log(1/\delta)}{D^*}.
 \]
 
-### Theorems 6.10 and 6.13 — attainment
+### Theorem 6.10 and Corollary 6.13 — adjacent identification results, not the one-sided test theorem
 
-Theorem 6.10 constructs an algorithm attaining \(D^*\) wherever a countable sequence of e-variable experts determines the rate. Corollary 6.13 gives such an algorithm at all dominated instances on countably generated observation spaces.
+Theorem 6.10 constructs a multi-answer identification algorithm attaining \(D^*\) wherever a countable sequence of e-variable experts determines the rate. Corollary 6.13 gives such an algorithm at all dominated instances on countably generated observation spaces. These results reinforce the broader attainment theory, but they are not the direct theorem for our one-sided safety test. The directly relevant one-sided composite-null testing result is Theorem 6.9.
 
 ### Why this matters for Stage 14
 
 For any **finite** action subset \(\mathcal A_m=\{a_1,\ldots,a_K\}\subset\mathcal A\), define an arm whose observation law under \(\theta\) is \(P_\theta^{a_j}\). The two anchor actions are simply additional arms. The unsafe set \(\mathcal H\) induces a composite null set of arm-law vectors.
 
-Thus, subject to the paper's conditions on the rate and the observation-law class, the finite-action version of Stage 14 is already a composite-null, multi-source sequential testing problem of the type treated by Degenne & Serré. Their exact published theorem is for finitely many arms and unweighted pull count; the extension to unequal costs is a weighted-design modification, for which Nitinawarat's Theorem 5.1 supplies close precedent.
+Thus, subject to the paper's conditions on the rate and the observation-law class, the finite-action version of Stage 14 is already a composite-null, multi-source sequential testing problem of the type treated by Degenne & Serré. Theorem 6.9 is for finitely many arms and unweighted pull count; the extension to unequal costs is a weighted-design modification, for which Nitinawarat's Theorem 5.1 supplies close precedent.
 
 For the smooth, dominated Stage 14 model, the bipolar rate \(D^*\) should be compared with the KL max–min coefficient rather than silently identified with it. Degenne & Serré show that these constants can differ in general. In finite alphabets, and under suitable lower-semicontinuity/compactness conditions, they coincide. The current compact smooth model is a plausible equality case, but this should be checked for the exact induced experiment family before using the KL coefficient as the sequentially attainable rate.
 
