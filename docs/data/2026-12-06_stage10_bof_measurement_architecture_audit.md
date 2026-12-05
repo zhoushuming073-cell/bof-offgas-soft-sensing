@@ -1,0 +1,101 @@
+# Stage 10 — Measurement-architecture audit of the uploaded BOF files
+
+Date: 2026-12-06  
+Source inspected: user-provided Data.zip, the industrial-hall multi-sensor CSV, and the Zenodo flame-spectra archive. Raw files are not copied into this repository.  
+Status: inventory and design-feasibility audit only; no predictive modeling or BOF validation performed in this step.
+
+## 1. BOF workbook inventory
+
+The ten workbooks in Data.zip each contain one heat-specific sheet. Conversion to CSV was performed for inspection; the original binary workbooks were not modified.
+
+| Heat ID | Rows | Columns |
+|---|---:|---:|
+| 6B03205 | 1,479 | 2,051 |
+| 6B03206 | 1,311 | 2,051 |
+| 6B03270 | 1,413 | 2,051 |
+| 6B03271 | 1,420 | 2,051 |
+| 6C02057 | 775 | 2,051 |
+| 6C02058 | 1,343 | 2,051 |
+| 6C02059 | 1,555 | 2,051 |
+| 6C02060 | 1,373 | 2,051 |
+| 6C02107 | 1,459 | 2,051 |
+| 6C02108 | 1,461 | 2,051 |
+| **Total** | **13,589** | — |
+
+The 2,051 columns are: sequence index; 2,047 wavelength channels; cumulative oxygen consumption; CO2 concentration; CO concentration. The three process/target columns have no missing values in the inspected exports, and sequence indices are consecutive from 1 to the final row in each heat.
+
+The workbook headers do not provide explicit units for cumulative oxygen consumption, CO2 or CO. The labels are retained as recorded; no units are inferred.
+
+## 2. Wavelength-grid discrepancy
+
+The first four 6B heats share one wavelength grid; the six 6C heats share another:
+- 6B: 2,047 channels, 340.535–1,027.963, median spacing 0.3385.
+- 6C: 2,047 channels, 339.390–1,023.303, median spacing 0.3370.
+
+The grids are not identical. The reason is not documented. It could reflect instrument configuration, wavelength calibration, acquisition setup or a different campaign; the heat-ID prefix alone does not establish device identity. Cross-group modeling requires a documented calibration map or a prespecified common-grid resampling procedure, with interpolation uncertainty assessed. Do not silently treat channel index k as the same wavelength across both groups.
+
+## 3. Within-heat dependence and effective sampling unit
+
+The row sequence is ordered but no timestamp or sampling interval is present. Lag-one correlations within individual heats are extremely high:
+- CO concentration: approximately 0.998–1.000;
+- CO2 concentration: approximately 0.994–1.000;
+- cumulative oxygen consumption: approximately 1.000;
+- row-wise mean spectral intensity: approximately 0.453–0.771.
+
+Cumulative oxygen consumption is nondecreasing in every inspected heat. This supports treating it as an ordered process-state variable, but does not establish its units or make it an independent calibration reference.
+
+These diagnostics rule out treating 13,589 rows as independent experimental units. The primary resampling and train/test split unit must be the whole heat, with campaign/device clustering considered once metadata is obtained. Ten heats remain a very small number of independent clusters. A nominal row-level sample size would substantially overstate information.
+
+## 4. Mapping to the Stage 9 observation model
+
+The current files provide:
+- **Spectral predictor X:** 2,047 channels per row.
+- **Candidate outcome Y:** CO concentration, with CO2 as a second recorded gas outcome.
+- **Process covariate:** cumulative oxygen consumption.
+- **Sequence:** within-heat row order.
+
+They do **not** explicitly provide:
+- **V:** a gold-standard structural-failure / transfer-restriction violation flag;
+- **C:** an independently documented calibration reference whose conditional expectation is known to equal the structural center m on the same scale as the conditional risk mean;
+- timestamps proving that spectrum, oxygen consumption, CO2 and CO were physically acquired synchronously rather than joined by sequence after acquisition.
+
+CO2 and cumulative oxygen consumption are not automatically valid C variables. They are additional process/gas measurements. They may become candidate calibration covariates only after the physical measurement equation, units, timing and relation to the conditional BOF prediction error are documented. Thresholding the same model's residuals to manufacture V would create a circular audit unless the flag is independently validated and generated with appropriate cross-fitting.
+
+The paired loss difference D is also not a raw column. It is computed after freezing two predictors and obtaining both predictions against the same observed CO target:
+\[
+D_{h,t}=(Y_{h,t}-\hat Y_{0,h,t})^2-(Y_{h,t}-\hat Y_{1,h,t})^2.
+\]
+This requires held-out heats and leakage-safe prediction generation. It cannot be computed from labels alone.
+
+## 5. Feasibility of the three acquisition schemes
+
+| Scheme | What the current files support | Missing condition |
+|---|---|---|
+| Separate C / V / D | Spectrum and CO/CO2/O2 columns are row-aligned in the exported table | No V; no validated C measurement equation; no proof of synchronized acquisition |
+| CO risk label also audits | Spectrum and CO target share a row; D can be computed after frozen predictions | No independently observed V flag aligned to the same heat/time |
+| One C/V/D bundle | The table contains several co-listed fields | It does not contain the required structural flag or validated calibration reference, and row co-location is not proof of simultaneous physical acquisition |
+
+Therefore the current BOF data cannot yet identify the full three-channel acquisition architecture. They can support a heat-held-out spectral prediction study for CO (and potentially CO2), subject to leakage and cluster-size limitations. They cannot validate the Stage 9 structural-audit guarantee as currently defined.
+
+## 6. Other uploaded datasets
+
+The industrial-hall CSV contains 23 columns, including room CO2, H2, VOC, particulate measurements, CO, temperature, humidity, fire/nuisance/anomaly labels and sensor identifiers. It is a different physical domain and is not a BOF structural-failure label.
+
+The Zenodo flame archive contains flame spectra and associated experiment files, but it is not paired to the ten BOF heats or their process/analyzer measurements. It may support an external method stress test, not BOF validation or cross-device replication.
+
+## 7. Consequences for the joint-information model
+
+1. Retain the general action-level KL formulation, but do not instantiate C or V from the current BOF columns by naming convenience.
+2. A valid Scheme II requires an independently adjudicated V flag paired with the same heat/time unit as the CO label. Otherwise the conditional mean E[D|V=0] is not observed.
+3. Scheme III requires an actual acquisition workflow returning the validated calibration reference, V flag and risk label from the same experimental unit. A spreadsheet row alone does not prove this.
+4. If no V label can be obtained, narrow the scientific objective to sign-only or risk-only transfer certification. Do not claim structural-validity certification.
+5. For predictive experiments, split by whole heat, use nested tuning within training heats, and report heat-level uncertainty. Do not use random row splits as the primary generalization estimate.
+6. Obtain units, timestamps, analyzer identity, optical instrument identity, heat/campaign metadata, gas-sampling lag and synchronization protocol before estimating action costs or cross-group transfer.
+
+## 8. Decision
+
+**Measurement architecture status: BLOCKED for the full C/V/D structural-audit objective.**
+
+The data provide a promising paired spectral–process–gas record, but not the gold-standard structure-failure variable or validated calibration reference required by the current theory. The immediate empirical route is a heat-held-out CO soft-sensing study with the two wavelength-grid families handled explicitly. The full three-channel certification paper must wait for paired V/C acquisition metadata or be narrowed to a different, identifiable estimand.
+
+No raw data were uploaded to GitHub. No claims of device identity, physical synchrony, measurement units, independence across heats, or SCI readiness are made.
