@@ -271,3 +271,27 @@ additional audit-only units are needed. The pooled audit count is max(N^A_j,n^R_
 Proof: the risk and audit confidence inequalities are marginal statements about iid observations within each channel. Dependence between D and V on the same unit does not invalidate either marginal inequality; a union bound controls simultaneous failure. The risk sample must be fresh after S is selected. Audit observations used to choose S are not silently recycled into a fixed-look risk estimator. If adaptive reuse is desired, use a valid confidence sequence or a joint likelihood construction. If V requires a separate destructive assay, or C is a source-only reference unavailable on target risk units, the corresponding overlap is zero and no saving is available.
 
 In the illustrative simulation, S={3}, n^R_3 about 173 and N^A_3=10,000. If the risk label yields V at no extra cost, the extra audit count in stratum 3 falls by about 173; at c^A=.0001 this saves only .0173. If it also yields C, the additional saving is another .0173. Most audit cost remains in strata 1 and 2, which are intentionally not given full risk labels. This shows why the canonical shared-information Stage 5 likelihood design may be more efficient than the split-stream baseline and must be compared on the same observation model.
+
+
+## S5C-T22 — Action-level information design unifies split and shared measurements
+The split-stream optimization is not globally optimal when one physical acquisition returns several observables. Define a finite action set A. An action a has cost c_a>0 and returns an observation X^a with law P^a_psi for unknown state psi in a broad parameter space Psi. The good set G_s and false-certificate set H_s are as in the joint decision problem. A bundle action may return (C,V,D) from the same experimental unit; its law is the *joint* P^a_psi. Separate calibration, audit and risk actions are distinct elements of A.
+
+For any valid adaptive policy, any psi in G_s and phi in H_s, stopped-experiment KL and data processing give
+\[
+\sum_{a\in A} E_\psi[N_a(\tau)]D_{KL}(P^a_\psi\Vert P^a_\phi)
+\ge \operatorname{kl}(1-\beta,\alpha).
+\]
+Normalize x_a=E N_a / kl(1-beta,alpha). Then every policy has expected cost at least kl(1-beta,alpha) times
+\[
+J(\psi)=\min_{x_a\ge0}\sum_a c_ax_a
+\quad\text{s.t.}\quad
+\sum_a x_aD_{KL}(P^a_\psi\Vert P^a_\phi)\ge1
+\quad\forall\phi\in H_s.
+\]
+This is a semi-infinite linear program. It explicitly charges calibration, audit and risk acquisition while allowing one bundle to provide multiple channels. The disjoint-stream design is the restricted action set {C_j,A_j,R_j}; the canonical shared-label Stage 5 design is a restricted action set where one label action informs both the risk and structural nulls. Thus the two existing formulations are special cases of this action-level lower-bound framework.
+
+Crucial accounting rule: if a bundle returns correlated (C,V,D), use KL(P^bundle_psi||P^bundle_phi), not the sum of marginal KLs. KL of a joint observation is at least each marginal KL by data processing, but it is not generally equal to the sum of marginal KLs unless the channels are conditionally independent under both states. This prevents double-counting information. If a full risk label also returns an exact audit flag, a bundle action may dominate separate risk and audit actions when its cost is no greater than the separate acquisition cost and its joint experiment is at least as informative. If calibration comes from a different source population or requires a destructive assay, that bundle may not exist.
+
+For finite-alphabet actions, fixed K, compact separated G_s and H_s, and a unique continuous optimal allocation x*(psi), the Stage-5 pilot/confirmatory construction extends: use o(log(1/alpha)) pilot observations of every action to estimate psi; select x*(psihat); collect (1+zeta)log(1/alpha)x*_a fresh observations per action; and certify when the generalized likelihood ratio against H_s exceeds log(1/alpha)+sum_a d_a log(n_a+1), where d_a is the alphabet size. Conditional on the pilot, method-of-types bounds the false-certificate probability by alpha. Uniform separation and continuity give power tending to one and expected cost log(1/alpha)J(psi)+o(log(1/alpha)). This is a conditional extension of the existing Stage-5 T18 proof, not a new sequential-testing theorem. Continuous observations need an appropriate exponential-family or e-process argument; the finite-alphabet type-count proof does not automatically apply.
+
+This action-level LP is the correct common benchmark for the next comparison: compute its lower-bound coefficient for (i) disjoint calibration/audit/risk actions, (ii) audit flags reused from full labels, and (iii) a genuine joint bundle. Compare each with an attainable upper procedure on the same joint observation model. The separate-stream KKT design remains a transparent conservative upper bound, not the final global optimum.
