@@ -1,5 +1,5 @@
 {
-  "status": "exact model-specific inverse-KL information game; synthetic only; no BOF validation",
+  "status": "simple-corner outer-halfspace root; verified globally exact for this synthetic benchmark by the perspective-polytope solver",
   "model": {
     "observed_Bernoulli_rates": {
       "p_target": 0.34,
@@ -54,7 +54,27 @@
       0.21797839,
       0.10897505
     ],
-    "all_three_constraints_active": true
+    "all_three_constraints_active": true,
+    "halfspace_rate_D_H": 0.00034011377714478756,
+    "halfspace_cost_coefficient": 2940.1925684836247,
+    "global_characteristic_rate_D_star": 0.0003401137604861754,
+    "global_characteristic_cost_coefficient": 2940.1927124928748,
+    "least_favourable_point_in_true_null_polytope": true,
+    "upper_corner_feasibility_check": {
+      "target_bracketed": true,
+      "p_plus_minus_gap": 0.6746855832024539,
+      "required_gap_upper_bound": 0.9,
+      "p_minus": 0.12753023396965207,
+      "pi_minus_upper_times_p_plus": 0.0802215817472114,
+      "reconstructed_null_witness": {
+        "q": 0.4,
+        "pi_minus": 0.1,
+        "pi_plus": 1,
+        "f": 0.05256516832886434,
+        "s": 0.802215817917972,
+        "kappa": 0.7496506495891077
+      }
+    }
   },
   "local_approximation": {
     "cost_using_r0": 2941.4182240422874,
@@ -63,8 +83,8 @@
     "conclusion": "Stage 19 local Neyman coefficient is the small-margin quadratic limit of the exact characteristic cost; the finite-margin discrepancy is expected."
   },
   "scope": {
-    "exact_root_requires": "The false-safe set is the half-space induced by the active upper purity corner and the least-favourable projection remains inside p_plus > p_minus.",
-    "noncorner_case": "Must solve over the union of feasible-purity LP active-set regions; no closed form claimed.",
+    "exact_root_requires": "The half-space least-favourable point must satisfy p_minus* <= p_target* <= p_plus*, p_plus*-p_minus* <= 1-pi_minus_upper, and p_minus* >= pi_minus_upper*p_plus*. Otherwise the scalar root is only a lower bound on the global information rate.",
+    "noncorner_case": "Handled by the global perspective-polytope inverse-KL/LP bisection solver in docs/theory/2026-12-06_bounded_purity_global_characteristic_cost.md; no scalar closed form claimed.",
     "novelty": "Model-specific evaluation of the existing answer/allocation information game; not a new general sequential optimality theorem."
   }
 }
