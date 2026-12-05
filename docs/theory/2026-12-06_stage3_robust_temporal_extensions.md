@@ -428,6 +428,12 @@ The power inequalities include the unresolved structural width \(W_O\) and the a
 
 For geometric mixing, \(g_j(M_j)\) is available in closed form, so the problem reduces to a discrete allocation over \(M_j\) and \(S\). When \(\beta_j=0\), the time-dependent construction reduces to independent sampling and the cost-aware allocation in T16.
 
+**Heat aggregation and estimand warning.** If heat \(i\) contains \(T_i\) frames and \(H_i=\sum_{t=1}^{T_i}D_{i,t}\), then the equal-heat estimand is \(\mathbb E[H_i/T_i]\), whereas the long-run frame-weighted estimand is
+\[
+\Delta_{\rm frame}=\frac{\mathbb E[H_i]}{\mathbb E[T_i]}.
+\]
+They are generally different. Since \(\mathbb E[T_i]>0\), the sign of the frame-weighted estimand is the sign of \(\mathbb E[H_i]\). Therefore, to preserve frame-weighted sign certification, apply the bounded sequential method to heat totals \(H_i\), provided \(T_i\) has a defensible upper bound and hence \(H_i\) has a known finite range. Applying it to heat averages \(H_i/T_i\) instead certifies the equal-heat estimand. The target estimand must be fixed before aggregation; changing from frame rows to heat averages is not a harmless variance correction.
+
 **Nonstationarity warning.** A mixing bound is not a drift bound. If the target process changes over the certification horizon, assume and justify a bound \(d_j\) between the historical and target-horizon stratum means, then widen the confidence interval by \(d_j\) on each side. Without stationarity or a defensible drift envelope, historical labels do not certify future furnace risk. Repeated sensor samples within one heat should be clustered into a heat-level unit; treating them as independent labels is pseudoreplication.
 
 ## 7. Synthetic asymmetric-box example
