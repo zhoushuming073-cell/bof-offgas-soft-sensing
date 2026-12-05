@@ -101,3 +101,12 @@ Last updated: 2026-12-06
 - Joint-law counterexample: Q2 preserves all univariate C,V,D marginals but changes conditional risk mean mu0 from .50 to .90; unpaired scheme has zero KL against Q2, while paired VD KL is .11199.
 - [Theory](theory/2026-12-06_stage9_joint_observation_cost.md), [solver](../scripts/stage9_joint_observation_comparison.py), [results](../results/stage9_joint_observation_comparison/README.md).
 - Status: conditional mathematical comparison and synthetic sanity check. Need actual measurement-architecture mapping, paired-heat V/D availability, calibration scale validation, misclassification analysis, independent heat/campaign sampling, and measured marginal costs before industrial claims. This is an application of established KL/change-of-measure and finite-type machinery, not a new general information-theoretic paradigm.
+
+
+## Stage 10 — Imperfect audit labels (2026-12-06)
+- Derived nondifferential channel inversion and sharp latent cell-mass boxes under differential misclassification envelopes. Closed-form necessary/sufficient population safety over the box; conditional fixed-look confidence-polytope proof.
+- Explicit safe/unsafe latent worlds have identical observed (C,W,D) laws. In 10,000 synthetic replicates at n=1e6, treating W as exact V certified 9,984 times, all false in the unsafe world; the robust unknown-channel method abstained in every replicate. Extreme n and narrow synthetic tolerance are not BOF recommendations.
+- Checked 900 random linear objectives against independent latent-cell LPs, maximum discrepancy 2.22e-16. General finite-sample LP not implemented yet; simulation uses the special nondifferential fixed-look Hoeffding procedure.
+- Molinari (2008) establishes misclassification partial identification; do not claim basic inversion or box bounds as new general theory. Stage 9 V-only redundancy is not generic at unequal costs (see Stage 10 correction).
+- [Theory](theory/2026-12-06_stage10_imperfect_structural_audit.md), [script](../scripts/stage10_noisy_audit.py). Theory commit c16cf0e8eed56cff8d74bf1efd8923455eb9a7be; code commit ac7e8b3c3c152e3514bc855d4196596c2d2d8160.
+- Decision: REVISE AND CONTINUE; not submission-ready for SCI Q2. Next gate: calibrated audit definition and independent validation labels; same-objective proxy/gold-standard cost frontier and full confidence-LP benchmark. No claim of industrial evidence or verified novelty.
