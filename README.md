@@ -14,6 +14,7 @@ This repository develops a research programme for statistically defensible soft 
 - [Stage 21 — three-ticket characteristic cost](docs/theory/2026-12-06_stage21_three_ticket_characteristic_cost.md) — simple-corner formula and its feasibility qualification.
 - [Stage 22 — five-action characteristic game](docs/theory/2026-12-06_stage22_five_action_global_game.md) — nonconvex max–min game and numerical saddle candidate; global optimality remains unproved.
 - [Stage 23 — global rate, anchor necessity/sufficiency and prior-art audit](docs/theory/2026-12-06_stage23_global_gamma_necessity_sufficiency_and_prior_art.md) — q0=0.32 numerical enclosure, endpoint-purity constructions, joint-identification proof, and Degenne–Serré/SCALE mapping.
+- [Stage 24 — one-point saddle certificate and validated bounds](docs/theory/2026-12-06_stage24_one_point_saddle_certificate_and_validated_bounds.md) — global proof reduction that avoids minimax interchange, plus a rigorous interval-computation plan and audit of current numerical limitations.
 
 ## Reproducibility
 
