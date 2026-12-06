@@ -15,6 +15,8 @@ This repository develops a research programme for statistically defensible soft 
 - [Stage 22 — five-action characteristic game](docs/theory/2026-12-06_stage22_five_action_global_game.md) — nonconvex max–min game and numerical saddle candidate; global optimality remains unproved.
 - [Stage 23 — global rate, anchor necessity/sufficiency and prior-art audit](docs/theory/2026-12-06_stage23_global_gamma_necessity_sufficiency_and_prior_art.md) — q0=0.32 numerical enclosure, endpoint-purity constructions, joint-identification proof, and Degenne–Serré/SCALE mapping.
 - [Stage 24 — one-point saddle certificate and validated bounds](docs/theory/2026-12-06_stage24_one_point_saddle_certificate_and_validated_bounds.md) — global proof reduction that avoids minimax interchange, plus a rigorous interval-computation plan and audit of current numerical limitations.
+- [Stage 25 — bounded channel drift and robust proxy-only certification](docs/theory/2026-12-06_stage25_bounded_channel_drift_robust_certification.md) — sharp symmetric drift breakdown radius and an LP feasibility oracle for the three-cohort proxy-only model.
+- [Stage 26 — critical heterogeneity with priced paired calibration](docs/theory/2026-12-06_stage26_critical_heterogeneity_asymptotics.md) — exact five-action observational-equivalence radius and a local Fisher-information cost expansion.
 
 ## Reproducibility
 
@@ -30,6 +32,8 @@ python scripts/stage22_five_action_game.py
 python scripts/stage22_interval_lower_bound.py
 python scripts/stage23_five_action_global_gamma.py
 python scripts/stage23_interval_lower_bound.py
+python scripts/stage25_bounded_channel_drift.py
+python scripts/stage26_critical_heterogeneity.py --output results/stage26_critical_heterogeneity/summary.json
 ~~~
 
 Synthetic outputs are stored under the corresponding results/ subdirectories. They are methodological checks, not industrial validation.
