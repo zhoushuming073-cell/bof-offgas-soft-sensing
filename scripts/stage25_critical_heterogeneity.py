@@ -124,6 +124,10 @@ def exact_fixed_design_inner(w, eps):
     constraints = [
         {"type": "ineq", "fun": lambda z: z[2] - z[1]},
         {"type": "ineq", "fun": lambda z: 1.0 - z[2]},
+        # Target channel probabilities must also satisfy 0 <= f_T <= s_T <= 1.
+        {"type": "ineq", "fun": lambda z: z[1] + z[5]},
+        {"type": "ineq", "fun": lambda z: z[2] + z[6] - z[1] - z[5]},
+        {"type": "ineq", "fun": lambda z: 1.0 - z[2] - z[6]},
     ]
     bounds = [
         (QTH, 1.0), (1e-7, 1.0 - 1e-7), (1e-7, 1.0 - 1e-7),
