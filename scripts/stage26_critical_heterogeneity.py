@@ -287,7 +287,7 @@ def main() -> None:
             finite_checks.append(finite_delta_inner(DELTA_CRIT - eps, w, local))
 
     result = {
-        "stage": 25,
+        "stage": 26,
         "title": "Critical target-channel heterogeneity and local cost asymptotics",
         "benchmark": {
             "q_safe": Q_SAFE, "q_threshold": Q_THRESHOLD,
