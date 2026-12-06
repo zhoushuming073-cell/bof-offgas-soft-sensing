@@ -300,3 +300,57 @@ Next:
 5. Validate whether target/calibration channel drift and the two anchor actions have physical meaning and measurable costs in independent BOF heats. The current ten heats remain development data, not external replication.
 
 **Decision:** continue the project, but do not count Stage 26 as a completed Q2-level novelty result. Its value is a sharper, falsifiable mathematical module and a precise target for the next proof and validation work.
+
+
+## 8. Scope clarification: one-sided versus two-sided drift
+
+The parameter space in this stage is **one-sided**:
+
+- The safe data-generating truth is fixed at the common-channel point, so
+  \\(f_T=f_0,\\ s_T=s_0\\).
+- Only the unsafe alternative is enlarged. It must satisfy
+  \\( |f_T'-f'|\\leq\\delta\\) and
+  \\( |s_T'-s'|\\leq\\delta\\).
+
+The word *symmetric* in Sections 1–2 refers to using the same two-sided
+\(L_\infty\) radius for the false-positive-rate and sensitivity coordinates
+of the **unsafe alternative**. It does not mean that both the safe and unsafe
+hypotheses independently receive a drift allowance. Under this one-sided
+specification, the critical radius remains
+\[
+\delta_{\rm crit}^{\rm one\text{-}sided}
+=(q_{\rm th}-q_0)(s_0-f_0)=0.04.
+\]
+
+A different, more conservative model would allow both hypotheses to have
+independent target-channel offsets:
+\[
+d_f^{S},d_s^{S},d_f^{U},d_s^{U}\in[-\delta,\delta],
+\]
+where (S) and (U) denote safe and unsafe worlds, respectively. Conditional
+on equal calibration-channel and anchor laws, each target proxy rate can then
+move by at most \(\delta\) around its common-channel value. The safe and
+unsafe target-rate intervals overlap exactly when
+\[
+(s_0-f_0)(q_{\rm th}-q_0)\leq 2\delta.
+\]
+For the benchmark, this gives
+\[
+\delta_{\rm crit}^{\rm two\text{-}sided}
+=\frac{(0.90-0.10)(0.35-0.30)}{2}=0.02.
+\]
+At the boundary, one explicit equivalence construction uses
+\(d_f^S=d_s^S=+\delta\) and
+\(d_f^U=d_s^U=-\delta\), while keeping the calibration channels and anchor
+prevalences equal across the two worlds.
+
+These two radii are not contradictory: they correspond to different
+hypothesis spaces. The Stage 26 coefficient
+\(1.43144814211607\) and its local Fisher-QP derivation belong only to the
+one-sided model. They must **not** be reused for the two-sided model without
+re-deriving the tangent problem and its information matrices.
+
+This distinction is a substantive modeling assumption, not a cosmetic
+factor-of-two convention. Before using Stage 26 as a deployment guarantee,
+the empirical protocol must justify why the safe reference channel can be
+treated as fixed/common-channel, or else the two-sided model must replace it.

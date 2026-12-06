@@ -16,7 +16,7 @@ This repository develops a research programme for statistically defensible soft 
 - [Stage 23 — global rate, anchor necessity/sufficiency and prior-art audit](docs/theory/2026-12-06_stage23_global_gamma_necessity_sufficiency_and_prior_art.md) — q0=0.32 numerical enclosure, endpoint-purity constructions, joint-identification proof, and Degenne–Serré/SCALE mapping.
 - [Stage 24 — one-point saddle certificate and validated bounds](docs/theory/2026-12-06_stage24_one_point_saddle_certificate_and_validated_bounds.md) — global proof reduction that avoids minimax interchange, plus a rigorous interval-computation plan and audit of current numerical limitations.
 - [Stage 25 — bounded channel drift and robust proxy-only certification](docs/theory/2026-12-06_stage25_bounded_channel_drift_robust_certification.md) — sharp symmetric drift breakdown radius and an LP feasibility oracle for the three-cohort proxy-only model.
-- [Stage 26 — critical heterogeneity with priced paired calibration](docs/theory/2026-12-06_stage26_critical_heterogeneity_asymptotics.md) — exact five-action observational-equivalence radius and a local Fisher-information cost expansion.
+- [Stage 26 — critical heterogeneity with priced paired calibration](docs/theory/2026-12-06_stage26_critical_heterogeneity_asymptotics.md) — exact five-action observational-equivalence radius and local Fisher-information cost expansion for a common-channel safe truth against a drift-expanded unsafe alternative. The symmetric bound is coordinate-wise in false-positive rate and sensitivity; it is not two-sided uncertainty under both hypotheses.
 
 ## Reproducibility
 

@@ -370,3 +370,10 @@ Last updated: 2026-12-06
 - Literature audit explicitly downgrades novelty: the quadratic KL/Fisher expansion is standard LAN; Cox (2025) covers weak identification with bounds, Deshmukh et al. (2021) cover composite controlled sensing, and SCALE (2026 preprint) covers cost-aware selective verification and paired pilot calibration in a different model.
 - Reproduction: [theory note](theory/2026-12-06_stage26_critical_heterogeneity_asymptotics.md), [solver](../scripts/stage26_critical_heterogeneity.py), [results](../results/stage26_critical_heterogeneity/summary.json).
 - Decision: continue as a model-specific theoretical candidate, not a completed Q2 contribution. Next gates are a full local argmin-localization proof, interval-Newton/Krawczyk certification, asymmetric drift budgets, finite-sample sequential comparisons, and whole-heat BOF validation. The original competition repository remains untouched.
+
+
+### Stage 26 scope audit — one-sided versus two-sided channel uncertainty
+- Clarified the exact hypothesis-space convention. Stage 26 fixes the safe truth at a common target/calibration channel and allows drift only in the unsafe alternative. Its critical radius \(\delta_{\rm crit}=0.04\) is correct for that one-sided enlargement.
+- If safe and unsafe worlds independently receive target-channel offsets in \([-\delta,\delta]^2\), their target proxy-rate intervals can overlap once \(2\delta\geq(s_0-f_0)(q_{\rm th}-q_0)\), giving \(\delta_{\rm crit}=0.02\) in the same benchmark.
+- The two values describe different models. The Stage 26 Fisher coefficient \(1.4314481421\) applies only to the one-sided model; the two-sided local Fisher game remains uncomputed.
+- Added this distinction to the Stage 26 theory note and repository map. No empirical or Q2 novelty claim is added.

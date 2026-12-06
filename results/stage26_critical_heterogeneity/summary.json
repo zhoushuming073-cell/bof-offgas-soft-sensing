@@ -1,20 +1,30 @@
 {
   "stage": 26,
   "benchmark": {
-    "q_safe": 0.30,
+    "q_safe": 0.3,
     "q_threshold": 0.35,
-    "f0": 0.10,
-    "s0": 0.90,
+    "f0": 0.1,
+    "s0": 0.9,
     "pi_minus0": 0.05,
-    "pi_plus0": 0.90,
-    "action_costs": [0.30, 0.20, 0.20, 2.0, 2.0],
-    "true_proxy_rates_target_minus_plus": [0.34, 0.14, 0.82]
+    "pi_plus0": 0.9,
+    "action_costs": [
+      0.3,
+      0.2,
+      0.2,
+      2,
+      2
+    ],
+    "true_proxy_rates_target_minus_plus": [
+      0.34,
+      0.14,
+      0.82
+    ]
   },
   "critical_equivalence": {
     "delta_critical": 0.039999999999999994,
     "safe_target_proxy_rate": 0.34,
     "critical_unsafe_target_proxy_rate": 0.34,
-    "max_action_law_absolute_difference": 0.0,
+    "max_action_law_absolute_difference": 0,
     "exact_same_law_numerically": true
   },
   "local_asymptotic_game": {
@@ -55,11 +65,49 @@
     "local_kkt_residual_inf": 1.1102230246251565e-15
   },
   "finite_delta_fixed_design_checks": [
-    {"epsilon": 0.020, "delta": 0.020, "fixed_design_inner_value": 0.0005683241704221799, "value_over_epsilon_squared": 1.4208104260554497, "optimizer_success": true},
-    {"epsilon": 0.010, "delta": 0.030, "fixed_design_inner_value": 0.0001425771021094101, "value_over_epsilon_squared": 1.4257710210941004, "optimizer_success": true},
-    {"epsilon": 0.005, "delta": 0.035, "fixed_design_inner_value": 0.0000357130997501022, "value_over_epsilon_squared": 1.4285239900040896, "optimizer_success": true},
-    {"epsilon": 0.002, "delta": 0.038, "fixed_design_inner_value": 0.000005721033982891851, "value_over_epsilon_squared": 1.43025849572296, "optimizer_success": true},
-    {"epsilon": 0.001, "delta": 0.039, "fixed_design_inner_value": 0.0000014308500364088683, "value_over_epsilon_squared": 1.4308500364088657, "optimizer_success": true}
+    {
+      "epsilon": 0.02,
+      "delta": 0.02,
+      "fixed_design_inner_value": 0.0005683241704221799,
+      "value_over_epsilon_squared": 1.4208104260554497,
+      "optimizer_success": true
+    },
+    {
+      "epsilon": 0.01,
+      "delta": 0.03,
+      "fixed_design_inner_value": 0.0001425771021094101,
+      "value_over_epsilon_squared": 1.4257710210941004,
+      "optimizer_success": true
+    },
+    {
+      "epsilon": 0.005,
+      "delta": 0.035,
+      "fixed_design_inner_value": 0.0000357130997501022,
+      "value_over_epsilon_squared": 1.4285239900040896,
+      "optimizer_success": true
+    },
+    {
+      "epsilon": 0.002,
+      "delta": 0.038,
+      "fixed_design_inner_value": 0.000005721033982891851,
+      "value_over_epsilon_squared": 1.43025849572296,
+      "optimizer_success": true
+    },
+    {
+      "epsilon": 0.001,
+      "delta": 0.039,
+      "fixed_design_inner_value": 0.0000014308500364088683,
+      "value_over_epsilon_squared": 1.4308500364088657,
+      "optimizer_success": true
+    }
   ],
-  "status": "Local Fisher-QP and exact critical-radius construction reproduced. Finite-delta checks optimize only the inner problem at the limiting allocation; they are numerical diagnostics, not a global nonlinear max-min certificate. No directed-rounding interval proof, no BOF validation, and no SCI novelty claim."
+  "status": "Local Fisher-QP and exact critical-radius construction reproduced. Finite-delta checks optimize only the inner problem at the limiting allocation; they are numerical diagnostics, not a global nonlinear max-min certificate. No directed-rounding interval proof, no BOF validation, and no SCI novelty claim.",
+  "model_scope": {
+    "safe_truth_target_channel": "fixed at the common calibration channel",
+    "unsafe_alternative_target_channel": "may drift with |f_T-f| <= delta and |s_T-s| <= delta",
+    "interpretation": "one-sided enlargement of the unsafe alternative; symmetric refers to the two channel coordinates",
+    "one_sided_critical_delta": 0.04,
+    "two_sided_variant_critical_delta": 0.02,
+    "two_sided_variant_status": "critical-radius derivation only; local Fisher coefficient not computed"
+  }
 }
