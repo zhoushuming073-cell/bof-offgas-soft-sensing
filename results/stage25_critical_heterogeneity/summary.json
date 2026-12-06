@@ -2,7 +2,7 @@
   "status": "Numerical local asymptotic candidate; not a global or interval certificate.",
   "critical_heterogeneity_radius": 0.04,
   "local_quadratic_coefficient": 1.431448142116063,
-  "reciprocal_coefficient": 0.6985939,
+  "reciprocal_coefficient": 0.6985932431486709,
   "optimal_expenditure_shares_candidate": [
     0.43901048,
     0.10311074,
@@ -14,7 +14,7 @@
     -0.5346005,
     -0.60999789,
     0.344761,
-    -0.38968432,
+    0.38968432,
     1,
     1,
     0
