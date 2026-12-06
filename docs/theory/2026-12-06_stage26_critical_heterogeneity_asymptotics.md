@@ -307,7 +307,7 @@ Next:
 The parameter space in this stage is **one-sided**:
 
 - The safe data-generating truth is fixed at the common-channel point, so
-  \\(f_T=f_0,\\ s_T=s_0\\).
+  \(f_T=f_0,\ s_T=s_0\).
 - Only the unsafe alternative is enlarged. It must satisfy
   \\( |f_T'-f'|\\leq\\delta\\) and
   \\( |s_T'-s'|\\leq\\delta\\).
