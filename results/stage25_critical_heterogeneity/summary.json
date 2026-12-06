@@ -1,0 +1,57 @@
+{
+  "status": "Numerical local asymptotic candidate; not a global or interval certificate.",
+  "critical_heterogeneity_radius": 0.04,
+  "local_quadratic_coefficient": 1.431448142116063,
+  "reciprocal_coefficient": 0.6985939,
+  "optimal_expenditure_shares_candidate": [
+    0.43901048,
+    0.10311074,
+    0.04527542,
+    0.24784148,
+    0.16476187
+  ],
+  "local_optimizer_coordinates_xf_xs_rminus_rplus_af_as_t": [
+    -0.5346005,
+    -0.60999789,
+    0.344761,
+    -0.38968432,
+    1,
+    1,
+    0
+  ],
+  "action_cost_normalized_second_order_coefficients": [
+    1.4314479,
+    1.43144881,
+    1.43144831,
+    1.43144829,
+    1.4314481
+  ],
+  "nonlinear_fixed_design_checks": [
+    {
+      "epsilon": 0.01,
+      "fixed_design_inner_over_epsilon_squared": 1.4257710237
+    },
+    {
+      "epsilon": 0.005,
+      "fixed_design_inner_over_epsilon_squared": 1.4285239913
+    },
+    {
+      "epsilon": 0.002,
+      "fixed_design_inner_over_epsilon_squared": 1.4302584963
+    },
+    {
+      "epsilon": 0.001,
+      "fixed_design_inner_over_epsilon_squared": 1.4308500375
+    },
+    {
+      "epsilon": 0.0005,
+      "fixed_design_inner_over_epsilon_squared": 1.4311482741
+    }
+  ],
+  "caveats": [
+    "Nested SLSQP and floating-point arithmetic are used.",
+    "The nonlinear checks hold the candidate local design fixed.",
+    "No global least-favourable localization or epi-convergence theorem is proved.",
+    "No BOF empirical validation or SCI novelty claim is established."
+  ]
+}
