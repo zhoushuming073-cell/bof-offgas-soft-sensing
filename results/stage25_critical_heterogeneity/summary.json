@@ -52,6 +52,7 @@
     "Nested SLSQP and floating-point arithmetic are used.",
     "The nonlinear checks hold the candidate local design fixed.",
     "No global least-favourable localization or epi-convergence theorem is proved.",
-    "No BOF empirical validation or SCI novelty claim is established."
+    "No BOF empirical validation or SCI novelty claim is established.",
+    "The nonlinear check constrains both anchor and target channels to 0 <= false-positive rate <= sensitivity <= 1."
   ]
 }
