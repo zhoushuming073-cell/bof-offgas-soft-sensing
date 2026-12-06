@@ -347,3 +347,15 @@ Last updated: 2026-12-06
 - Next validated implementation: exact rational/dyadic inputs, Arb/FLINT or MPFI outward-rounded KL bounds, complete box-partition/proof ledger, certified feasible-alternative upper bound, and independent ledger verification. First target remains the \(q_0=.32\) Stage 23 benchmark; \(q_0=.35\) remains a separate Stage 22 stress point.
 - [Stage 24 proof note](theory/2026-12-06_stage24_one_point_saddle_certificate_and_validated_bounds.md). Commit: 39e3fd0.
 - Current status: proof reduction established; global numerical certificate not established. Do not yet run sensitivity analysis or claim exact \(\Gamma\), SCI Q2 novelty, or BOF validation.
+
+
+## Stage 25 — Bounded channel drift (2026-12-06)
+
+- Replaced the shared-channel assumption in the three-stream proxy-only model with cohort-specific false-positive/sensitivity parameters and an explicit symmetric \(L_\infty\) drift budget.
+- Derived a sharp closed-form critical drift radius \(\Delta^\star\) under \(0\le p_-\le p_T<q_0\), \(p_T\le p_+\), and \(q_0>\bar\pi_-\).
+- Reparameterized \(z_j=(s_j-f_j)\rho_j\), showing that the unsafe observable set under bounded drift is a projection of a polytope.
+- Derived an inverse-KL/LP feasibility oracle for the cost-normalized information rate. The benchmark exhibits a quadratic collapse of \(D^\star\) as the drift budget approaches the breakdown radius.
+- Added docs/theory/2026-12-06_stage25_bounded_channel_drift_robust_certification.md and scripts/stage25_bounded_channel_drift.py. The script checks the closed form against an LP oracle on 250 randomized cases and reproduces the benchmark rate table.
+- Prior-art boundary: breakdown-frontier sensitivity analysis and generic sequential cost-optimal testing are established. The candidate contribution is limited to this model's exact bounded-purity/drift geometry and its specific information-cost frontier; novelty is not yet established.
+- Empirical blocker: the ten BOF heats have 2,047 spectral channels and two different 6B/6C wavelength grids. A whole-heat empirical study is still required; row-wise random splits are invalid under within-heat dependence.
+- Status: candidate mathematical advance, **not Q2-ready**. Next: complete targeted prior-art review, derive separate \((\Delta_f,\Delta_s)\) frontiers and sharp \(q\)-identified intervals, then run a whole-heat BOF proof-of-concept.
