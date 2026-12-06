@@ -347,3 +347,33 @@ Last updated: 2026-12-06
 - Next validated implementation: exact rational/dyadic inputs, Arb/FLINT or MPFI outward-rounded KL bounds, complete box-partition/proof ledger, certified feasible-alternative upper bound, and independent ledger verification. First target remains the \(q_0=.32\) Stage 23 benchmark; \(q_0=.35\) remains a separate Stage 22 stress point.
 - [Stage 24 proof note](theory/2026-12-06_stage24_one_point_saddle_certificate_and_validated_bounds.md). Commit: 39e3fd0.
 - Current status: proof reduction established; global numerical certificate not established. Do not yet run sensitivity analysis or claim exact \(\Gamma\), SCI Q2 novelty, or BOF validation.
+
+
+## Stage 25 — Bounded channel drift (2026-12-06)
+
+- Replaced the shared-channel assumption in the three-stream proxy-only model with cohort-specific false-positive/sensitivity parameters and an explicit symmetric \(L_\infty\) drift budget.
+- Derived a sharp closed-form critical drift radius \(\Delta^\star\) under \(0\le p_-\le p_T<q_0\), \(p_T\le p_+\), and \(q_0>\bar\pi_-\).
+- Reparameterized \(z_j=(s_j-f_j)\rho_j\), showing that the unsafe observable set under bounded drift is a projection of a polytope.
+- Derived an inverse-KL/LP feasibility oracle for the cost-normalized information rate. The benchmark exhibits a quadratic collapse of \(D^\star\) as the drift budget approaches the breakdown radius.
+- Added docs/theory/2026-12-06_stage25_bounded_channel_drift_robust_certification.md and scripts/stage25_bounded_channel_drift.py. The script checks the closed form against an LP oracle on 250 randomized cases and reproduces the benchmark rate table.
+- Prior-art boundary: breakdown-frontier sensitivity analysis and generic sequential cost-optimal testing are established. The candidate contribution is limited to this model's exact bounded-purity/drift geometry and its specific information-cost frontier; novelty is not yet established.
+- Empirical blocker: the ten BOF heats have 2,047 spectral channels and two different 6B/6C wavelength grids. A whole-heat empirical study is still required; row-wise random splits are invalid under within-heat dependence.
+- Status: candidate mathematical advance, **not Q2-ready**. Next: complete targeted prior-art review, derive separate \((\Delta_f,\Delta_s)\) frontiers and sharp \(q\)-identified intervals, then run a whole-heat BOF proof-of-concept.
+
+
+## Stage 26 — Critical target-channel heterogeneity with paired calibration (2026-12-06)
+- Extended the five-action Stage 24 model by allowing the target channel \((f_T,s_T)\) to drift symmetrically from the calibration channel \((f,s)\), while retaining priced paired \((V,G)\) observations in both anchor cohorts. This is distinct from Stage 25's proxy-only three-cohort model with cohort-specific channels.
+- Proved the benchmark observational-equivalence threshold \(\delta_{\rm crit}=(q_{\rm th}-q_0)(s_0-f_0)=0.04\). At and above this radius, a feasible unsafe parameter reproduces all five safe action laws exactly; below it, no such all-action equivalence exists under the stated interior-anchor assumptions.
+- Derived the local tangent-cone Fisher-information QP. Numerical outer KKT solution gives expenditure shares \((0.43901045,0.10311076,0.04527542,0.24784149,0.16476187)\) and candidate local rate coefficient \(C^\star=1.4314481421\), so \(\Gamma_c(\delta_{\rm crit}-\varepsilon)\sim C^\star\varepsilon^2\) and the characteristic cost diverges as \(0.69859324\,\varepsilon^{-2}\).
+- All five local outer gradients agree to \(1.8\times10^{-15}\); the reduced Fisher matrix has strictly positive numerical eigenvalues. These are double-precision KKT diagnostics, not interval-certified root or global nonlinear certificates.
+- Fixed-design nonlinear inner checks at \(\varepsilon=0.02,0.01,0.005,0.002,0.001\) give scaled values \(1.42081043,1.42577102,1.42852399,1.43025850,1.43085004\), approaching the local coefficient. These SLSQP runs are local numerical diagnostics, not global finite-\(\varepsilon\) optimization.
+- Literature audit explicitly downgrades novelty: the quadratic KL/Fisher expansion is standard LAN; Cox (2025) covers weak identification with bounds, Deshmukh et al. (2021) cover composite controlled sensing, and SCALE (2026 preprint) covers cost-aware selective verification and paired pilot calibration in a different model.
+- Reproduction: [theory note](theory/2026-12-06_stage26_critical_heterogeneity_asymptotics.md), [solver](../scripts/stage26_critical_heterogeneity.py), [results](../results/stage26_critical_heterogeneity/summary.json).
+- Decision: continue as a model-specific theoretical candidate, not a completed Q2 contribution. Next gates are a full local argmin-localization proof, interval-Newton/Krawczyk certification, asymmetric drift budgets, finite-sample sequential comparisons, and whole-heat BOF validation. The original competition repository remains untouched.
+
+
+### Stage 26 scope audit — one-sided versus two-sided channel uncertainty
+- Clarified the exact hypothesis-space convention. Stage 26 fixes the safe truth at a common target/calibration channel and allows drift only in the unsafe alternative. Its critical radius \(\delta_{\rm crit}=0.04\) is correct for that one-sided enlargement.
+- If safe and unsafe worlds independently receive target-channel offsets in \([-\delta,\delta]^2\), their target proxy-rate intervals can overlap once \(2\delta\geq(s_0-f_0)(q_{\rm th}-q_0)\), giving \(\delta_{\rm crit}=0.02\) in the same benchmark.
+- The two values describe different models. The Stage 26 Fisher coefficient \(1.4314481421\) applies only to the one-sided model; the two-sided local Fisher game remains uncomputed.
+- Added this distinction to the Stage 26 theory note and repository map. No empirical or Q2 novelty claim is added.
