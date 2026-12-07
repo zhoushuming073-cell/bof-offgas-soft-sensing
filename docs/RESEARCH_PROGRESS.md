@@ -1,3 +1,5 @@
+> **2026-12-08 最新作者决定：** 本日志以下为历史记录。唯一活跃课题与当前执行顺序见 [根目录 AGENTS.md](../AGENTS.md) 和 [RESEARCH_SCOPE.md](../RESEARCH_SCOPE.md)。历史条目中的 continue / next gates 不再构成当前指令；相关理论（含随机有限池前沿）冻结保留。实质研究在 [活跃分支](https://github.com/zhoushuming073-cell/bof-offgas-soft-sensing/tree/research/auxiliary-gain-refocus) 进行。
+
 # Research progress
 
 Last updated: 2026-12-06

@@ -1,6 +1,6 @@
 # Active research scope — single-topic decision (2026-12-08)
 
-**This is the governing scope for ongoing research on this branch.** It supersedes the former three-topic manuscript plan and the earlier request to expand the certification methodology. It does not supersede the negative evidence in SCIENTIFIC_GO_NO_GO.md. No prior result is deleted or relabelled as successful.
+**This is the governing scope for ongoing research in this repository.** It supersedes the former three-topic manuscript plan and the earlier request to expand the certification methodology. It does not supersede the negative evidence in SCIENTIFIC_GO_NO_GO.md. No prior result is deleted or relabelled as successful.
 
 ## One active scientific question
 
@@ -22,7 +22,7 @@ Do not assert that the whole industry believes source gain guarantees target gai
 | Stage 19–26 imperfect proxies / prevalence / audit games | ARCHIVED | No further expansion |
 | Finance factor instability | METHOD SOURCE ONLY | Borrow econometric research design; not a fourth topic or separate finance paper |
 
-Do not rewrite Manuscript V1.0 until a new scientific go/no-go review. Keep main, paper-production, paper/v1-sci-q2-revision and the old competition repository unchanged by this scope decision. Work on research/auxiliary-gain-refocus. Retain negative findings and old proofs; no reset, force-push or deletion.
+Do not rewrite Manuscript V1.0 until a new scientific go/no-go review. Active research takes place on `research/auxiliary-gain-refocus`. The default branch `main` is a public entry point and historical archive; the author has authorized documentation-only synchronization of the research scope there. Do not merge unrelated research histories or change `paper-production`, `paper/v1-sci-q2-revision`, `research/stage25-bounded-channel-drift`, or the old competition repository. Retain negative findings and old proofs; no reset, force-push or deletion. The later finite-pool randomized frontier on main is preserved as a frozen research asset, not a competing active task.
 
 ## Evidence and gates
 
@@ -34,4 +34,4 @@ Next gate: one parsimonious mathematical model directly linked to source composi
 
 Stop or narrow if matched-size contrasts eliminate the candidate, source benefit fails to replicate, independent industrial data cannot be obtained, or close prior art already provides the same result. Do not require every domain to reverse and do not tune to find reversal. Do not claim Q2 readiness based on number of proofs or commits.
 
-See [econometric literature and operational research path](docs/literature/2026-12-08_finance_forecast_instability_bridge.md). This decision establishes a single active topic, not a new empirical result.
+See [econometric literature and operational research path](https://github.com/zhoushuming073-cell/bof-offgas-soft-sensing/blob/65980fb3feaccace7e0a782216f7ac28fb5af3d0/docs/literature/2026-12-08_finance_forecast_instability_bridge.md). This decision establishes a single active topic, not a new empirical result.
