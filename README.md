@@ -1,3 +1,41 @@
+# 工业辅助传感信息增量价值研究 | Research Repository
+
+> [!IMPORTANT]
+> **唯一活跃科研课题（作者确认，2026-12-08）**
+>
+> **分布偏移下工业辅助传感信息增量预测价值的跨域反转机制与数学判据研究**
+>
+> *Cross-Domain Reversal of Incremental Predictive Value of Auxiliary Sensor Information under Distribution Shift: Mechanisms and Mathematical Criteria.*
+>
+> 后续 AI / Codex 首先阅读 [AGENTS.md](AGENTS.md) 和 [RESEARCH_SCOPE.md](RESEARCH_SCOPE.md)。本纲领覆盖历史科研计划与旧论文大修指令；其他课题冻结，不再并行扩张。
+
+## 当前主线与下一步
+
+**科学问题：** 同一源域冻结模型对中，新增辅助传感信息的源域正增益何时不能迁移至目标域？固定训练规模时，源域训练样本组成是否改变增量价值的符号及失效边界？
+
+**当前证据：** BOF 有探索性反转候选，但训练规模和组成尚未分离；独立跨工业复验、预测性数学机制和原创性均未建立。此前科研裁决 E 仍有效，不是已证明的共性结论。
+
+| 优先级 | 下一阶段研究任务 |
+|---|---|
+| P0 | 固定训练规模、源验证炉与目标面板，穷举训练炉组成，双向双气体、强基准及标准预处理，保留全部结果 |
+| P0 | 精读预测失效、因子稳定性与训练窗口文献；寻找并资格审查独立工业数据 |
+| P1 | 解释残差修正对齐与修正能量、源组成敏感性；排除替代解释 |
+| P1 | 仅在证据与文献差异成立后，建立一个针对性的原创数学模型/失效判据 |
+| P2 | 独立工业复验、证伪与 go/no-go；决定是否重写论文 |
+
+**活跃科研分支：** [research/auxiliary-gain-refocus](https://github.com/zhoushuming073-cell/bof-offgas-soft-sensing/tree/research/auxiliary-gain-refocus)（main 为默认首页与历史档案；实质科研在活跃分支开展）。
+
+关键证据与文献：[科学裁决](https://github.com/zhoushuming073-cell/bof-offgas-soft-sensing/blob/65980fb3feaccace7e0a782216f7ac28fb5af3d0/SCIENTIFIC_GO_NO_GO.md) · [现有实验协议](https://github.com/zhoushuming073-cell/bof-offgas-soft-sensing/blob/65980fb3feaccace7e0a782216f7ac28fb5af3d0/PRIMARY_EXPERIMENT_PROTOCOL.md) · [结果与复现](https://github.com/zhoushuming073-cell/bof-offgas-soft-sensing/blob/65980fb3feaccace7e0a782216f7ac28fb5af3d0/results/refocus/README.md) · [金融计量文献与方法路线](https://github.com/zhoushuming073-cell/bof-offgas-soft-sensing/blob/65980fb3feaccace7e0a782216f7ac28fb5af3d0/docs/literature/2026-12-08_finance_forecast_instability_bridge.md)
+
+**已冻结：** 物理时延不可识别、稀疏监督与序贯/极小极大认证（包括有限池随机前沿）、Stage 19–26 代理测量理论、原论文 V1.0 大修。仅在直接支撑主课题时复用既有成果。金融因子研究仅用于方法借鉴。旧竞赛仓库不修改。
+
+---
+
+## 历史研究资产（冻结，不是当前工作计划）
+
+<details>
+<summary>展开原 README 快照与历史复现入口</summary>
+
 # BOF Off-Gas Soft Sensing — Research Repository
 
 This repository develops a research programme for statistically defensible soft sensing in basic oxygen furnace (BOF) off-gas monitoring. The current theory studies imperfect proxy measurements, bounded-purity calibration cohorts, partial identification, and the information cost of selective direct adjudication.
@@ -39,3 +77,5 @@ Synthetic outputs are stored under the corresponding results/ subdirectories. Th
 The current sequential results rely on explicit assumptions including fixed iid acquisition streams, a shared misclassification channel across calibration cohorts, bounded anchor purities, and a specified observation/action cost structure. These assumptions must be checked or replaced before drawing conclusions about BOF operation. In particular, within-heat dependence, channel drift, cohort-specific sensitivity/specificity, and the physical meaning and cost of direct adjudication remain open empirical design questions.
 
 The former competition repository is a separate archive and is not modified as part of this research project.
+
+</details>
