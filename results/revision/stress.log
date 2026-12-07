@@ -1,0 +1,26 @@
+valid_null_iid [0, 9867, 133, 4587.0228]
+valid_null_repeat10 [87, 4624, 5289, 2844.6578]
+valid_null_repeat50 [2805, 638, 6557, 803.9345]
+invalid_box_negative_truth [0, 11, 9989, 1546.523]
+correct_block_unit [0, 9858, 142, 4585.3443]
+flame groups 212 91 y norm bounds 0.77 1.25 target out of range 0
+source mse 0.021605896628579577 0.019048808783807183 target mse 0.021609987866636385 0.0252705088820402
+gains 0.0025570878447723905 -0.0036605210154038097 sign reversals 29 median abs shift 0.0025995643675453565 max shift 0.0470761426992028
+target condition mean gain positive 37 negative 53
+   law  gain  unit method  runs  wrong  plus  abstain  mean_n   heats    labels
+linear   0.0 frame static   500  0.002 0.000    0.998 799.260   1.000   799.260
+linear   0.0 frame    bet   500  0.992 0.504    0.008 163.912   1.000   163.912
+linear   0.0  heat static   500  0.000 0.000    1.000 800.000 800.000 16000.000
+linear   0.0  heat    bet   500  0.000 0.000    1.000 800.000 800.000 16000.000
+linear   0.1 frame static   500  0.000 0.998    0.002 208.136   1.000   208.136
+linear   0.1 frame    bet   500  0.000 1.000    0.000  23.974   1.000    23.974
+linear   0.1  heat static   500  0.000 1.000    0.000 184.724 184.724  3694.480
+linear   0.1  heat    bet   500  0.000 1.000    0.000  22.834  22.834   456.680
+binary   0.0 frame static   500  1.000 0.516    0.000  22.356   1.000    22.356
+binary   0.0 frame    bet   500  1.000 0.508    0.000   6.302   1.000     6.302
+binary   0.0  heat static   500  0.000 0.000    1.000 800.000 800.000 16000.000
+binary   0.0  heat    bet   500  0.042 0.032    0.958 767.814 767.814 15356.280
+binary   0.1 frame static   500  0.376 0.624    0.000  22.214   1.000    22.214
+binary   0.1 frame    bet   500  0.378 0.622    0.000   6.250   1.000     6.250
+binary   0.1  heat static   500  0.000 1.000    0.000 183.030 183.030  3660.600
+binary   0.1  heat    bet   500  0.000 1.000    0.000  56.274  56.274  1125.480

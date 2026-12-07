@@ -41,8 +41,12 @@ EXPECTED_CSVS = (
 def main() -> None:
     # 1. Code isolation check: zero modifications to baseline/ or README.md vs main
     branch = subprocess.check_output(["git", "-C", str(REPO_ROOT), "rev-parse", "--abbrev-ref", "HEAD"], text=True).strip()
-    assert branch in ("exp/falsification", "true-or-F"), f"Unexpected research branch: {branch}"
+    assert branch in ("exp/falsification", "true-or-F", "paper/v1-sci-q2-revision"), f"Unexpected research branch: {branch}"
     reference = "df27f99feeae36ba2fc416c2d37de9dcc05c46ac" if branch == "true-or-F" else "main"
+    if branch == "paper/v1-sci-q2-revision":
+        # Use the pinned production base if reachable, else the local read-only snapshot.
+        base = "60a9078ff84c78b39258bcf1c059fdc4b65235c1"
+        reference = base if subprocess.run(["git", "-C", str(REPO_ROOT), "cat-file", "-e", base], capture_output=True).returncode == 0 else "paper-production"
     diff_base = subprocess.check_output(["git", "-C", str(REPO_ROOT), "diff", reference, "--", "baseline/", "README.md"], text=True)
     assert diff_base == "", f"Baseline files were modified!\n{diff_base}"
 
