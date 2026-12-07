@@ -1,0 +1,28 @@
+{
+  "protocol": "4966228e0841c2c7968864e17b22a640c754b029",
+  "parent_results": "4c17c4730c5c6ed378d2c093081d49ce0746a695",
+  "data_sha256": "cb662ce5ea17c247d0733ec8a4245fec37abf82d823a0ddc08597b300d95a727",
+  "bundle_sha256": "0c8ed8d37920f0103c78b9badb0b67303f83d0cffa5c91107032c6772a7e3c81",
+  "python": "3.13.5",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "sklearn": "1.8.0",
+  "pandas": "2.2.3",
+  "sha256": {
+    "run.py": "dc5921c69f3494a18d1175f7efdc0a9166ef7dbac464d7a56b653f77448a01f6",
+    "audit.py": "b328f4b45c1820d6060c29818f309f1a1143e64eafb4ae71cd33ea14e9c52c92",
+    "radius_check.py": "1197ab70d464a6b356994c310a410a9296c1ab224b52474834c1f036432dc03f",
+    "input_pairs.csv": "f8d84722e47d6705ae0ccb155b2e65d0c49f44fdce7efde4dc79659198a0ae96",
+    "graph_groups.csv": "8fbb80c54f17103c8fb535e07fb8aea89bc32dd86c7a9b9e5ee620df948b4f5a",
+    "graph_witnesses.csv": "8c738e7ee3fa519ef35469d08bc6ec2a6679c790d15332c230101c2345e785ea",
+    "graph_summary.csv": "c6d5091e384af258bb7dcb41efe9bc471d44375eb9c77458790b49dd7503b0d6",
+    "family_groups.csv": "689fcece9cbc8fe8975cf7077e38ea34a9a5de3d9a463edca850d1bca89d8e11",
+    "family_moments.csv": "269801f9b2fef2ec27b55c7e4c675cc6a0852512e969f9dc1352906d27f37c8a",
+    "family_gram.csv": "78d258e552874a9437fea135c7fa54981cd03257fb2482ac8d5659c3b6a031dd",
+    "reference.csv": "60e6adf232850b7ade019fa4c511e572bf9a6fc7b9cfb8955b2d8ef82e1e2e",
+    "family_summary.csv": "0d2171d5e9735aaf41546c6ca3c145b5289adcaa90c0a3c0d9e573c4b59799bc",
+    "family_witnesses.csv": "1bee83746981537615a2e66864fe612588b97c8508b830f276ba6ed3f3039286",
+    "actual_radius.csv": "aa922ca2405ad5e6668ba8eb757f73be7d751ae52314280a691b2d270b724464"
+  },
+  "max_bound_gap": 3.495244982332224e-9
+}
