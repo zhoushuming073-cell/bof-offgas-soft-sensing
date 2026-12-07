@@ -1,0 +1,37 @@
+# Projected residual alignment: physical-identification gap and retrospective test (2026-12-08)
+
+Active topic only. Parent inspected: 6c7477ad916fa227cb6253785a1ad4cc1e572d83. Prior H1 stage-composition dominance failed; no attempt to rescue H1. This is an additional falsification of the remaining candidate, not an independent replication or novelty claim.
+
+## Exact statement versus physical justification
+For fixed b,f, U=(X,Z), h=f-b, m_d=E_d[Y|U], overlap and integrability, define Dtilde_T=E_T[2h(m_S-b)-h²], B_h=E_T[h(m_T-m_S)]. Then Delta_T=Dtilde_T+2B_h. If B_h>=-epsilon, epsilon>=0 determined independently, Delta_T>=Dtilde_T-2epsilon; strict positivity suffices for gain. The one-sided scalar restriction is weaker than conditional law invariance (which gives B_h=0); equality B_h=0 is necessary and sufficient for exact transport of this particular contrast. This is direct squared-loss algebra, not novel. Neither B_h nor a useful epsilon is identified from source labels and target inputs under unrestricted conditional shift. A physical calibration bound on spectral response is not itself a bound on conditional residual shift. Morrison et al. https://doi.org/10.1002/cjs.11815 provides existing transported risk methods; spectroscopy calibration review https://doi.org/10.1177/0003702817736064 describes instrument-response differences and standardization. Neither establishes this project's projected alignment assumption.
+
+Even a common positive-gain physical sensor may fail. Idealized e=R+xi, h=gR+eta, mutually orthogonal centered R,xi,eta in second moments, g>0. Let V=E[R²], N=E[eta²]. Then A=gV, Q=g²V+N and Delta=(2g-g²)V-N. Same calibrated g=1, N=1, but V_S=2 and V_T=1/4 yields Delta_S=1, Delta_T=-3/4. Thus stable sensor gain and noise are insufficient: latent residual-state excitation also matters. No assertion that BOF h obeys this idealized physical model; signed learned spectral correction and 30-second outcome dynamics are not independently calibrated. This is a counterexample, not empirical physical identification.
+
+## Concrete stage-conditioned restriction, not equivalent to B_h=0
+For stage s defined from publication-time net oxygen (0–1000, 1000–2000, >=2000), define A_ds=E_d[e h 1_s], Q_ds=E_d[h² 1_s]. Source theta_Ss=A_Ss/Q_Ss when positive. Require source Q positive for every positive target Q. Candidate A_T>=sum_s theta_Ss Q_Ts, giving L=2 sum_s theta_Ss Q_Ts-sum_s Q_Ts. It is weaker than assuming a shared stage-proportional conditional mean E[e|U]=theta_s h in both domains, but NOT implied by general conditional law invariance when within-stage covariate composition changes. It does not estimate the general B_h because a coarse source slope need not equal the full source conditional mean. Equality requires only an aggregate projected moment restriction; stagewise slope nondecrease sufficient not necessary.
+
+## Retrospective locked protocol and actual execution
+Local protocol SHA256 37f4d899383937d1e76c57a1ab4b27a3b9946b79014234d9edced0a91b58a91f written before this run, known archive outcomes. Rebuilt all ten BOF heats and 12449 scoring frames; fixed baseline/representation from other source heats, equal frames, k2 BC/k3 CB, all five optical treatments, both gases, linear primary/clipped sensitivity. Held-out source labels estimate theta_Ss; only target inputs enter Q_Ts. Target labels only evaluate actual gain and constraint. Positive source DS eligibility; accept iff L>0, no tuning. Violation DT<L beyond 1e-8*max(1,abs(DT),abs(L)) numerical tolerance (not statistical confidence). All 1440 pairs, 4320 stage records, all supports positive as required. All previous pairs reproduced within rtol 1e-9, atol 1e-7; max absolute DS 6.7303e-11, DT 4.6121e-7, rbS 9.0239e-13, rbT 7.9581e-13. Reader verified first three rows per heat, not all-cell equivalence. Full-data causal prefix checks passed.
+
+|mode|positive source|violated|accepted|harmful accepted|energy-rank harmful at same coverage|source-rank harmful at same coverage|
+|---|---:|---:|---:|---:|---:|---:|
+|linear|427|369|383|286|283|291|
+|clipped|446|377|408|291|283|289|
+
+All-pair violations 523/720 linear, 521/720 clipped. Source-positive violation rates 86.42%, 84.53%; harmful fraction among accepted 74.67%, 71.32%. Matched coverage within direction, gas, mode; lexical tie break. Negative mean relative policy gains in all eight direction/gas/mode cells. No independent p-values; overlap and shared panels. Example post hoc BC SNV CO, heldout 6B03271, train 6B03205/6B03206: DS=5.143001, DT=-7.116812, L=174.018873 (rbT=70.630692). Even a modest actual negative gain may be grossly overestimated. Linear unclipped output may be extreme; separate clipped sensitivity also fails.
+
+## What would be required to substantiate the remaining distinction
+Specify calibrated physical state R and its link to the actual frozen correction h and future residual e, independently measured excitation/SNR, instrument response/synchronization and outcome dynamics. Define an independently fixed epsilon or stagewise physical bounds on projected discrepancy; do not estimate epsilon from evaluation labels and call it label-free. Use separately acquired calibration/validation and unseen deployment batches, predeclare fixed pair, support, horizon and tolerances. On target validation with independent reference labels, compare actual paired risk against predicted lower bound (accounting for source estimation and target uncertainty at independent batch level); reject if a valid upper confidence limit for Delta_T minus bound is below zero, with multiplicity handled before testing; non-rejection is not proof. For positive deployment guarantee need positive conservative bound and independent error assessment. Compare transported-risk, simple source/energy baselines under same coverage. Current archive lacks verified calibration/state identification and independent industrial deployment samples. No such test can be completed now. Do not enlarge epsilon after observing violations.
+
+## Verdict and reproduction
+Specific projected stage restriction fails on BOF archive. General weaker physical B_h restriction remains unproved, not disproved for all calibrated sensors. No mathematical originality established. Recommend stop the methodological Q2 claim under current evidence; retain descriptive BOF results, no parallel theorem programme. Reopen only with independent evidence of a defensible physical restriction. No other branch changed.
+
+Full bundle Alignment_Constraint_Falsification.zip (raw data excluded, delivered in chat) SHA256 e2bc745d904b3dc0732939bfe3000be3edff5df8a5880e2591e29a6bd635c9f3. Contains exact executed scripts, protocol, reference_pairs.csv, all outputs, log, manifest. Run python run.py /path/to/Data.zip reference_pairs.csv from extracted directory; dependencies numpy,pandas,scipy,scikit-learn,numba,pyxlsb. Python 3.13.5, numpy 2.3.5, pandas 2.2.3.
+- raw cb662ce5ea17c247d0733ec8a4245fec37abf82d823a0ddc08597b300d95a727
+- reference pairs dc54fa3a191f3a3b8f7ad700a616af5990b13f608d47e0f5cc8ff88bb34aa458
+- run.py f88766ccf65fdc1b4c5d6cdfdc44c6fa8558c1611ebe001054324a353b11c6cc
+- rebuild.py d30a575b643c13a25dde160a7018f6be349051ba43379f2298d92f990fb44ac1
+- pairs.csv 81465fa2f56f742427b751b59c067323f486c0500355344f7a436dbad502d1f1
+- stages.csv c35cfc8ac0c23aa05271b8ee52760fbbdb8c8f05e7cc4afccc4ad54dff4527c2
+- summary.csv c1bf07ad3db954f5e810d618e73734c0163891f257588d24332728d60d3da158
+- matched_coverage.csv 4e4f1c8175c0a5c5373dd54ea252cdc78a0f0800edcd19c10ee98dd8d1d12a81
