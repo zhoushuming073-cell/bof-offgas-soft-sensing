@@ -1,0 +1,9 @@
+direction,scheme,mechanism,n,half_rescue
+BC,all,excess_amplitude,18,6
+BC,all,nonpositive_alignment,14,0
+BC,equal,excess_amplitude,15,7
+BC,equal,nonpositive_alignment,16,0
+CB,all,excess_amplitude,402,222
+CB,all,nonpositive_alignment,817,0
+CB,equal,excess_amplitude,416,236
+CB,equal,nonpositive_alignment,791,0

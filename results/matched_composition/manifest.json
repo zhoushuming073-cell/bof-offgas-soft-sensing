@@ -1,0 +1,26 @@
+{
+  "protocol": "f788a070ea539ab1d7ec9238df2a921157f706c1",
+  "archive_sha256": "cb662ce5ea17c247d0733ec8a4245fec37abf82d823a0ddc08597b300d95a727",
+  "python": "3.13.5",
+  "numpy": "2.3.5",
+  "pandas": "2.2.3",
+  "scipy": "1.17.0",
+  "sklearn": "1.8.0",
+  "pyxlsb": "1.0.10",
+  "sha256": {
+    "run.py": "dc5921c69f3494a18d1175f7efdc0a9166ef7dbac464d7a56b653f77448a01f6",
+    "continue_sensitivity.py": "20f3c8e26dbdeb4b0b302d3b5bb61a261aea1ea8288523f5a59e3c0c795325d1",
+    "replay_full.py": "e54ddef22e62ea6c914d5a304abb9b7c7d733d8eae37ff6c04281262ec33e669",
+    "analyze_sensitivity.py": "eb7c9c652928124cb43e70cadbe55c8fbd29fbe57ce7d6a8930efad6ea4f3f7a",
+    "primary_units.csv": "daee0e483d6df1c715fdcb29d315d01c4965db7dde7d84460ea35cb4b43988fa",
+    "sensitivity_units.csv.gz": "ca7eebdca7fee6bcbe33eeb1f9e13634392a34f6d68fa42f3f74917a74316d26",
+    "sensitivity_pairs.csv": "f8d84722e47d6705ae0ccb155b2e65d0c49f44fdce7efde4dc79659198a0ae96",
+    "sensitivity_groups.csv": "ee34037b0a8d374f173dd946d79023e185d8fcf874cb89bf834d98378eaae1bf",
+    "size_summary.csv": "cd3d8d37950c48cad4068c76bbaffa3cf9b66d0e60aca91abf21ee878ff47360",
+    "mechanism_summary.csv": "74dfb47dcbf5efe9fbf97799912d2c3337ae188930392543dd7f91eb8e32c0f7",
+    "switch_overlap.csv": "14173462e806485e0914df3c088c519e6e9a784c5b4633ecccd1ffe236951b39",
+    "nested_edges.csv": "30638fc99b328a4b9561b772a280d26f528111bfdeab22844411f10203d60e20",
+    "nested_summary.csv": "c86f598f8fa035792ffa0b2ebb5b868ea9c5ba68079859c7181dff25fd0442b3",
+    "loho_check.csv": "57de0f320ed824a94b9739fb7a23715dd44a921b351f5cb525c8563a419a5908"
+  }
+}
