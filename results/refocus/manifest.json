@@ -1,0 +1,25 @@
+{
+  "python": "3.12.16",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "seed": 20261208,
+  "versions": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "scikit-learn": "1.8.0",
+    "pandas": "2.2.3",
+    "python-calamine": "0.10.0",
+    "pyxlsb": "1.0.10",
+    "xgboost-cpu": "3.4.1"
+  },
+  "hashes": {
+    "01-Data.zip": "cb662ce5ea17c247d0733ec8a4245fec37abf82d823a0ddc08597b300d95a727",
+    "02-Indoor-Fire-Dataset-with-Distributed-Multi-Sensor-Nodes_Industrial-Hall.csv": "b431b611a44e4282510bd53158aaa71512554481433d8f3a90f9475c17134839",
+    "03-Zenodo-.zip": "925aa32cdb9ba8af7bef180b1ee0997f9f29e97b9c23a504c19463918c5828ca",
+    "PRIMARY_EXPERIMENT_PROTOCOL.md": "1c378aec2b436dacb3b372e09d671a61b5d4c6c96ffb7b4291eeea2023457f4e",
+    "refocus.py": "936d4514485ade32b5b8318b6b271515f7e41af99942d4f7585cea107d816e91",
+    "revision_bof.py": "6f3f122c16563860ccc1b075c7ee88cd3bb2d1beb9b105b154dc605c79e8b3c2",
+    "run.py": "ee069c8548d8bfe93206d10af78b4fa61b343ce8644c30f5aec9ea097b047055",
+    "prepare.py": "3aac0df78d4d63bb57d607b6a479458faff6622e397aa6bafdbf24ca43dd26c2",
+    "run_zenodo_transfer.py": "eb8baf77ccb390bade34ac8830ae2b6a37d7a53f0530c0810221dd7708856c2d"
+  }
+}
