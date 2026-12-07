@@ -1,0 +1,101 @@
+{
+  "raw_sha256": "cb662ce5ea17c247d0733ec8a4245fec37abf82d823a0ddc08597b300d95a727",
+  "public_doi": "10.3390/app16063059",
+  "method": "exact published Table 1 first three rows, 3 selected wavelengths and two gas readings; all consecutive positions on matching grids; CO2 before CO per archive header",
+  "results": [
+    {
+      "heat": "6B03205",
+      "wavelength_match": false,
+      "rows_scanned": 0,
+      "single_matches": null,
+      "consecutive_triples": null
+    },
+    {
+      "heat": "6C02108",
+      "wavelength_match": true,
+      "rows_scanned": 1461,
+      "single_matches": [
+        0,
+        0,
+        0
+      ],
+      "consecutive_triples": 0
+    },
+    {
+      "heat": "6B03206",
+      "wavelength_match": false,
+      "rows_scanned": 0,
+      "single_matches": null,
+      "consecutive_triples": null
+    },
+    {
+      "heat": "6B03270",
+      "wavelength_match": false,
+      "rows_scanned": 0,
+      "single_matches": null,
+      "consecutive_triples": null
+    },
+    {
+      "heat": "6B03271",
+      "wavelength_match": false,
+      "rows_scanned": 0,
+      "single_matches": null,
+      "consecutive_triples": null
+    },
+    {
+      "heat": "6C02057",
+      "wavelength_match": true,
+      "rows_scanned": 775,
+      "single_matches": [
+        0,
+        0,
+        0
+      ],
+      "consecutive_triples": 0
+    },
+    {
+      "heat": "6C02058",
+      "wavelength_match": true,
+      "rows_scanned": 1343,
+      "single_matches": [
+        0,
+        0,
+        0
+      ],
+      "consecutive_triples": 0
+    },
+    {
+      "heat": "6C02059",
+      "wavelength_match": true,
+      "rows_scanned": 1555,
+      "single_matches": [
+        0,
+        0,
+        0
+      ],
+      "consecutive_triples": 0
+    },
+    {
+      "heat": "6C02060",
+      "wavelength_match": true,
+      "rows_scanned": 1373,
+      "single_matches": [
+        0,
+        0,
+        0
+      ],
+      "consecutive_triples": 0
+    },
+    {
+      "heat": "6C02107",
+      "wavelength_match": true,
+      "rows_scanned": 1459,
+      "single_matches": [
+        0,
+        0,
+        0
+      ],
+      "consecutive_triples": 0
+    }
+  ]
+}
