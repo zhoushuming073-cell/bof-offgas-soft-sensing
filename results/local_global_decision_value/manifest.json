@@ -1,0 +1,27 @@
+{
+  "input_sha256": "0c8ed8d37920f0103c78b9badb0b67303f83d0cffa5c91107032c6772a7e3c81",
+  "protocol": "564c5f0e41ecfd9c46b73500b2c1ec7ba8996dfa",
+  "seed": 20261208,
+  "reps": 64,
+  "python": "3.13.5",
+  "numpy": "2.3.5",
+  "pandas": "2.2.3",
+  "sha256": {
+    "audit.py": "e01f3587c2de5f8754b687e4d5ff306eb418b75a9976399583db9380dfe4d3b9",
+    "group_results.csv": "f41bd251ae8ea2ab9e561da69f5799e8d51680284ff02e95fb62f8e359b32aac",
+    "reach_starts.csv": "5cad5ddef1a78d359ac738fa6b8cabc784239d706f50cf7b604cd7827db3de3f",
+    "summary.csv": "75df3bbfcb469411082c7762e92e3c765a6625c9b1174c20573b6acb55db44d1",
+    "strata.csv": "bbb486d0f5de6096f26bbb656f34e62a989d861791d41de7c6e23b71f1fb9b36",
+    "exhaustive_summary.csv": "95bbfa7073ccb25f8063c9723ae1ac0cb609dd0fa5a9636bcb56240ed97790f9",
+    "exhaustive_strata.csv": "ab63217a9628c50e3ea81a684c2e47caebf44826453708c5b4c89fb9b74b462b",
+    "reach_groups.csv": "abcbdbae117cf13e07639ab22943c259b724933587aff4dd7d8b6f4e29e01a34",
+    "reach_summary.csv": "277e66f92aa8df9eb6b1e71a5e8606528ae29af5071b80a9e8bfca53b79a9cbf",
+    "paired_summary.csv": "907266eacd37478fecc0f34c0c67d584695ed6e1f0efdb283407a414f44ce64a",
+    "REPORT.md": "76ec71712a45426d56084ec7a3a7570004d3d2e7f6b199efcf2f08acce010fbc",
+    "verify.py": "913d12e1fa626dbae703b2e7bbcdb7f8db8047ac90447238abdbfbcbbc092b8e",
+    "run.log": "3405935b14a360cbb421359322a5b55eab2c78c2729a632ab71afbfa4165a0e8"
+  },
+  "supplementary_comparator": "source-best baseline only, added after first locked evaluation; original summary unchanged",
+  "independent_detection_checks": 21120,
+  "max_detection_error": 3.3306690738754696e-16
+}

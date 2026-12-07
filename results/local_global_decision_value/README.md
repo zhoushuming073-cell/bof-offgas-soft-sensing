@@ -1,0 +1,3 @@
+# Local/global separation decision value
+
+[Full decision audit report](../../docs/experiments/2026-12-08_local_global_decision_value_report.md). Matched-budget exact enumeration and seeded greedy comparison; independent hypergeometric verification. Full source, group-level outputs and manifest distributed in BOF_Local_Global_Decision_Value.zip, SHA256 1713cb2212ab0c2f93e3e94eee8623d3042ef4de9e0a914c683e5d826282c094. GitHub stores exact verified report and summary tables; full code and detailed tables in the archive, not in this commit. Negative result: local-specific average decision advantage of global random search is small; global source-gain rule also fails badly. NO-GO for submission. No expansion of scope.
