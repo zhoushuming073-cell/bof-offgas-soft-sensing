@@ -11,3 +11,7 @@ Reconstructed frozen predictions for all 1524 eligible model comparisons, verifi
 
 ## Reproducibility
 Full downloadable BOF_Stage6_Industrial_Separations.zip (SHA256 0c8ed8d37920f0103c78b9badb0b67303f83d0cffa5c91107032c6772a7e3c81) contains exact prior input_pairs.csv, run.py, executed audit.py, radius_check.py, all outputs, manifest and README. Archive source data not bundled. Graph alone: python audit.py; family: python audit.py /path/to/Data.zip; retrospective radius: python radius_check.py. Raw archive hash checked; reused previous causal feature caches, hashes in bundle; fresh raw rebuild not executed this turn. Source code and complete detailed CSVs are distributed in the bundle, not embedded in this commit. The local-global separation has direct finite-panel evidence; family-pair separation is conditional and lacks coverage of real residuals. E remains for cross-industrial generality, no Q2 claim.
+
+## Formal research report and contribution decision
+
+[Chinese research report and Q2 readiness assessment](../../docs/experiments/2026-12-08_stage6_industrial_separations_report.md) — formalizes both separations, all negative findings and next evidence gates. [Leave-one-target sensitivity](leave_one_target.csv) and [replay script](../../experiments/stage6_industrial_separations/leave_one_target.py) added; fixed predictions and source eligibility, retrospective only. No new independent industrial validation. NO-GO for submission.
