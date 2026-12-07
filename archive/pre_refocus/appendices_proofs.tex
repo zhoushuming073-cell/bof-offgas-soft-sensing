@@ -1,0 +1,106 @@
+\section{Exact oracle for a rate-constrained trajectory}\label{app:oracle}
+Let $y^*$ be the complete recorded trace, $S_*=\sum_iD_i(y_i^*)\ne0$ and $a_i=-2\,\mathrm{sign}(S_*)h_i$. A set of labels forces the true sign exactly when
+\[
+ \max_{y\ {\rm feasible}}\sum_i a_i(y_i-y_i^*) < |S_*|.
+\]
+For boxes alone, sort the nonnegative individual maxima in descending order and remove the shortest prefix leaving a sum below $|S_*|$. This is exact because any other set of the same size removes no more. At $S_*=0$ no strict certificate exists.
+
+Add sentinel vertices 0 and $n+1$ to indices $1,\ldots,n$. For $p<q$ define $C(p,q)$ as the maximum adverse sum on the open segment, with real endpoints pinned at their observed values and no constraint at a sentinel. Feasible paths on neighboring segments concatenate because they share the same pinned endpoint. Therefore the worst sum for a label set equals the sum of its consecutive arc costs. Set $V_0(0)=0$ and all other initial entries to infinity. Then
+\[
+ V_k(q)=\min_{p<q}\{V_{k-1}(p)+C(p,q)\},\quad
+ k^*=\min\{k\ge0:V_{k+1}(n+1)<|S_*|\}.
+\]
+A path with $k+1$ arcs passes through exactly $k$ real labels, proving the claim. This oracle uses hidden outcomes and is a lower limit on any schedule for that trace.
+
+For equal time steps let $d_y=\delta_{\max}\Delta t>0$. Starting at anchor $p$, propagate the concave value function by
+\[
+ g_i(y)=\max_{|x-y|\le d_y}v_{i-1}(x),\qquad
+ v_i(y)=g_i(y)+a_i(y-y_i^*).
+\]
+All maximizations are restricted to the feasible domain. Initialize at the singleton anchor with value zero, or zero throughout the box for the left sentinel. Evaluate $g_q(y_q^*)$ for a real endpoint and $\max v_n$ for the right sentinel. The sliding maximum follows a translated increasing piece, a flat maximum and a translated decreasing piece. Thus breakpoints belong to the box edges or the left anchor shifted by integer multiples of $d_y$. Linear interpolation on this grid is exact in real arithmetic. The numerical implementation uses a strict $10^{-8}$ total-gain tolerance. Exhaustive label subsets and independently solved linear programs on short traces check the recursion.
+
+\section{Cost and information bounds}\label{app:cost}
+\begin{proof}[Proof of Theorem~\ref{t:cost}]
+For the estimate $\widehat\Delta=\sum_{j\in\I}\pi_j\bar D_j+\sum_{j\notin\I}\pi_jm_j$ the absolute bias is at most $B$. With $V=\sum_{j\in\I}w_j^2/n_j$, a one-sided deviation $u$ has probability at most $\exp(-2u^2/V)$. Declare a direction if the corresponding signed estimate exceeds $B+\sqrt{V\log(2/\alpha)/2}$. Under a positive alternative at least $\gamma$, failure requires a lower deviation of at least $\gamma-2B-\sqrt{V\log(2/\alpha)/2}$. The analogous upper deviation covers a negative alternative. The proposed counts give $V\le A_c^2/C_0$, implying the power bound. Cauchy--Schwarz gives $(\sum c_j n_j)V\ge A_c^2$, with equality at the indicated continuous allocation. Rounding up costs at most one extra draw per included stratum.
+
+The continuous function $F_c$ increases strictly until saturation. For every subset,
+$\gamma/2=F_c(t_c)\le B(\I)+t_c A_c(\I)$,
+with equality for $\I_c$. At least one term is unsaturated and $B(\I_c)<\gamma/2$. Maximizing $(\gamma-2B)/A_c$ now gives the stated minimum.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:lower}]
+Let $a=\max(0,\gamma-B)$. Then $a\le R_{\rm struct}-B$ and $a\le B$. Give the sampled strata total deviation $a$ from their centers in both worlds. Give the omitted strata deviations $-a$ and $\gamma-a$, respectively. Both lie in $[-B,B]$ and can be distributed proportionally to the radii. The sampled laws agree while the total means are zero and $\gamma$. This contradicts $1-\beta>\alpha$.
+
+For the cost bound let $v_j=\min(s_j,t_c r_j\sqrt{c_j})$. Choose $u_j\in[-s_j,s_j-2v_j]$ with $\sum_j\pi_ju_j=0$. Such a choice exists since the aggregate interval is $[-R_{\rm struct},R_{\rm struct}-\gamma]$. Take the two vectors of means $m_j+u_j$ and $m_j+u_j+2v_j$. Their aggregate means are zero and $\gamma$. The two Bernoulli parameters differ by $2v_j/r_j$. In either direction relative entropy is bounded by the chi-squared divergence and hence by $4t_c^2 c_j/[\epsilon(1-\epsilon)]$. For finite expected cost, the stopped log likelihood decomposes by the predictable sampling rule \citep{KaufmannCappeGarivier2016BAI}. Applying data processing to a positive declaration yields the two binary divergences in the theorem, one in each direction. Infinite worst expected cost satisfies the claim directly.
+\end{proof}
+
+\section{Forecast specifications}\label{app:models}
+\subsection{Oxygen coordinate and startup regression}
+At publication time $t'$ use the last 30 s of cumulative oxygen $O$. Let $A$ be the integrated cubic B-spline matrix starting at the left edge, with 5 s knot spacing, and $D_2$ the coefficient second-difference matrix. Fit
+\[
+ \min_{\zeta\ge0}\sum_i w_i(O_i-O_{\rm left}-A_i\zeta)^2+10\|D_2\zeta\|_2^2.
+\]
+Use two solves starting at unit weights, with $w_i=\min(1,1.345s/|r_i|)$ for residual $r_i$ and $s=\max(0.1,1.4826\,\mathrm{MAD}(r))$. The endpoint derivative gives $q$ and the running maximum of fitted net oxygen above zero gives $O^+$. Define $u$ as the running maximum over scored publication rows of $O^+(1+1.25d/\max(t',1))$. This is an empirical extrapolator. Use training gas means in centered two-second bins with observed endpoints and shape-preserving cubic interpolation to form source templates. Interpolate on $0,25,\ldots,5000$ in $u$, removing repeated coordinates and extending by endpoint values. The reference $b(X)$ interpolates the mean template $\bar v$ back to the target coordinate. No target gas is used in construction.
+
+Write $V$ for the matrix of source templates, $V_c$ for its row-centered-by-ensemble version $V-\mathbf1\bar v^\top$, and $\Phi$ for its first two right singular vectors as columns. If $Z$ contains standardized startup features, fit
+\[
+ (\hat a,\hat A)=\arg\min_{a,A}\|V_c\Phi-\mathbf1 a^\top-ZA\|_F^2+10\|A\|_F^2 .
+\]
+The predicted curve is $\bar v+\Phi(\hat a+\hat A^\top z)$. The six coordinates are mean initial log band level, four pair averages of the centered eight-band profile and mean initial contrast. The original nine-entry representation inserts three zero coordinates including initial flow. Standard deviations have floor $10^{-5}$ and test scores are clipped at three standard deviations. A second startup prior regresses offset and log scale by the same ridge fit. With $s_v=\max(1,\mathrm{sd}(\bar v))$, first regress $(v-\bar v)/s_v$ on $(1,\bar v/s_v)$ by mean squared error plus 0.05 times both squared coefficients. Transform slope $b_1$ to $\log\clip(1+b_1,0.25,4)$. For fitted offset and log scale $(a_0,a_1)$ the predicted curve is $s_va_0+\bar v\exp\{\clip(a_1,-0.7,0.7)\}$.
+
+\subsection{Spectral dictionaries and ridge fits}
+Set $p=u/1000$, $q_{60}$ to the trailing 60 s net oxygen slope and $\bar q=O^+/\max(t',1)$. The 16 process entries are
+\[
+ (p,p^2,p^3,((p-k)_+^2)_{k=0.5,1,\ldots,3.5},q,q_{60},\bar q,t'/100,qp,q_{60}p).
+\]
+The broadband dictionary divides 345--1015 nm into 32 equal bands after a causal spike screen comparing log intensities to lags of 1, 3 and 5 frames. A band contributes $\log(1+\int s(\lambda)d\lambda/|A|)$ over band $A$ by trapezoids and log-one-plus 95th percentile minus log-one-plus median. Average consecutive groups of four to obtain two eight-vectors $z,c^{\rm opt}$. Let $T_a$ denote a trailing mean over $a$ seconds with available history, $x=T_{15}z$, and $s=x-\mathrm{mean}(x)\mathbf1$. The 64-vector is
+\[
+ (x,s,s-s_0,T_{15}c^{\rm opt},x-x_{t'-10},x-T_{60}z,T_{60}z,T_3z-x).
+\]
+The 160-vector adds the 32-band trailing levels, contrasts and level differences over 10 s. Either fusion design appends the process vector and the first 16 optical terms multiplied by $\clip(u/3000,0,1.5)-0.5$, giving 96 or 192 entries before the intercept.
+
+The narrow-band replacement uses seven line windows with left and right shoulders in nm, respectively,
+\begin{center}\small
+\begin{tabular}{rrr@{\qquad}rrr}\toprule
+Line&Left&Right&Line&Left&Right\\\midrule
+586--592&578--585&593--600&763--773&754--762&782--790\\
+420--440&408--419&441--452&515--535&503--514&536--547\\
+615--625&606--614&626--634&650--662&640--649&663--672\\
+775--780&773.2--774.8&780.5--786.5&&&\\\bottomrule
+\end{tabular}
+\end{center}
+Use the seven log band levels and the log-level difference between 550--600 and 800--850 nm. Each contrast subtracts the mean of the two log shoulder medians from the log line 95th percentile, using one-plus throughout. The eighth contrast is the fraction at the detector ceiling. Center only the seven lines across bands and subtract the initial color from the color term. Apply the same 64-entry construction.
+
+For source heat $j$, design rows $X_{ji}$ and responses $R_{ji}$ equal to gas or leave-one-source-heat-out prior residuals, solve
+\[
+ \min_\theta \frac{1}{|\mathcal T|}\sum_{j\in\mathcal T}\frac1{n_j}
+ \sum_i(R_{ji}-X_{ji}^\top\theta)^2+
+ \alpha_r(10^{-8}\theta_0^2+\|\theta_{-0}\|^2).
+\]
+Standardize with equal heat weights, scale floor $10^{-6}$ and clip at five standard deviations before adding the intercept. Besides pooled fits, direct 96-entry fusion includes an average of separate heat coefficients. A residual fit adds the fitted correction times a multiplier to its prior. Original broadband choices were median and the offset-scale prior for $\co$, median and functional regression for CO. The symmetric menu allows all three for both gases. The process-only residual uses the median. Original penalties are $0.03,0.3,3$ and multipliers $0.25,0.5,1$. Symmetric fits add 30 and 0.1 respectively. Direct fits use multiplier one. Predictions are floored at zero. Inner LOHO maximizes mean held-out $R^2$ on the source heats. The auxiliary lead is the rounded source median of absolute-correlation peak lags from prewhitened 90 s windows. The feedback comparison adds the latest released forecast residual times a gain selected from $0,0.1,\ldots,1.5$ at five-second ticks.
+
+\subsection{Common-grid comparators}
+Remove each within-frame value at or above 65,535 and interpolate linearly on 256 equally spaced points over 345--1015 nm, extending by the closest retained value at the edges. Use the resulting vector directly, normalize by its own mean and population standard deviation (SNV), correct multiplicative scatter (MSC) by regressing the row on the pooled source mean spectrum with intercept and dividing the intercept-adjusted row by the slope, or take the first Savitzky--Golay derivative with 11 points, degree two and nearest-edge padding. Append the 16 process terms. PLS fits both gases with scaling. The boosted tree comparison uses the process vector alone and then with SNV, 120 histogram trees per output, depth four, learning rate 0.05 and column fraction 0.8.
+
+For the shallow temporal convolutional network (TCN), pool SNV to 32 groups of eight. Let $x_t$ contain those groups and the 16 process entries. Standardize lagged inputs on source rows and clip at five. On standardized outputs minimize squared error for
+\[
+ \hat y_t=A\tanh\left(a+\sum_{k\in\{0,1,2,4\}}W_k x_{t-k}\right)+a',
+\]
+using 24 hidden units, time in seconds, first-row padding and 80 full-batch Adam steps of size 0.005. Invert output scaling. The new comparisons use one source row per second, no target tuning and fixed capacities. They do not exhaust potential transfer methods.
+
+\subsection{Robust and delayed alternatives}
+For the archived robust regression \citep{ElGhaouiLebret1997RobustLS}, add the six startup coordinates to the 96-entry design. Write $r$ for the residual from correcting the oxygen mean, $q_s=\|\theta_{\rm opt}\|_2$ for the 86 optical coefficients' norm, and $\langle\cdot\rangle$ for equal-heat averaging after within-heat averaging. Two uncertainty sets give objectives, each plus the ridge penalty,
+\[
+ (\sqrt{\langle r^2\rangle}+\varepsilon q_s)^2,\qquad
+ \langle r^2\rangle+2\varepsilon q_s\,\mathrm{mean}_j|\bar r_j|+\varepsilon^2 q_s^2 .
+\]
+The first corresponds to a norm-bounded design perturbation and the second to a common offset within each heat. The conic epigraph bounds $q_s$ by a norm cone and, in the second objective, uses $v_j\ge\pm\bar r_j+\varepsilon q_s$ plus within-heat residual variance. The radius is the target startup distance $\sqrt{z^\top(0.5Z^\top Z/|\mathcal T|+0.5I)^{-1}z/6}$ times a source-selected multiplier in $\{0,0.1,0.3,1\}$, with the original three ridge penalties. The distance uses unclipped standardized startup values. At 30 s both objectives select zero multiplier for \BC\ carbon dioxide ($R^2=-0.4493$). Numerical optimization of positive radii lacked convergence in some folds, so this diagnostic cannot rule out other robust designs.
+
+Recursive least squares estimates the nonnegative slope of cumulative oxygen on time with intercept and weights $2^{-(t'-t_i)/10}$. Substitute the running maximum of $O(t')-O(0)+d\hat q$ into the dose reference. For two-dimensional, source cross-fitted residuals at 5 s ticks, let $S=LL^\top$ be their uncentered second moment plus $10^{-6}I$ and $C$ their next-current cross moment, both heat balanced. Diagonalize the symmetric part of $L^{-1}CL^{-\top}$ as $U\mathrm{diag}(\lambda)U^\top$, clipping eigenvalues to $[0.02,0.995]$. The reversible Ornstein--Uhlenbeck approximation uses
+\[
+ F_a=LU\mathrm{diag}(\lambda^{a/5})U^\top L^{-1},\quad
+ Q_a=S-F_aSF_a^\top,\quad R_{\rm meas}=0.05S.
+\]
+From $(0,S)$ propagate mean and covariance by $F_a,Q_a$. At each released tick update with $K=P(P+R_{\rm meas})^{-1}$, mean $m+K(r-m)$ and covariance $(I-K)P$. Project to the forecast time and add the predicted residual to the reference. The archived 30 s \BC\ carbon dioxide score is 0.6643 versus 0.7001 for constant-gain feedback.
+
+For online mixing, let $s_0$ be the source LOHO oxygen mean squared error floored at $10^{-8}$. Use the two feedback-corrected forecasts clipped to the box. At each released five-second label update $(N,V)\leftarrow 2^{-5/60}(N,V)+(h(Y-b),h^2)$ from zero. Delayed least squares proposes $\clip(N/(V+s_0),0,1)$. Hedge starts with log odds $\log(1/9)$ and adds $D/(2s_0)$ per label, applying the logistic map after clipping log odds to $[-50,50]$. The ledger caps the least-squares proposal using Proposition~\ref{p:ledger} with $B_k^{\rm led}\in\{0,0.05,0.20\}\,s_0 k$. In this comparison the reference itself receives delayed feedback. These adaptation scores are descriptive and are excluded from frozen-pair certification.

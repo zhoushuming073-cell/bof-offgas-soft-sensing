@@ -1,0 +1,269 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,graphicx,microtype}
+\usepackage[margin=23mm]{geometry}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[hidelinks]{hyperref}
+\usepackage[section]{placeins}
+\newtheorem{prop}{Proposition}
+\newtheorem{thm}{Theorem}
+\newtheorem{cor}{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\I}{\mathcal I}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\clip}{\operatorname{clip}}
+\newcommand{\co}{\mathrm{CO}_2}
+\newcommand{\BC}{6B$\to$6C}
+\newcommand{\CB}{6C$\to$6B}
+\newcommand{\panel}[3]{\begin{figure}[htbp]\centering\includegraphics[width=\linewidth]{../figures/#1.pdf}\caption{#2}\label{#3}\end{figure}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1em}
+\raggedbottom
+\title{\bfseries How many labels establish a soft sensor's incremental value?\\[4pt]\large Partial identification and sequential verification in delayed batch processes}
+\author{}\date{}
+\begin{document}
+\maketitle
+\vspace{-3em}
+\begin{abstract}
+A sensor can improve prediction on mixed production batches and degrade it after transfer. When the reference analyzer reports late and only selected labels can be verified, a decision also depends on which batches are sampled. We study the mean paired reduction in squared error for two frozen forecasts. For a recorded trajectory we compute sharp bounds and a hindsight label minimum under range and rate constraints. For a population we derive a cost threshold for omitting strata and construct a predictable betting test with explicit provision for unresolved evidence. In ten steelmaking heats, a spectral ridge model achieved a mean carbon dioxide $R^2$ of 0.686 under leave-one-heat-out evaluation and $-1.448$ in one transfer direction. For carbon monoxide in that direction, boosted trees with spectra improved on an oxygen reference. On a separate 303-condition flame grid, a full-label comparison favored spectral normalization. With equal costs, random arrival without replacement and a common error budget, adaptive betting used 26.6 labels on average versus 147.4 for a fixed Hoeffding test. These results concern the measured grid. A serial-dependence experiment shows why extending the decision to future heats requires independent batch sampling.
+\end{abstract}
+\noindent\textbf{Keywords}\quad selective verification, chemometrics, paired loss, calibration transfer, sequential testing
+
+\section{Introduction}
+A laboratory or downstream analyzer may return a measurement long after operators need a forecast. A second sensor can be valuable if its information is available by the publication time and improves the prediction of that later reading. The difficult decision comes after a change of equipment or operating mix. How many new reference measurements must an engineer buy before accepting or rejecting the added sensor?
+
+We separate two questions that differ in their unit of uncertainty. The first asks what can be deduced about an already recorded batch if some of its outcomes are hidden. The second concerns an average under a sampling law, such as a future heat distribution or a specified distribution over experimental conditions. A dense time series may resolve the first question while supplying just one independent unit for the second. We derive the effect of this distinction on label allocation and stopping. Our industrial example motivates the decision. A second experiment evaluates the complete decision procedure on a reference grid with known outcomes hidden during replay.
+
+\section{Setting and related work}
+Converter-mouth measurements have been used to forecast furnace outcomes and off-gas concentrations \citep{Han2020IIoT,Xie2024OffGasForecasting,An2026Decarburization,Guo2025Reblowing}. Calibration transfer can change spectral predictions even when the processing pipeline is fixed \citep{Wang1992CalibrationTransfer,TransferSoftSensorsIECR2026}. The two cohorts considered here also differ in process history. We cannot assign the observed performance change to an instrument alone.
+
+Missing outcomes lead naturally to identified sets \citep{Manski2005MissingData}. Recent work studies sharp bounds for comparing survival models without target outcomes \citep{ChoiKimKim2026SurvivalBounds}. Active testing, prediction-powered inference and its stratified variants use auxiliary predictions to spend labels more efficiently \citep{Kossen2021ActiveTesting,Angelopoulos2023PPI,Fisch2024StratifiedPPI}. Sequential forecast comparison and prediction-powered monitoring address repeated inspection of evidence \citep{ChoeRamdas2024ComparingForecasters,Zhang2026PPRM}. We use established concentration and betting arguments \citep{Howard2021ConfidenceSequences,Waudby2024,KoningVanMeer2026AnytimeValid}. Our particular design problem allows a stratum to receive \emph{no} labels at a known worst-case bias. This changes both the effective testing margin and the subset one should verify. We distinguish optimization of a fixed-design upper bound from optimal sequential sampling.
+
+\section{Estimand and information available at publication}
+\begin{table}[ht]\centering\small
+\caption{Nomenclature. Each target channel is analyzed separately.}\label{tab:notation}
+\begin{tabular}{@{}p{.34\linewidth}p{.60\linewidth}@{}}\toprule
+Symbol & Meaning\\\midrule
+$H,T_h,\mathbf{s}_{h,i}$ & Heat count, frames in heat $h$, optical vector at frame $i$\\
+$d,t_{\rm pub},\delta_t$ & Forecast lead, publication time, time translation\\
+$W,X,b(X),f(W)$ & Available information, reference inputs and two frozen forecasts\\
+$h(W),m_0(W),D,\Delta$ & Disagreement, midpoint, paired gain and its mean\\
+$y_{\min}(W),y_{\max}(W),\Q$ & Outcome limits and queried frame indices\\
+$\Prob_S,\Prob_T,\bar\eta_h$ & Source and target laws, disagreement-weighted shift\\
+$\mathcal G_j,\pi_j,c_j,r_j$ & Stratum, probability, price and gain range width\\
+$[\underline\theta_j,\bar\theta_j],s_j$ & Admissible stratum mean interval and its half-width\\
+$\I,R_{\rm struct},B(\I)$ & Sampled strata, total and omitted structural radii\\
+$\Lambda_m,\mathcal H_0,\mathcal H_\pm$ & Block disagreement mass, zero and directional hypotheses\\\bottomrule
+\end{tabular}\end{table}
+The heat index is a subscript. The function $h(W)=f(W)-b(X)$ always has an argument or denotes a prediction difference. For a detector time $t$, the forecast is measurable with respect to the $\sigma$-algebras generated by source training data and target inputs and released labels up to $t_{\rm pub}=t-d$. Put $m_0(W)=(f(W)+b(X))/2$. Our sign convention is
+\begin{equation}\label{eq:gain}
+D=(Y-b(X))^2-(Y-f(W))^2=2h(W)\{Y-m_0(W)\},\qquad \Delta=\E_T D .
+\end{equation}
+Positive values favor the candidate. In the industrial case $X$ contains process information and $W$ may add optical spectra. In the flame experiment $X$ contains the raw spectrum and $f$ uses a different preprocessing map. Both forecasts must refer to the same outcome and publication time. A mean of heat-specific $R^2$ differences weights heat errors by inverse outcome variance and can rank models differently from $\Delta$.
+
+\begin{prop}[Delay ambiguity]\label{p:delay}
+Suppose the response is $(k*x)(t-\tau)$ with unobserved upstream signal $x$ and fixed response kernel $k$. If the admissible signals include $x'(u)=x(u+\delta_t)$ and $\tau+\delta_t$ is admissible, the two parameter pairs give identical observations. Any delay estimator has worst-case expected absolute error at least $|\delta_t|/2$ over this pair under identical noise.
+\end{prop}
+\begin{proof}
+Translation commutes with convolution. The two absolute errors sum to at least the distance between the delays under their common observation law.
+\end{proof}
+Thus a cross-correlation peak \citep{KnappCarter1976GCC} can be a predictive alignment even when it does not identify transport time. We fix $d$ independently of this interpretation.
+
+\begin{prop}[Unlabeled ambiguity and blending]
+Identical covariates cannot in general identify the sign. If $a_*=\inf\E_T[h(W)(Y-b(X))]$ over the feasible laws and $v=\E_T h(W)^2>0$ is fixed, the best worst-case gain over $b+\omega h$, $0\le\omega\le1$, occurs at $\clip(a_*/v,0,1)$.
+\end{prop}
+\begin{proof}
+At $b=50,f=60$, outcomes 60 and 40 yield gains 100 and $-300$. For the blend, the infimum is $2\omega a_*-\omega^2v$, a concave quadratic.
+\end{proof}
+
+\section{Verification with missing labels}
+\subsection{Regime I. A fixed trajectory}
+For $n$ fixed predictions write $D_i(y)=2h_i(y-m_{0i})$. Let $\ell_i,u_i$ be its minimum and maximum over the frame's outcome box. A queried label fixes both endpoints at its realized value.
+
+\begin{prop}[Sharp bounds and hindsight verification]\label{p:trace}
+With independent box constraints on the coordinates, the sharp interval for the trace average is
+\[
+[D_L,D_U]=n^{-1}\left[\sum_{i\in\Q}D_i+\sum_{i\notin\Q}\ell_i,\
+\sum_{i\in\Q}D_i+\sum_{i\notin\Q}u_i\right].
+\]
+For common limits and one query per block, selecting a maximum $|h_i|$ minimizes width. If $|y_{i+1}-y_i|\le\delta_{\max}(t_{i+1}-t_i)$ also holds, the sharp endpoints are the two linear programs over these inequalities, boxes and queried equalities. The minimum hindsight query count follows from a shortest-path recursion with a prescribed number of anchors.
+\end{prop}
+\begin{proof}
+Linearity attains each box extremum and removes width $2|h_i|(y_{\max}-y_{\min})/n$ upon verification. With a rate limit the feasible set is a compact convex polytope, so its image is a closed interval. For the oracle recursion see Appendix~\ref{app:oracle}.
+\end{proof}
+
+\begin{prop}[Delayed loss accounting and block audit]\label{p:ledger}
+Start with a nondecreasing nonnegative budget $B_k^{\rm led}$. For a proposed weight $\omega_k\in[0,1]$ reserve
+\[
+q_k=\omega_k^2 h_k^2+2\omega_k\max_{y\in\{y_{\min},y_{\max}\}}h_k(b_k-y).
+\]
+For $b_k$ inside the box, reduce $\omega_k$ to the largest feasible value up to the proposal such that settled debits plus all reserves stay below budget. Upon verification replace the reserve by $-D_k$ for the blended prediction. Then $\sum_{i\le k}D_i\ge-B_k^{\rm led}$ for every prefix. Separately, for fixed blocks $A_m$ let $\Lambda_m=\sum_{i\in A_m}|h_i|$. A single independent draw per nonzero block with probability $p_i=|h_i|/\Lambda_m$ gives an unbiased sum estimate $\sum_m D_{i_m}/p_{i_m}$.
+\end{prop}
+\begin{proof}
+The reserve maximizes the debit over the box and is nondecreasing in the weight. Settlement only releases budget. Induction gives the guarantee even if some labels never arrive. In the audit, inverse probabilities cancel in expectation. Zero-disagreement frames contribute zero. If all forecasts and labels lie in an interval of width $L_y$, the absolute block estimate is at most $2L_y\Lambda_m$. Hoeffding therefore gives a two-sided radius $L_y\sqrt{8\log(2/\alpha)\sum_m\Lambda_m^2}/n$ for the average. Block selection requires all block forecasts before its query deadline.
+\end{proof}
+
+\subsection{Regime II. A target law}
+Write $\mu_a(w)=\E_a[Y\mid W=w]$ for $a\in\{S,T\}$. On source-covered support assume $|\mu_T-\mu_S|\le\eta$. Intersect $[\mu_S-\eta,\mu_S+\eta]$ with $[y_{\min},y_{\max}]$ to get $[l(w),u(w)]$. Elsewhere use the full physical interval. Empty intersections signal an incompatible model.
+\begin{prop}[Population identified set]\label{p:pop}
+For known target covariate law and unrestricted conditional distributions subject to these nonempty bounds, the sharp limits are the expectations of the pointwise minimum and maximum of $D(l),D(u)$. Without truncation on fully covered support, the half-width is $2\E_T|h|\bar\eta_h$, where $\bar\eta_h=\E_T(|h|\eta)/\E_T|h|$ when the denominator is positive.
+\end{prop}
+\begin{proof}
+Conditioning in \eqref{eq:gain} gives an affine function of the conditional mean. Choose the minimizing or maximizing endpoint measurably according to the sign of $h$ and place all conditional mass there. Mixing these laws fills the interval.
+\end{proof}
+\begin{cor}[Estimated source center]\label{c:source}
+Suppose an independent source procedure covers $\mu_S(w)$ simultaneously on the required support by $\widehat\mu_S(w)\pm\delta_S(w)$ with failure probability $\xi$. Using $\widetilde\eta=\eta+\delta_S$ about $\widehat\mu_S$ gives unconditional error at most $\alpha+\xi$ for a conditionally level-$\alpha$ target audit.
+\end{cor}
+\begin{proof}
+Apply the triangle inequality on the coverage event and add its failure probability. For $J$ fixed discrete cells with independent bounded source labels of width $L_y$ and counts $n_j>0$, a sufficient cell-mean radius is $L_y\sqrt{\log(2J/\xi)/(2n_j)}$. This follows by conditioning on counts and taking a union bound. It covers cell means only. Pointwise use requires a bound on within-cell variation or a constant conditional mean. An empty cell receives the physical box.
+\end{proof}
+
+\subsection{Design under unequal prices}
+Take measurable strata $\mathcal G_1,\ldots,\mathcal G_K$ of known positive masses $\pi_j$. The conditional mean of $D$ lies in $[\underline\theta_j,\bar\theta_j]=[m_j-s_j,m_j+s_j]$ by averaging Proposition~\ref{p:pop} within each stratum. Distinguish this interval from the support of individual gains, of width $r_j>0$. Remove deterministic strata analytically. Put $w_j=\pi_jr_j$, $z_j=s_j/r_j$, $R_{\rm struct}=\sum_j\pi_js_j$ and
+\[
+B(\I)=\sum_{j\notin\I}\pi_js_j,\quad A_c(\I)=\sum_{j\in\I}w_j\sqrt{c_j},\quad
+F_c(t)=\sum_jw_j\min(z_j,t\sqrt{c_j}).
+\]
+A three-way rule reports improvement, degradation or insufficient evidence. Under $\mathcal H_0:\Delta=0$ control either declaration at total level $\alpha$. Under $\mathcal H_\pm:\pm\Delta>0$ control the wrong direction. When power is required, demand a correct declaration with probability at least $1-\beta$ at $|\Delta|\ge\gamma$. An anytime error guarantee alone does not imply this power condition.
+
+\begin{thm}[Cost threshold]\label{t:cost}
+Assume independent representative draws within and across sampled strata, $c_j>0$ and $0<\gamma/2<R_{\rm struct}$. The unique solution $F_c(t_c)=\gamma/2$ selects
+$\I_c=\{j:z_j>t_c\sqrt{c_j}\}$. Among subsets satisfying $2B<\gamma$, this minimizes the continuous sufficient cost
+\[
+ C_0=\frac{A_c^2(\sqrt{\log(2/\alpha)}+\sqrt{\log(1/\beta)})^2}
+ {2(\gamma-2B)^2}.
+\]
+Taking $n_j=\lceil C_0 w_j/(A_c\sqrt{c_j})\rceil$ on the selected subset costs at most $C_0+\sum_{j\in\I_c}c_j$ and suffices for both error and power.
+\end{thm}
+
+\begin{thm}[Limits of omission]\label{t:lower}
+For the product class with all stratum means feasible independently, assume $\sum_j\pi_jm_j=0$, $R_{\rm struct}\ge\gamma$ and $1-\beta>\alpha$. If $2B\ge\gamma$, a policy confined to $\I$ cannot guarantee both requirements. Further assume independent endpoint Bernoulli experiments of span $r_j$ realize every allowed mean, with probabilities in $[\epsilon,1-\epsilon]$ for $\epsilon>0$. Any honest sequential design has worst expected cost at least
+\[
+ \frac{\epsilon(1-\epsilon)}{4t_c^2}
+ \max\{\mathrm{kl}(1-\beta,\alpha),\mathrm{kl}(\alpha,1-\beta)\}.
+\]
+\end{thm}
+Here $\mathrm{kl}$ is binary relative entropy. Appendix~\ref{app:cost} proves both results. The centering and richness assumptions matter. In particular, a box entirely above zero already certifies a positive sign with no labels. We do not invoke the lower bound for an arbitrary empirical grid.
+
+\subsection{Predictable betting and delayed observation}
+For independent sampling, choose positive stratum probabilities $q_{ij}$ on $\I$ from past information, for example proportional to $w_j/\sqrt{c_j}$. With predictable control values $a_j$, draw $J_i$ and obtain gain $D_i$. Define
+\begin{equation}\label{eq:ipw}
+Z_i=\sum_{j\notin\I}\pi_jm_j+\sum_{j\in\I}\pi_j a_j+
+\frac{\pi_{J_i}}{q_{iJ_i}}(D_i-a_{J_i}).
+\end{equation}
+The conditional expectation differs from $\Delta$ by at most $B$. Expected price at that step is $\sum_j q_{ij}c_j$. Select the next observation after settlement or prove the same conditional identity for the release process. Outcome-dependent arrival can invalidate this identity.
+
+\begin{thm}[Anytime three-way certification]\label{t:bet}
+For each $\sigma\in\{+1,-1\}$ put $X_i^\sigma=\sigma Z_i-B$. Let predictable bounds be $L_i^\sigma\le X_i^\sigma\le U_i^\sigma$, with width at most $R_i$. For any predictable nonnegative stake satisfying $1+\lambda_i^\sigma L_i^\sigma\ge0$,
+\[
+ M_n^\sigma=\prod_{i=1}^n(1+\lambda_i^\sigma X_i^\sigma)
+\]
+is a nonnegative supermartingale under $\sigma\Delta\le0$. One variance-adaptive choice with scale $R>0$ is
+\[
+ \lambda_i^\sigma=\min\left\{\frac{0.9}{\max(10^{-12},-L_i^\sigma)},
+ \sqrt{\frac{2\log(2/\alpha)}{R^2+\sum_{k<i}(X_k^\sigma)^2}}\right\}.
+\]
+The comparator is $M_{n,H}^\sigma=\exp\{\sum_{i\le n}(\lambda X_i^\sigma-\lambda^2 R_i^2/8)\}$ for a fixed $\lambda>0$. For either method alone, declare the first direction crossing $2/\alpha$, resolving ties by a fixed convention. Otherwise abstain at the cap.
+\end{thm}
+\begin{proof}
+Under the directional null, $\E[X_i^\sigma\mid\mathcal F_{i-1}]\le0$. Hence the conditional mean of the nonnegative betting factor is at most one. Conditional Hoeffding gives the same inequality for the exponential factor. Both start at one. By Ville's inequality a crossing of $1/\delta$ in a null direction has probability at most $\delta$. Take $\delta=\alpha/2$ and sum over the null directions.
+\end{proof}
+The stake uses past second moments about the null. No uniform efficiency advantage follows. For a power guarantee with fresh independent draws, spend $a<\min(\alpha,\beta)$ on early testing. Upon abstention apply Theorem~\ref{t:cost} to a fresh sample with errors $(\alpha-a,\beta-a)$. A union bound covers a wrong early stop and terminal failure. The finite-grid replay below reports realized power for its specific alternative without invoking that extra sample.
+
+\paragraph{Finite-grid specialization.}
+For $N$ equally weighted conditions write $v_k=h_k^2$ and $e_k^*=D_k-v_k=2h_k(Y_k-f_k)$. Let $A$ contain the active rows and $O=\sum_{j\notin\I}\pi_jm_j$. For remaining rows $A_i$, choose $k$ with probability $p_{ik}$ proportional to $r_{j(k)}/\sqrt{c_{j(k)}}$ or use uniform draws from all rows. Replace \eqref{eq:ipw} by
+\begin{equation}\label{eq:grid}
+ Z_i=P_i+\frac{e_k^*}{Np_{ik}},\quad
+ P_i=O+\frac{1}{N}\left(\sum_{k\in A}v_k+\sum_{k\in A\setminus A_i}e_k^*\right).
+\end{equation}
+With replacement $A_i=A$ throughout. Without replacement, only settled residuals enter $P_i$. Conditional expectation restores the missing total exactly. Since remaining probabilities can only increase relative to their initial values, the residual term lies in $[L,U]$ obtained by minimizing and maximizing $2h_k(y-f_k)/(Np_{1k})$ over active rows and feasible outcome endpoints, with zero included. Use $R=U-L$, $L_i^+=P_i+L-B$, $L_i^-=-P_i-U-B$ and $\lambda=4\gamma/R^2$ for the static test. For sampling without replacement we also stop if the exact remaining box plus omitted uncertainty excludes zero. This additional decision has zero error under the maintained bounds.
+
+\begin{prop}[Sparse verification inside independent heats]\label{p:heat}
+Let $G_h=T_h^{-1}\sum_tD_{ht}$ have common expectation $\Delta$ across independent heats. Before seeing the selected labels, choose a simple random sample of $m_h$ frames without replacement, independently of the trajectory, and let $\widehat G_h$ be its average. If frame gains lie in a common interval of width $r$, Theorem~\ref{t:bet} applies to the heat observations $\widehat G_h$ regardless of serial dependence. With predetermined $m_h$ and heat means of range width $r_G$, a separate anytime error radius at heat $n$ is
+\[
+ \left|\frac1n\sum_{h\le n}\widehat G_h-\Delta\right|
+ \le\sqrt{\frac{\log(4n(n+1)/\alpha)}{2n^2}
+ \left(nr_G^2+r^2\sum_{h\le n}\frac{\mathbf1_{\{m_h<T_h\}}}{m_h}\right)}
+\]
+simultaneously with probability at least $1-\alpha$. If $T_h$ is random, use a deterministic upper bound on the displayed variance proxy. The second summand vanishes at census.
+\end{prop}
+\begin{proof}
+Conditional on a heat, sampling is unbiased. Without-replacement sampling has exponential moment no larger than sampling with replacement \citep{Hoeffding1963}. The centered within-heat error thus has log moment bound $\lambda^2r^2/(8m_h)$, or zero at census. Condition first on the heat, then apply Hoeffding to $G_h-\Delta$ with width $r_G$. Multiply the conditional bounds across independent heats and optimize the Chernoff exponent. Summing the two tails with the displayed logarithm costs at most $\sum_n\alpha/[2n(n+1)]\le\alpha$. For the direct betting argument $\widehat G_h$ is itself bounded and conditionally unbiased.
+\end{proof}
+If a mean-shift envelope is exceeded by $e(w)\ge0$, projecting the true mean back onto its interval moves the average gain by at most $2\E_T[|h|e]$. This follows from \eqref{eq:gain}. An upper bound on this amount can be added to $B$. Neither a fixed periodic sample nor a deterministic maximum-disagreement selection automatically has the randomization property in Proposition~\ref{p:heat}.
+
+\section{Motivating industrial case study and diagnostic audit}
+\subsection{Time and measurement support}
+The archive contains 13,589 frames in four 6B and six 6C basic oxygen furnace (BOF) heats. Each has cumulative oxygen, two analyzer channels and 2,047 optical intensities. The counts at the 65,535 ceiling are 23 and 14,782 in the two cohorts. For Clock-1, heat 6C02057 has a one-second interval and the other nine use half a second. Clock-2a through Clock-2d embed that heat in half-second grids with random gaps over 711, 740 and 763 seconds or clustered gaps over 740 seconds. These are sensitivity scenarios. Clock-1 yields 12,449 scored frames per gas from 60 seconds onward.
+
+The retrospective lag regression uses 120 s windows at 60 s steps. On a two-second grid we subtract a centered 60 s trend, maximize positive cross-correlation over 0--90 s, and regress lag on within-heat standardized window median flow, centered oxygen progress and heat effects. The confidence limits use heat-clustered standard errors and $H-1$ degrees of freedom. The Clock-1 carbon dioxide slope is 2.52 s per standard deviation (95\% interval $[-2.08,7.13]$, 89 windows). The separate descriptive scan uses 180 s. Neither calculation selects the primary forecast lead.
+\panel{fig1}{Delay diagnostics. (a) Mean estimated lag for two observationally equivalent transport delays with a common 41 s effective lag, 200 simulations per noise level. (b) Flow coefficients and 95\% intervals from the 120 s regression. The first row excludes the irregular heat.}{fig:lag}
+As a limited check on shared trends, adding a common component of amplitude ten signal standard deviations to known-delay trials on indoor fire traces \citep{Pascal2024MendeleyFire} gave mean absolute lag errors of 30.32 s for raw correlation and 0.26 s after autoregressive prewhitening. The artificial delays provide no direct furnace timing evidence.
+
+\subsection{Held-out comparisons}
+All primary predictions are open loop at $d=30$ s. A held-out heat contributes neither training rows nor calibration parameters. For the mixed comparison we leave one heat out (LOHO). For transfer we train on all heats of one cohort and evaluate each heat of the other. Table~\ref{tab:design} distinguishes fixed settings from inner selection. Appendix~\ref{app:models} specifies the transformations.
+\begin{table}[htbp]\centering\small
+\caption{Prediction experiments and information available for selection.}\label{tab:design}
+\begin{tabular}{@{}p{.25\linewidth}p{.30\linewidth}p{.37\linewidth}@{}}\toprule
+Comparison & Training unit & Selection or fixed choice\\\midrule
+Oxygen template and startup prior & Source heat trajectories & Dose grid and two functional components\\
+Process and spectral ridge & Source heats, one row per second & Inner LOHO mean $R^2$ by gas and model family\\
+Partial least squares (PLS) & Pooled source rows & Eight components, four preprocessing variants\\
+Boosted trees and temporal convolution & Pooled source rows & Fixed capacities, shared training rows and clock\\
+Flame transfer & SET1, grouped by condition & Five-fold selection before SET2 label replay\\\bottomrule
+\end{tabular}\end{table}
+\input{../tables/transfer.tex}
+The symmetric broadband model gains 1.43 squared units for $\co$ and 6.83 for CO relative to oxygen in mixed LOHO, then loses 24.64 and 299.05 in \BC. The four alternative clocks give $\co$ transfer $R^2$ from $-1.4863$ to $-1.4420$. In an auxiliary source-selected lead analysis, the mixed $\co$ startup and symmetric models score 0.6973 and 0.7101. With 5 s feedback these become 0.9313 and 0.9323. The paired heat bootstrap interval for $R^2_{\rm prior}-R^2_{\rm fusion}$ is $[-0.00215,-0.0000334]$. The resampling is descriptive because fold fits overlap.
+
+\panel{fig2}{Industrial transfer at a fixed 30 s lead. (a) Counts of detector-ceiling cells by heat on a transformed scale. (b) Macro $R^2$ by gas and evaluation split. (c) Heat-specific paired gain for the boosted spectral model relative to oxygen in \BC. A positive gain favors the candidate.}{fig:bof}
+Masking the saturated wavelengths and normalizing each spectrum reduces the \BC\ carbon dioxide PLS deficit, yet its score remains negative. Adding normalized spectra to boosted trees raises CO $R^2$ from 0.6924 to 0.7965 in this direction. Against the oxygen mean the latter gains 17.43 squared units, improving four of six heats. In \CB\ it loses 18.69. For $\co$, the boosted spectral model exceeds the process-only tree in \BC\ but falls short of the oxygen mean. Thus the conclusion depends on the channel, direction and reference. The cohort labels combine equipment and production differences. Model comparisons on these ten repeatedly studied heats are exploratory.
+
+\section{Real-data validation of Regime II certification}
+\subsection{Locked comparison and target population}
+The flame chemiluminescence data \citep{Mueller2025FlameChemiluminescencePaper,Mueller2025FlameChemiluminescenceData} contain the same 303 operating conditions in two acquisitions, each with ten technical replicates at 1,024 wavelengths. We estimate the expected gain under a uniform draw from the SET2 grid. Each condition costs one verification at unit price regardless of its ten spectra. Replicate identifiers are needed to group the data. The supplied files encode groups by their experimental setpoints. We use equality of those tuples to recover membership, never the numerical setpoint as a predictor or acquisition score. This retrospective exercise presupposes anonymous condition IDs in deployment.
+
+We use the SET1 grouped five-fold selection of PLS component counts maximizing average condition-level $R^2$ across methane, carbon dioxide and equivalence ratio. Raw spectra use 40 components from $\{5,10,15,20,30,40,50\}$ and standard normal variate (SNV) spectra use 20 from the same set excluding 50. We refit both on SET1, average predicted carbon dioxide over each condition and divide by ten, clipping predictions to $[0,1]$. This is the design range for this experiment. The resulting full-grid gain is 0.12676. The corresponding untruncated raw and SNV $R^2$ values are $-1.144$ and 0.768. The comparison isolates preprocessing of a shared sensor.
+
+\panel{fig3}{Flame validation. (a) Paired gain by condition, ordered by absolute disagreement. (b) Sharp fixed-grid $[D_L,D_U]$ for the largest-disagreement and evenly spaced queries in the displayed order. The horizontal reference is the full-grid mean.}{fig:flame}
+\subsection{Design, replay and stopping}
+Estimate $\widehat\mu_S$ by the SET1 condition mean outcome in each fixed bin of width 0.1 of the SNV forecast. Use the largest absolute source residual around that bin mean as $\delta_S$ (empty bins use center 0.5 and radius one). This describes empirical source support. It lacks the prospective coverage premise of Corollary~\ref{c:source}. For $\eta=0.2,0.4,1$ the pointwise outcome boxes miss 15, 2 and 0 grid outcomes, respectively, although all stratum means satisfy the calculated intervals. We therefore use the full range $\eta=1$ for the principal comparison and treat the two tighter scenarios as sensitivity analyses.
+
+Sort the unlabeled grid by $|h|$ into three groups of 101. The gain ranges have widths $(0.4913,0.9498,1.7111)$ and the full-box structural radii are $(0.0575,0.2101,0.4422)$. For margin $\gamma=0.08$, prices $(4,2,1)$ give $t_c=0.02973$ and all strata remain active. With $(64,2,1)$ the root is 0.02045, only strata two and three remain active, and $B=0.01918$. These are illustrative relative prices. Both designs also use $\gamma=0.04$ and equal-price controls. Table~\ref{tab:replay} reports the principal margin.
+\input{../tables/replay.tex}
+We use 1,000 independent random orders per cell, pairing the two targeted methods by seed. For unequal sampling, exponential priorities with rates proportional to initial selection probabilities implement the weighted permutation. The bootstrap draws from the active empirical law with replacement and charges repeated draws. The cap is 303 draws or exhaustion of active rows. Each method separately uses $\alpha=0.05$. Uniform betting, targeted static Hoeffding and targeted betting use the same residual control. The threshold optimizes a continuous fixed-look bound. It does not optimize a realized finite-grid stopping time.
+
+At equal prices, targeted betting uses 39.2\% fewer labels than uniform betting on the shuffle. At the high price contrast, changing the margin to 0.04 brings the first stratum back and increases its mean shuffle cost from 31.53 to 387.58. Under moderate prices the fixed exponential method abstains in every bootstrap run at margin 0.08. No negative declarations occurred. With a single positive target this measures conditional success and abstention, leaving null calibration to the next experiment.
+
+\section{What can sparse measurements establish?}
+\subsection{Bounds on the six held-out industrial trajectories}
+For the \BC\ oxygen and symmetric ridge pair, clip predictions to $[0,100]$ and query the greatest absolute disagreement within each nonoverlapping five-second block. All forecasts in a block are available by its first target time because $d=30$ s. The broad box is an assumed range in analyzer units. An archive-wide observed box and the largest within-heat absolute increment per second supply two hindsight sensitivity scenarios. The latter limits are 24.20 for $\co$ and 65.14 for CO. Neither quantity has been validated as a future physical specification.
+\input{../tables/trajectory.tex}
+\panel{fig4}{Fixed-trajectory evidence in \BC. (a) The minimum hindsight query fraction for each gas and constraint set, with paired heat points. (b) Mean width of the sharp gain interval at the five-second schedule. (c) Gain relative to the feedback-corrected oxygen forecast for delayed updating on carbon dioxide.}{fig:bounds}
+The observed range accounts for most of the change in the carbon dioxide oracle minimum. The CO minimum barely moves under a range restriction alone because tightening one endpoint may leave the sign-relevant extreme unchanged. None of the five-second intervals establishes a sign. A retrospective constraint cannot be inferred from the sparse labels it is meant to replace.
+
+\subsection{The price threshold and the unit of replication}
+\panel{fig5}{Design geometry on SET2. (a) Cost-weighted threshold functions at full outcome support. Crossings with $\gamma/2$ give the roots. (b) Omitted structural bias by envelope and price schedule at $\gamma=0.08$.}{fig:threshold}
+A separate repeated-block null uses centered Bernoulli draws with success probability 0.555, active range mass 0.1 and omitted radius 0.0055. The positive and negative increments before scaling are $\pm(X-0.5)-0.055$ for binary $X$. With 4,612 observations, fixed stake $\sqrt{8\log(40)/4612}$ and 10,000 runs, false declarations increase from 1.33\% under independence to 53.76\% and 93.62\% under repetitions of 10 and 50. Sampling independent blocks restores 1.42\%.
+
+We also simulate 1,400-frame heats with lag-one correlation $\rho=0.994$, close to the smallest measured carbon dioxide autocorrelation. This choice stresses dependence and does not estimate the autocorrelation of paired losses. For $p=0.5,0.6$, independent Bernoulli innovations $V_t$ drive $X_t=\rho X_{t-1}+(1-\rho)(V_t-0.5)$. Initialize at $p-0.5$ plus or minus $\sqrt{p(1-p)(1-\rho)/(1+\rho)}$ with equal probability. This matches the stationary first two moments. A second process retains its last binary value with probability $\rho$ and otherwise redraws $V_t-0.5$, starting from its invariant law. The two laws have different marginal variances.
+\input{../tables/dependence.tex}
+\panel{fig6}{Dependence stress tests. (a) False declarations in the repeated-block null. (b) Null error when sequential updates use frames or independent sparse heat averages. (c) Mean heat count for gain 0.1. The dashed reference in the error panels is 5\%.}{fig:ar}
+Each stream uses 500 runs with at most 800 updates, either adjacent frames in one heat or 20 uniformly sampled frames per independent heat. The static stake is 0.4 and the adaptive rule uses $R=1$ with zero omitted bias. At gain 0.1, mean heat count falls from 184.72 to 22.83 under the linear process and from 183.03 to 56.27 under the binary process. These are capped averages under specified alternatives, not sample-size guarantees for steel production.
+\panel{fig7}{Regime II decisions on the SET2 reference grid for $\gamma=0.08$ and full support. (a) Mean stopping counts under shuffled arrival and bootstrap sampling. (b) Mean shuffle expenditure in price units. The cap counts abstentions at their full cost.}{fig:policy}
+
+\section{Discussion and conclusion}
+Three decisions are distinct. Forecast timing sets what information the models may use. The measurement contract sets which missing outcomes are admissible. The sampling law determines how much independent evidence is available. An observed range narrowed the industrial bounds substantially, yet sparse verification still could not settle the sign. Conversely, one can certify a grid average before learning every conditional mean.
+
+For a new plant, the first design choice is the population of interest. Heat-uniform and frame-uniform sampling imply different targets when heat lengths vary. The proposed heat estimator targets the former. It requires a sampling frame and independent heat selection, or a justified conditional-mean model. Adaptive maintenance schedules, selective late reporting and unmeasured changes of operating regime could break those assumptions. A prospective trial should lock a pair and margin, record actual verification costs, and reserve independent heats for testing. Selecting the best row after examining the same labels would require additional error control.
+
+The experimental grid shares setpoints across acquisitions and contains no delayed production sequence. Its decision applies to reacquisition on that finite support. The ten heats may overlap earlier converter studies and cannot establish independent industrial replication. The conclusions concern recorded analyzer error only. They confer no process safety or control guarantee.
+
+\paragraph{Data availability.} The flame and indoor sensor data are available from the cited public repositories. The industrial archive was supplied for a modeling competition. Redistribution is subject to the data owner's permission.
+\paragraph{Declaration of generative AI use.} The authors used ChatGPT and Gemini to assist with drafting, code preparation and consistency checks. The authors are responsible for the mathematical arguments, computational results, references and final text.
+\appendix
+\input{../math/appendices_proofs.tex}
+\bibliographystyle{abbrvnat}
+\bibliography{../references/references}
+\end{document}
