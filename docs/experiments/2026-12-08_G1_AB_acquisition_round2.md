@@ -1,0 +1,13 @@
+# A+B bounded acquisition round 2 — 2026-12-08
+
+Sole active research topic; no changed gates or model fitting. Direct curl requests to EPA Aux1 ZIP, PVDAQ inventory, Lek Laboratory.csv and Process.zip all exited 6 (DNS), HTTP 000, zero bytes. Alternative file retrieval via external network succeeded for both CSVs (HTTP 200), rejected both ZIPs explicitly due to application/zip unsupported. ZIP bytes not saved; no archive hash claimed.
+
+## Actual acquired files
+- PVDAQ official systems_20250729.csv, https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/systems_20250729.csv ; SHA256 54ddbd1ef044a7eb822ddf8bf3e53f319606598cc37b20d05c96b4631e03d65c. Parsed 1862 rows, 31 columns including 5 entirely empty unnamed columns; 2 duplicate system_id occurrences beyond first, 1564 QA pass, 298 fail, 240 missing site_location, 1070 distinct nonmissing location strings, 1473 distinct complete coordinate pairs. Climate counts Cfa 502, Csb 305, Csa 215, Dfb 189, Dfa 167, Bsk 133. These are inventory rows, not independent sites. No explicit commercial status, meter/individual sensor identity or time-series pairing established; B0 partial acquisition.
+- Lek Laboratory.csv (local original filename 30966250), https://ndownloader.figshare.com/files/30966250 ; SHA256 a3b0f16c7c3fa8052b38d767e38fda731a751acc4ec139b52d01577b32dc6483. Semicolon parsed 1005 rows, 55 columns, no duplicate batch IDs, all start and dissolution_av nonmissing. Strength 5MG 249, 10M 213, 20M 445, 40M 98. Campaign absent; process archive https://ndownloader.figshare.com/files/30874219 not acquired. No outcome magnitudes or gains examined; B0 partial acquisition.
+- EPA https://www.epa.gov/sites/default/files/2017-07/dbpicr_aux1_updated.zip ; original URL responds with ZIP content type on alternative retrieval but unsupported file format; no bytes retained. B0.
+
+## Route B
+Verified EPA official contact form https://www.epa.gov/dwsixyearreview/forms/contact-us-about-six-year-review-drinking-water-standards ; not submitted. Prepared Gmail drafts for published PVDAQ investigator Chris Deline (DOE PV peer review poster) and Lek corresponding author Janja Zagar (doi:10.1038/s41597-022-01203-x), requesting original data and independent-unit/meter/campaign documentation. Drafts not sent; no reply or permission claimed. No new BOF acquisition or controlled experiment. No confidential data requested.
+
+Raw CSVs retained in current conversation environment, not republished to repository. Remaining required files: EPA ZIP/dictionary, PVDAQ site/meter/sensor metadata and actual time series, Lek Process.zip with campaign. Keep G1 B0 for all three, NO-GO Q2; no downgrade of original preregistration. No target performance or external model training. Only metadata counts inspected.
