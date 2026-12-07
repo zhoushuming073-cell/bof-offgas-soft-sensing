@@ -377,3 +377,10 @@ Last updated: 2026-12-06
 - If safe and unsafe worlds independently receive target-channel offsets in \([-\delta,\delta]^2\), their target proxy-rate intervals can overlap once \(2\delta\geq(s_0-f_0)(q_{\rm th}-q_0)\), giving \(\delta_{\rm crit}=0.02\) in the same benchmark.
 - The two values describe different models. The Stage 26 Fisher coefficient \(1.4314481421\) applies only to the one-sided model; the two-sided local Fisher game remains uncomputed.
 - Added this distinction to the Stage 26 theory note and repository map. No empirical or Q2 novelty claim is added.
+
+
+## Industrial modeling assumptions — evidence and originality audit (2026-12-07)
+- Recorded three falsifiable modeling assumptions: apparent lag as physical delay, transportability of incremental spectral value, and adequacy of sparse target labels for risk certification. These are conditional claims to investigate, not universal industrial beliefs.
+- Reconciled Claims 1–3 with their historical verdicts and targeted literature; distinguished fixed-trace box certificates from future-heat statistical inference, and learned-model negative transfer from oracle information monotonicity.
+- A2 motivates A3 as a candidate mathematical mainline; A1 is auxiliary. Stages 25–26 remain conditional theory and need explicit mapping before reuse in risk-contrast certification. No new novelty, empirical or submission-readiness claim.
+- [Research framing and falsification gates](2026-12-07_industrial_assumptions_and_evidence_boundaries.md).
