@@ -1,0 +1,5 @@
+work/
+__pycache__/
+results.json
+run.log
+*.npz
