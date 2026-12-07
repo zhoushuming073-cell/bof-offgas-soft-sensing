@@ -2,7 +2,7 @@
 
 建立日期：2026-12-07
 
-分支：`论文分支`
+分支：`paper-production`
 
 研究快照起点：`3da38a43db97c7ca4c3eaaba1dcf65aff4798a4f`（`research/stage25-bounded-channel-drift`）
 
