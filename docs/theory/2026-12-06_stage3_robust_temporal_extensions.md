@@ -190,15 +190,15 @@ Hence positive power at least \(1-\beta\) follows if
 W_O+\sum_{j\in S}\pi_j(e^+_{j,n_j}+v^+_{j,n_j})
 <\gamma_+-\delta_+,
 \]
-and \(\alpha_-+\beta_+\le\beta\) (the \(\alpha_-\) term accounts for an erroneous negative stop before the cap). Negative power follows analogously if
+and \(\alpha_++\alpha_-+\beta_+\le\beta\). The full simultaneous coverage event is needed here because an empty running intersection triggers abstention; controlling only the wrong-sign stop does not control this additional failure. Negative power follows analogously if
 \[
 W_O+\sum_{j\in S}\pi_j(e^-_{j,n_j}+v^-_{j,n_j})
 <\gamma_--\delta_-,
 \]
-and \(\alpha_++\beta_-\le\beta\). A convenient symmetric choice is
+and \(\alpha_++\alpha_-+\beta_-\le\beta\). A convenient symmetric choice is
 \[
-\alpha_+=\alpha_-=\delta:=\min(\alpha/2,\beta/2),
-\qquad \beta_+=\beta_-=\beta-\delta.
+\alpha_+=\alpha_-=\delta:=\min(\alpha/2,\beta/4),
+\qquad \beta_+=\beta_-=\beta-2\delta.
 \]
 This is an anytime-valid three-action rule with explicit finite-cap power conditions. It is conservative because it spends error probability across strata and looks; PEAK is a mandatory stronger baseline for multi-stream testing.
 
