@@ -7,11 +7,11 @@ Freeze baseline and fusion predictors. For one independent target experimental u
 \[
 D=(Y-\hat Y_0)^2-(Y-\hat Y_1)^2.
 \]
-Positive D favours fusion. Partition target units into K prespecified strata H_j with known target masses pi_j>0, sum pi_j=1. Let theta_j=E_T[D|H_j], Delta=sum pi_j theta_j. Assume D in [ell_j,u_j] with range R_j=u_j-ell_j>0. The sign of Delta is the incremental risk decision; no causal claim about sensor value follows.
+Positive D favours fusion. Partition target units into K prespecified strata H_j with known target masses pi_j>0, sum pi_j=1. Let theta_j=E_T[D|H_j], Delta=sum pi_j theta_j. Assume D in [ell_j,U_j^{phy}] with range R_j=U_j^{phy}-ell_j>0. The sign of Delta is the incremental risk decision; no causal claim about sensor value follows.
 
 A structural validity indicator V is defined at the sampled experimental-unit level. V=0 means the local transfer/physical restriction is satisfied; V=1 means it is violated. q_j=P_T(V=1|H_j). The model assumes
 - mu_{0j}=E[D|H_j,V=0] lies in [m_j-s_j,m_j+s_j];
-- mu_{1j}=E[D|H_j,V=1] lies in [ell_j,u_j];
+- mu_{1j}=E[D|H_j,V=1] lies in [ell_j,U_j^{phy}];
 - theta_j=(1-q_j)mu_{0j}+q_j mu_{1j}.
 The interval [m_j-s_j,m_j+s_j] is a *conditional mean restriction on the non-violating subpopulation*, not a pointwise claim about every D observation. The support interval applies to both groups.
 
@@ -23,6 +23,7 @@ The baseline cost model uses three disjoint data streams:
 For the simple split-stream cost formula below, the streams are disjoint. Statistical validity itself does not require cross-stream independence: if one independent experimental unit yields several observables, each marginal confidence statement remains valid and a union bound controls their joint failure. Safe reuse is formalized in S5C-T21. Samples used to choose the certification subset must not also enter a fixed-look risk estimate unless selection is accounted for; use fresh risk labels after the subset is frozen.
 
 ## 2. S5C-T14 — Simultaneous calibration and randomized-audit bounds
+The symbol u_j below denotes the calibration confidence radius only; U_j^{phy} is the physical upper support endpoint.
 Choose error allocations delta_C, delta_A in (0,1). In stratum j take n^C_j calibration observations and n^A_j randomized audits, with n^A_j>=1. Define
 \[
 \hat m_j=n_C^{-1}\sum_l C_{j,l},\quad
@@ -48,16 +49,16 @@ Randomization is within each stratum: audited units are sampled uniformly from i
 Clip the calibrated non-violating interval to physical support:
 \[
 a^0_j=\max(\ell_j,\hat m_j-s_j-u_j),\qquad
-b^0_j=\min(u_j,\hat m_j+s_j+u_j).
+b^0_j=\min(U_j^{\rm phy},\hat m_j+s_j+u_j).
 \]
 If a^0_j>b^0_j, the calibration and physical support are inconsistent; set the interval to the full support and flag a calibration failure.
 
 Define the audit-inflated interval
 \[
 L^S_j=(1-\bar q_j)a^0_j+\bar q_j\ell_j,\qquad
-U^S_j=(1-\bar q_j)b^0_j+\bar q_j u_j.
+U^S_j=(1-\bar q_j)b^0_j+\bar q_j U_j^{\rm phy}.
 \]
-Let W_j=U^S_j-L^S_j. On the simultaneous calibration/audit event, mu_0j lies in [a^0_j,b^0_j], q_j<=bar q_j, and mu_1j lies in [ell_j,u_j]. Since a^0_j>=ell_j and b^0_j<=u_j, the lower mixture endpoint decreases and the upper endpoint increases with q. Hence
+Let W_j=U^S_j-L^S_j. On the simultaneous calibration/audit event, mu_0j lies in [a^0_j,b^0_j], q_j<=bar q_j, and mu_1j lies in [ell_j,U_j^{phy}]. Since a^0_j>=ell_j and b^0_j<=U_j^{phy}, the lower mixture endpoint decreases and the upper endpoint increases with q. Hence
 \[
 L^S_j\le(1-q_j)\mu_{0j}+q_j\mu_{1j}\le U^S_j.
 \]
@@ -135,7 +136,7 @@ The subset problem is solved by one scalar threshold. Let t>0 solve
 \[
 F_c(t)=\sum_{j=1}^Kw_j\min(z_j,t\sqrt{c^R_j})=\gamma.
 \]
-If sum pi_j W_j<=gamma, no full risk labels are needed (subject to strict slack; use gamma-epsilon in implementation). Otherwise F_c is continuous and strictly increasing until saturation and has a unique root. Set
+If the aggregate structural interval already excludes zero, its sign can be certified without full risk labels. If its width is strictly below gamma but includes zero, neither separated alternative is feasible; abstention is valid for the specified power requirement. At equality, a zero and separated alternative can share the same envelope, so a zero-label uniform guarantee is not generally possible. Handle equality by solving the positive-margin subset problem (use gamma-epsilon if needed). Otherwise F_c is continuous and strictly increasing until saturation and has a unique root. Set
 \[
 S^*=\{j:z_j>t\sqrt{c^R_j}\}.
 \]
@@ -227,12 +228,12 @@ An equivalent post-audit operational optimization replaces planned Wbar_j by the
 ## 8. S5C-T20 — Audit cost is information-theoretically unavoidable
 In one stratum consider testing H0:q=q0 against H1:q=q1, 0<q0<q1<1. Any audit test with false-invalid probability at most delta and detection probability at least 1-beta must, by stopped-experiment change of measure and data processing, satisfy
 \[
-n^A D_{KL}(\mathrm{Bern}(q_1)\Vert\mathrm{Bern}(q_0))
+\mathbb E_{q_1}[N^A] D_{KL}(\mathrm{Bern}(q_1)\Vert\mathrm{Bern}(q_0))
 \ge\operatorname{kl}(1-\beta,\delta).
 \]
 Thus
 \[
-n^A\ge
+\mathbb E_{q_1}[N^A]\ge
 \frac{\operatorname{kl}(1-\beta,\delta)}
 {D_{KL}(\mathrm{Bern}(q_1)\Vert\mathrm{Bern}(q_0))}.
 \]
