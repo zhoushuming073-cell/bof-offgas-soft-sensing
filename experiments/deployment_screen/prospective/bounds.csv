@@ -1,0 +1,9 @@
+direction,kind,bound,eligible,assumption_violation,lower_bound_violation
+BC,clipped,raw,40,18,18
+BC,clipped,normalized,40,27,27
+BC,linear,raw,38,16,16
+BC,linear,normalized,38,26,26
+CB,clipped,raw,406,327,327
+CB,clipped,normalized,406,344,344
+CB,linear,raw,389,306,306
+CB,linear,normalized,389,336,336
