@@ -1,3 +1,7 @@
+> **论文分支 / Paper production branch** — 本分支为论文成果产出流水线，不是科研主战场。论文源稿、图表、公式、模型表达、编译及交付成果统一放在 [paper/](paper/README.md)。研究实验、证伪、数学推导与原始证据继续在科研分支维护；本文下方保留继承的研究快照，仅供追溯。
+
+---
+
 # BOF Off-Gas Soft Sensing — Research Repository
 
 This repository develops a research programme for statistically defensible soft sensing in basic oxygen furnace (BOF) off-gas monitoring. The current theory studies imperfect proxy measurements, bounded-purity calibration cohorts, partial identification, and the information cost of selective direct adjudication.
