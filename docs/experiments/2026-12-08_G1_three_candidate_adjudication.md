@@ -1,0 +1,38 @@
+# G1 three-candidate eligibility adjudication — 2026-12-08
+Scope: PHM 2016 CMP, NASA Milling Wear, MU-TCM only. Parent d17c1a8ec6565741ab521947271e55378247772f. Governing protocol docs/experiments/2026-12-08_independent_industrial_replication_preregistration.md §§2–4. No target gain, residual, model fit, or outcome-based selection in this audit. Original binary archives not obtained; no raw-file hashes claimed. Metadata screening is not a completed dataset lock.
+
+## Gate and decision
+K=5 primary (K=4 separate small layer), k=2, at least 3 disjoint source validation units and 4 target units, each candidate >=10 actually referenced rows. Thus a source needs >=8 units and >=5 ten-row units for primary; >=7 and >=4 respectively for small layer. Even with perfect references, a source with <40 rows cannot enter the small layer. Roles, physical group identity, nested information and reference availability must be verified; independent lab testbeds do not satisfy production-site G1. Public availability is not an explicit redistribution license. No candidate presently passes complete G1. Select CMP as sole next production qualification target, status B0 / CONDITIONAL_PRIORITY_ONLY; do not populate a final dataset lock or fit models until all gates pass. NASA remains screened controlled evidence, not a fallback G1 claim; MU-TCM excluded under fixed material-domain design.
+
+## PHM 2016 CMP
+Official source https://phmsociety.org/conference/annual-conference-of-the-phm-society/annual-conference-of-the-prognostics-and-health-management-society-2016/phm-data-challenge-4/ (System and Data Description and Tables 1–2). Raw schema has 25 columns including machine, wafer, stage, chamber, timestamp, component-usage counters, pressure, flow, rotation. MACHINE_DATA is wafer-ring location, not batch. Reference AVG_REMOVAL_RATE is separately measured from before/after wafer thickness and keyed by wafer+stage. Candidate X pressure+rotation, Z slurry flow A/B/C; equal mean/SD/median, training-only transforms; endpoint estimation, not 30-s forecasting. Keep each wafer in one role; stages A/B cannot simply be treated as comparable targets. Official schema includes no explicit lot, maintenance cycle, pad-change event or batch ID. Timestamp and usage reset alone cannot establish independent episodes: counters may reset for reasons other than maintenance or share components across chambers. Published applications organize by stage and chamber, not proof of independent lots. Therefore genuine domain candidates and independent reference supported; group identifiability, per-group valid reference counts, actual device independence, chronology and reference precision/units, license and hashes remain blocking. Official competition and answer archive links were found but could not be opened in this session; no claim of global unavailability. Public mirror schema corroborates official columns but is not a verified replacement for original data. No synthetic time windows, file indices, wafer frames, or inferred unverified resets as independent units. Authoritative metadata must establish all physical groups and count gates before directions/roles are frozen. If group IDs or defensible independently documented maintenance-cycle reconstruction cannot be obtained, exclude CMP from G1 (B0), rather than lower thresholds. Source: https://github.com/kennychennn/Semiconductor-cmp-prediction/blob/main/docs/data_dictionary.md (secondary transcription only).
+
+## NASA Milling Wear
+Official https://data.nasa.gov/dataset/milling-wear ; public access and government-works license field, UC Berkeley BEST Lab origin. Official archive https://data.nasa.gov/docs/legacy/mill.zip ; network DNS blocked in local runtime. Controlled machining rather than production plant. Case-level material assignment supported by https://www.mdpi.com/2076-3417/16/12/6063 Table 1. Periodic microscope VB reference and nested process/current versus vibration/AE plausible; no interpolated VB. Secondary study https://www.mdpi.com/2076-3417/16/16/8296 reports 146 measured and 21 missing of 167 cuts. Metadata-only extraction of case, total passes, labeled passes and material from https://github.com/Bright579523/CNC-Tool-Wear-Intelligence/blob/main/V2_DATASET_AUDIT.md (third-party audit, not raw reproduction; did not use reported VB magnitudes or predictive results):
+
+|case|material|cuts|labeled|
+|---|---|---:|---:|
+|1|cast iron|17|13|
+|2|cast iron|14|13|
+|3|cast iron|14|14|
+|4|cast iron|7|7|
+|5|steel|6|6|
+|6|steel|1|1|
+|7|steel|8|7|
+|8|steel|6|5|
+|9|cast iron|9|9|
+|10|cast iron|10|10|
+|11|cast iron|23|20|
+|12|cast iron|15|12|
+|13|steel|15|13|
+|14|steel|9|7|
+|15|steel|7|6|
+|16|steel|6|3|
+
+Totals 109/98 cast iron, 58/48 steel, 167/146 overall. Cast iron cases 1,2,3,10,11,12 meet ten-label count in secondary audit (6/8); steel only case 13 (1/8), even total cut counts have only one >=10. Cast iron -> steel count-feasible for K=5, k=2, 3 source validation and >=4 target cases if actual distinct physical case/tool identities, valid rows, time ordering, no reused physical tool, and role split are verified. Steel -> cast iron fails K=4 even with all cuts labeled; no segmentation or imputation to fix. The reported 1-cut case is not needed for the target minimum; retain or exclude only on predeclared quality/metadata grounds. Cast iron count eligibility is necessary only; chronological role assignments not frozen because chronology and tool identity unverified. Note paper descriptions differ in steel nomenclature; verify raw material coding and original documentation. No raw archive/label mask independently verified; no final controlled dataset lock. Production G1 fails by origin regardless of counts.
+
+## MU-TCM
+Primary https://pmc.ncbi.nlm.nih.gov/articles/PMC12102343/ (Scientific Data 2025, DOI 10.1038/s41597-025-05168-5); dataset https://doi.org/10.48764/3hdp-gf23 (not retrieved). HPM laboratory, CNC internal signals plus external force/vibration/AE, optical pretrial VB; retrospective wear-state monitoring only, no pre-cut forecast using during-cut features. Table 1 reports 16 (67 cuts); DOE describes 32 planned condition/wear combinations, Table 4 resolves actual 33 stainless and 34 cast iron cuts. Table 5 lists insert IDs 0,1,2,3,4,6,9 with recorded cuts, 4 distinct insert IDs per material; insert 6 edge 1 reused across materials. Article states nine inserts used overall; do not reinterpret 32 condition IDs or repeated cuts as distinct tools. Even treating every cut as an independent observed reference row, floor(33/10)=floor(34/10)=3, below 4 candidate units before reserving validation; stronger actual grouping and technical-repeat constraints only worsen feasibility. Neither direction can pass even K=4. Exclude from G1 and from protocol-defined controlled replication; sensor variety does not offset sample-unit deficit. Do not split windows, repeat pretrial wear labels or change domain definitions to evade this gate.
+
+## Locked priority, not final admission
+Only CMP remains the designated production G1 qualification target among the requested three. Next obtain official training/test/validation + answers and original data dictionary/permission; verify device and independently documented lot/maintenance boundaries; compute outcome-blind unique wafer-stage reference availability by physical group and direction; only then lock K,m,V,T, chronological IDs, nested channels, label isolation and hashes. If independent groups cannot be justified or counts fail, stop at B0. No new candidates, theory or experiments in this adjudication. No changes to main, frozen branches, or competition repository.
