@@ -1,0 +1,6 @@
+External_Benchmark,Condition_or_Target,Models_Compared,Primary_Outcome,Diagnostic_Metrics,Methodological_Interpretation
+"Mendeley Hall (9,088 trials)",Common-mode SD = 0 / 1,Raw CCF vs AR(1)-prewhitened CCF,100.0% / 99.8% vs 100.0% / 100.0%,Mean peak r = 0.9055 / 0.9431 (raw),Baseline validation without slow trend
+"Mendeley Hall (9,088 trials)",Common-mode SD = 5 / 10,Raw CCF vs AR(1)-prewhitened CCF,81.0% / 53.5% vs 100.0% / 99.6%,Raw peak r = 0.9926 / 0.9968; MAE 30.32 s at SD=10,High peak r does not validate delay
+"Zenodo Flame (SET1->SET2, 303 cond.)","CH4 [0,100] transfer & 10% box audit",Raw PLS-40 vs SNV PLS-20,SET2 R2: 0.472 -> 0.933 (excess MSE -333.58),10% disagr. width -26.6%; 0% sign cert.; oracle 34.3%,Certified negative excess risk at 50%
+"Zenodo Flame (SET1->SET2, 303 cond.)","CO2 [0,10] transfer & 10% box audit",Raw PLS-40 vs SNV PLS-20,SET2 R2: -1.144 -> +0.768 (excess MSE -12.68),10% disagr. width -17.9%; 0% sign cert.; oracle 24.8%,Raw spectral negative transfer; SNV mitigates
+"Zenodo Flame (SET1->SET2, 303 cond.)","phi [0.77,1.25] transfer & 10% box audit",Raw PLS-40 vs SNV PLS-20,SET2 R2: 0.801 -> 0.914 (excess MSE -0.00316),10% disagr. width -27.8%; 0% sign cert.; oracle 53.5%,Not sign-certified even at 50% under box bounds

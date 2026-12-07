@@ -1,0 +1,19 @@
+{
+  "docx_path": "paper/deliverables/Manuscript_V0.1.docx",
+  "file_size_bytes": 2396276,
+  "editable_paragraphs": 668,
+  "native_data_tables": 6,
+  "numbered_equation_layout_tables": 6,
+  "native_omml_math_spans": 1815,
+  "native_omml_display_equations": 35,
+  "embedded_figure_drawings": 6,
+  "media_files": [
+    "word/media/rId42.png",
+    "word/media/rId47.png",
+    "word/media/rId51.png",
+    "word/media/rId56.png",
+    "word/media/rId60.png",
+    "word/media/rId64.png"
+  ],
+  "unresolved_cross_references": []
+}

@@ -1,0 +1,27 @@
+\begin{table}[t]
+\centering
+\caption{Metrological audit of the ten-heat BOF development archive (\texttt{Data.zip} SHA-256 \texttt{cb662ce5...9727}, $2{,}047$ spectral channels per row; physical gas units and wall-clock timestamps undocumented).}
+\label{tab:bof_audit}
+\footnotesize
+\setlength{\tabcolsep}{3.8pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrrcrl}
+\toprule
+Heat ID & Cohort & Rows & Grid (nm) & Clipped cells (rows) & $\overline{\log(1+I_0)}$ & Zero-$\Delta\mathrm{O_2}$ & Timebase status \\
+\midrule
+6B03205 & 6B & 1,479 & 340.54--1027.96 & 0 (0) & 6.409 & 52.7\% & Regular (0.5 s) \\
+6B03206 & 6B & 1,311 & 340.54--1027.96 & 13 (1) & 6.937 & 48.3\% & Regular (0.5 s) \\
+6B03270 & 6B & 1,413 & 340.54--1027.96 & 0 (0) & 7.072 & 51.3\% & Regular (0.5 s) \\
+6B03271 & 6B & 1,420 & 340.54--1027.96 & 10 (1) & 7.194 & 50.3\% & Regular (0.5 s) \\
+6C02057 & 6C & 775 & 339.39--1023.30 & 4,168 (12) & 7.899 & 31.3\% & H1/H2 unresolved* \\
+6C02058 & 6C & 1,343 & 339.39--1023.30 & 5,805 (40) & 7.913 & 49.3\% & Regular (0.5 s) \\
+6C02059 & 6C & 1,555 & 339.39--1023.30 & 100 (7) & 7.647 & 51.2\% & Regular (0.5 s) \\
+6C02060 & 6C & 1,373 & 339.39--1023.30 & 326 (5) & 7.100 & 50.2\% & Regular (0.5 s) \\
+6C02107 & 6C & 1,459 & 339.39--1023.30 & 2,110 (15) & 7.454 & 51.8\% & Regular (0.5 s) \\
+6C02108 & 6C & 1,461 & 339.39--1023.30 & 2,273 (11) & 7.388 & 50.8\% & Regular (0.5 s) \\
+\midrule
+Total / Summary & 4B + 6C & 13,589 & Two grids & 14,805 (92 rows) & 6.41--7.91 & 31.3--52.7\% & Lag-1 $r_1\ge 0.994$ ($\mathrm{CO,CO_2}$) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

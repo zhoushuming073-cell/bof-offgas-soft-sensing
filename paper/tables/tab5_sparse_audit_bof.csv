@@ -1,0 +1,8 @@
+Audit_Procedure,Split_and_Gas,Label_Budget,Precision_and_Width,Empirical_Coverage,Sign_Certified,Diagnostic_Verdict
+Deterministic box interval (5 s causal max-|h|),6B->6C CO2 (6 heats),11.70%,Width 732.47,100.0% (exact),0/6 (0.0%),Oracle floor: median 92.68% (91.75--97.76%)
+Deterministic box interval (5 s causal max-|h|),6B->6C CO (6 heats),11.70%,Width 3550.44,100.0% (exact),0/6 (0.0%),Oracle floor: median 55.92% (53.31--62.86%)
+Deterministic box interval (5 s causal max-|h|),Mixed LOHO CO2 (10 heats),11.04%,Width 166.86,100.0% (exact),0/10 (0.0%),Oracle floor: median 82.98% (68.85--97.20%)
+"Randomized block Hoeffding audit (Uniform, 5 s)",6B->6C CO2 (6 heats),134.2 queries,RMSE 0.5880; rad 102.07,100.0%,0.0%,Conservative finite-population Hoeffding bound
+"Randomized block Hoeffding audit (PPS |h|, 5 s)",6B->6C CO2 (6 heats),134.2 queries,RMSE 0.1951; rad 99.95,100.0%,0.0%,66.8% RMSE reduction vs uniform; still uncertified
+Within-trace SRSWOR Gaussian CI (2/10 s block),6B->6C CO2 (6 heats),134.5 queries,RMSE 0.2931; rad 0.495,83.0% (worst 54.3%),100.0%*,*Invalid 95% CI: severe undercoverage
+Within-trace SRSWOR Gaussian CI (4/20 s block),6B->6C CO2 (6 heats),135.3 queries,RMSE 0.4212; rad 0.808,90.8% (worst 78.3%),100.0%*,*Invalid 95% CI: undercovers nominal 95%

@@ -1,0 +1,523 @@
+% ==========================================================================
+% Manuscript V0.1 — Research-in-Progress Edition
+% Branch: paper-production
+% Repository: zhoushuming073-cell/bof-offgas-soft-sensing
+% ==========================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=0.88in,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{fancyhdr}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+
+\captionsetup{font=small,labelfont=bf,skip=6pt}
+\setlength{\parskip}{3pt}
+\renewcommand{\arraystretch}{1.12}
+
+% Theorem environments (unified numbering across main text and appendices)
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{assumption}{Assumption}
+
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+% Running headers marking the Research-in-Progress Edition
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\textit{Manuscript V0.1 --- Research-in-Progress Edition}}
+\fancyhead[R]{\footnotesize\textit{Certifying Incremental Value in Delayed Off-Gas Soft Sensing}}
+\fancyfoot[C]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\title{\vspace{-1.0em}
+  \normalsize\textsf{\textbf{[Manuscript V0.1 --- Research-in-Progress Edition]}}\\[0.6em]
+  \Large\textbf{Certifying the Incremental Predictive Value of Auxiliary Optical Spectroscopy in Delayed Off-Gas Soft Sensing Under Cross-Cohort Shift and Sparse Verification}
+}
+
+\author{
+  \normalsize Author List To Be Confirmed Prior to Journal Submission\thanks{
+    \textbf{Editorial Status Notice:} This document is \emph{Manuscript V0.1 --- Research-in-Progress Edition}, archived on the \texttt{paper-production} pipeline from verified research commits \texttt{3da38a4} (\texttt{research/stage25-bounded-channel-drift}) and \texttt{f6f524c} (\texttt{main}). Author names, institutional affiliations, funding numbers, and data-publication permissions are intentionally left as placeholders to prevent unverified metadata claims. Independent prospective plant validation on newly acquired basic oxygen furnace (BOF) campaigns has not yet been completed.} \\[0.3em]
+  \small\textit{Institutional Affiliation(s) To Be Confirmed}
+}
+
+\date{\small Working Draft Compiled December 7, 2026}
+
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+\noindent
+Multimodal soft sensors in basic oxygen furnace (BOF) steelmaking increasingly combine primary process records, such as cumulative lance oxygen consumption, with high-dimensional converter-mouth flame emission spectra to forecast delayed downstream off-gas analyzer readings ($\mathrm{CO}_2$ and $\mathrm{CO}$). Practical deployment across operating campaigns confronts three coupled methodological questions: whether apparent cross-correlation lag identifies physical duct transport delay; whether incremental accuracy gains from adding optical spectra transfer across uncalibrated operating cohorts; and what target-domain verification evidence is required to certify whether spectral fusion improves or degrades a process-only baseline under sparse, delayed analyzer feedback.
+
+This study develops an integrated diagnostic and partial-identification framework around the paired squared-loss risk contrast $D = (Y - b(X))^2 - (Y - f(X,S))^2$ between a frozen process-only baseline $b(X)$ and a spectrally augmented predictor $f(X,S)$ evaluated at a prespecified causal publication horizon. First, a shift-convolution equivalence proposition formalizes when upstream reaction dynamics and physical duct transport delay cannot be disentangled without an independent physical anchor, justifying fixed-horizon causal evaluation along an intrinsic cumulative-oxygen coordinate rather than empirical lag alignment. Second, a controlled falsification audit on a ten-heat BOF development archive ($13{,}589$ frames, $2{,}047$ spectral channels across two wavelength-grid cohorts, \texttt{6B} and \texttt{6C}) refutes an earlier asymmetric-baseline artifact claiming that initial-frame spectral priors outperform full-process spectral fusion in mixed leave-one-heat-out validation ($\mathrm{CO}_2$ open-loop macro $R^2$: $0.7101$ for symmetric fusion vs.\ $0.6973$ for first-frame prior and $0.6239$ for zero-spectrum oxygen-dose mean), while exposing severe cross-cohort negative transfer when transferring frozen fusion models from unclipped \texttt{6B} heats to 16-bit ADC-clipped \texttt{6C} heats ($R^2 = -0.9720$ at Setting~A and $-1.4479$ at $30\,\mathrm{s}$ horizon vs.\ $+0.4262$ and $+0.4056$ for the oxygen-dose baseline). Source-tuned block-robust regression and online worst-case excess-loss ledgers fail to resolve this cross-cohort degradation without sacrificing in-domain gains. Third, we distinguish deterministic fixed-trace missing-label bounds from population sequential risk certification: under box-only outcome bounds on the $30\,\mathrm{s}$ \texttt{6B}$\to$\texttt{6C} traces, $5\,\mathrm{s}$ sparse queries ($11.70\%$ of frames) certify $0/6$ heats, with an exact hindsight-oracle floor requiring a median $92.68\%$ of labels, whereas naive within-heat Gaussian intervals severely undercover ($83.0\%$ mean, $54.3\%$ worst heat) due to near-unit lag-one serial correlation ($r_1 \ge 0.994$). For population inference across independent cluster units under bounded conditional-mean shift, we derive sharp stratified partial-identification bounds, a cost-weighted structural-threshold allocation law $F_c(t_c) = \gamma/2$ with an exact fixed-subset omission barrier $2B(S) < \gamma$, and a capped anytime-valid supermartingale three-way test. A $50{,}000$-trajectory stress test confirms that within-batch correlation inflates nominal $5\%$ frame-level false certification to $53.76\%$--$93.62\%$, whereas whole-heat cluster aggregation restores $1.42\%$ error control. Two public non-BOF benchmarks (multi-sensor delay injection and flame-chemiluminescence transfer) provide supplementary methodological stress tests. All theoretical claims are conditional on explicit metrological assumptions, and prospective multi-campaign BOF validation ($30$--$50$ independent heats) remains a mandatory gate prior to industrial deployment claims.
+
+\vspace{0.5em}
+\noindent\textbf{Keywords:} industrial soft sensing; basic oxygen furnace off-gas; optical emission spectroscopy; negative transfer; partial identification; sequential risk certification; batch-clustered inference.
+\end{abstract}
+
+% ==========================================================================
+\section{Introduction}
+\label{sec:intro}
+% ==========================================================================
+
+Real-time monitoring of off-gas evolution ($\mathrm{CO}$ and $\mathrm{CO}_2$) in basic oxygen furnace (BOF) steelmaking provides critical feedback on bath decarburization kinetics, oxygen partitioning, and endpoint approach \citep{KattenbeltRoffel2008,DeringSwartzDogan2020,MitasSchenk2024}. Because extractive flue-gas analyzers reside far downstream in the hood and gas-cleaning duct, recorded analyzer signals reflect substantial transport, mixing, and instrument response delays relative to in-furnace reactions \citep{Sandloebes2011InSitu,LiWeiYu2011OffGas}. To bridge this latency, recent data-driven soft-sensing studies have fused converter-mouth flame emission spectroscopy or flame imaging with lance oxygen records using machine-learning and deep-learning architectures \citep{Han2020IIoT,Xie2024OffGasForecasting,Wu2026FlueGas,An2026Decarburization}.
+
+Despite strong retrospective accuracy within single-campaign evaluations, translating multimodal off-gas soft sensors across operating campaigns, spectrometer configurations, or intermittent analyzer schedules relies on three implicit modeling premises that warrant rigorous statistical scrutiny:
+\begin{enumerate}[leftmargin=2.0em,label=\textbf{(A\arabic*)}]
+  \item \textbf{Identifiability of physical transport delay from apparent signal lag.} Empirical cross-correlation peaks between upstream optical or oxygen signals and downstream analyzer readings are frequently used to align multimodal time series and interpreted as estimates of physical duct transport delay \citep{An2026Decarburization}. Yet when latent bath-to-hood gas generation dynamics are unobserved and share slow blow-stage trends with lance operation, apparent correlation alignment need not identify pure physical transport time \citep{KnappCarter1976GCC,ZhangXu2015DelayIdentifiability,ChoudharyMitra2014BlindDeconv}.
+  \item \textbf{Cross-domain stability of incremental sensing value.} Within a fixed probability distribution, the Bayes-optimal squared-error predictor using joint process and spectral inputs $(X,S)$ cannot have higher risk than the Bayes-optimal predictor using process inputs $X$ alone, by monotonicity of $\sigma$-algebras. In industrial practice, however, deployed soft sensors are \emph{finite-sample learned predictors frozen after source-campaign calibration}. Under cross-cohort shifts in optical baseline, wavelength calibration, detector saturation, or operating regime, an auxiliary spectral modality that reduces prediction error on source heats can induce severe negative transfer on target heats \citep{Wang1992CalibrationTransfer,Chai2025CrossDomainSurvey,TransferSoftSensorsIECR2026}.
+  \item \textbf{Certifiability of incremental model value from unlabeled or sparsely verified target runs.} When a pre-trained multimodal predictor is deployed to a new converter cohort where reference analyzer readings are sparse, delayed, or costly to verify, practitioners must decide whether spectral fusion provides a positive risk reduction relative to a robust process-only baseline, degrades performance, or remains statistically indeterminate. Without structural restrictions linking source and target conditional outcome laws, unlabeled target covariates cannot identify even the sign of the paired target risk contrast \citep{Manski2005MissingData,BenDavid2010Impossibility}, and naive frame-level confidence intervals can fail catastrophically when high-frequency within-heat measurements are treated as independent observations \citep{Roberts2017BlockedCV}.
+\end{enumerate}
+
+We emphasize at the outset that \textbf{(A1)--(A3)} are formulated here as \emph{falsifiable modeling assumptions} rather than assertions that all prior industrial studies overlook them. Indeed, fixed-horizon off-gas forecasting without physical-delay claims \citep{Xie2024OffGasForecasting}, calibration transfer and negative-transfer mitigation in process industries \citep{Wang1992CalibrationTransfer,Chai2025CrossDomainSurvey,TransferSoftSensorsIECR2026}, prediction-powered and active model risk monitoring \citep{Kossen2021ActiveTesting,PodkopaevRamdas2022RiskMonitoring,Angelopoulos2023PPI,Zhang2026PPRM}, and direct partial identification of risk differences between locked predictors \citep{ChoiKimKim2026SurvivalBounds} constitute active research areas. Nevertheless, existing literature leaves an acute methodological gap at their intersection in batch process soft sensing: how to evaluate and certify the paired incremental risk of an auxiliary high-dimensional sensor at a causally valid forecast horizon when (i) upstream transport delay is unidentifiable, (ii) uncalibrated optical shifts can invert positive source gains into severe cross-cohort losses, (iii) target verification labels are sparse, and (iv) observations exhibit near-unit serial correlation within batch heats.
+
+Addressing this unified question---and subjecting candidate solutions from our own prior modeling stages to systematic falsification---yields four bounded contributions supported by current repository evidence:
+\begin{enumerate}[leftmargin=1.8em]
+  \item \textbf{Physical-delay non-identifiability framing and causal oxygen-coordinate evaluation (Section~\ref{sec:formulation}).} We formalize a shift-convolution observational-equivalence proposition (Proposition~\ref{prop:delay_nonid}) and a two-point minimax error floor showing why apparent cross-correlation peaks conflate reaction residence, mixing dispersion, and duct transport in the absence of calibrated upstream gas anchors. Combined with stage-adjusted cluster regressions across ten BOF heats ($12/12$ flow--lag confidence intervals spanning zero) and a $9{,}088$-trial external common-mode delay-injection stress test, this motivates evaluating soft sensors at prespecified non-anticipative forecast horizons ($t_{\mathrm{feat}} \le t_{\mathrm{pub}} = t_{\mathrm{det}} - d$) indexed by monotonic cumulative oxygen consumption.
+  \item \textbf{Controlled falsification of in-domain baseline artifacts and isolation of cross-cohort spectral negative transfer (Sections~\ref{sec:design}--\ref{sec:results}).} Re-auditing a ten-heat BOF archive ($13{,}589$ frames, $2{,}047$ wavelength channels across cohorts \texttt{6B} and \texttt{6C}) with $140$ end-to-end truncated-prefix zero-leakage assertions ($\le 4.97 \times 10^{-14}$ discrepancy), we overturn an earlier competition finding that first-frame functional principal component priors (\texttt{prior\_fpcr}) outperform full-process spectral fusion on $\mathrm{CO}_2$. Removing a legacy asymmetric residual-base restriction restores symmetric fusion (\texttt{fusion\_sym}) to first place in $8/9$ mixed leave-one-heat-out (LOHO) conditions ($0/10$ inner-CV selections for \texttt{prior\_fpcr}), and stripping a single missing-frame leverage heat (\texttt{6C02057}) eliminates residual significance. Conversely, under matched cross-cohort transfer from unclipped \texttt{6B} heats to strongly ADC-clipped \texttt{6C} heats, frozen spectral fusion collapses across all five tested clock models ($\mathrm{CO}_2$ open-loop macro $R^2 = -0.9720$ at Setting~A and $-1.4479$ at $d=30\,\mathrm{s}$ vs.\ $+0.4262$ and $+0.4056$ for zero-spectrum oxygen-dose baselines), while source-selected distributionally robust regression ($\epsilon = 0$, $R^2 = -0.3422$) and coupled state-space residual filtering also fail.
+  \item \textbf{Two-regime theory for paired incremental-risk partial identification and honest three-way certification (Section~\ref{sec:math}).} Distinguishing fixed finite trajectories from future heat populations, we derive: (i) sharp deterministic missing-label bounds, causal block-disagreement queries, exact hindsight-oracle minimum label floors, deterministic cumulative excess-loss ledgers, and disagreement-weighted probability-proportional-to-size (PPS) randomized block audits on realized traces (Propositions~\ref{prop:unlabeled_and_weight}--\ref{prop:ledger_and_pps}); and (ii) sharp stratified population bounds under conditional-mean shift envelopes (Proposition~\ref{prop:pop_sharp_bounds}), a cost-weighted structural-threshold supervision law $F_c(t_c) = \gamma/2$ with an exact fixed-subset omission obstruction $2B(S) < \gamma$, and a capped anytime-valid Hoeffding supermartingale test for honest three-way certification (certify gain, certify harm, or abstain; Theorems~\ref{thm:cost_threshold_upper}--\ref{thm:anytime_supermartingale}).
+  \item \textbf{Empirical and Monte Carlo quantification of sparse-label certification barriers and within-batch dependence failures (Section~\ref{sec:results}).} On $30\,\mathrm{s}$ open-loop \texttt{6B}$\to$\texttt{6C} $\mathrm{CO}_2$ traces, $5\,\mathrm{s}$ verification ($11.70\%$ of frames) certifies $0/6$ heats under box-only outcome bounds (hindsight-oracle median floor $92.68\%$), PPS sampling cuts randomized audit RMSE by $66.8\%$ ($0.1951$ vs.\ $0.5880$), and naive within-trace SRSWOR Gaussian intervals suffer severe undercoverage ($83.0\%$ mean, $54.3\%$ worst heat). Across $50{,}000$ simulated sequential trajectories, within-block correlation inflates nominal $5\%$ false certification to $53.76\%$ ($L=10$) and $93.62\%$ ($L=50$), and misspecified shift envelopes yield $99.89\%$ false positive certificates, whereas whole-heat cluster aggregation (Proposition~\ref{prop:cluster_repair}) restores $1.42\%$ error control---establishing why dozens of independent heats, rather than thousands of $0.5\,\mathrm{s}$ frames, define the true statistical sample size for BOF deployment certification.
+\end{enumerate}
+
+The remainder of this paper is organized as follows. Section~\ref{sec:related} positions our framework relative to closest industrial and statistical prior art and audits potential data-provenance overlap across published BOF flame-spectrum studies. Section~\ref{sec:formulation} examines the BOF measurement architecture, proves shift-convolution delay non-identifiability, and defines the paired forecast-risk estimands. Section~\ref{sec:math} develops the fixed-trace and population partial-identification and sequential certification results. Section~\ref{sec:design} details the three-tier experimental and falsification protocol, and Section~\ref{sec:results} presents the empirical, external-benchmark, and Monte Carlo findings. Section~\ref{sec:discussion} discusses metrological limitations, scope boundaries with imperfect-proxy latent-class extensions, and mandatory gates for prospective plant validation; Section~\ref{sec:conclusion} concludes. Complete proofs and scope derivations are provided in Appendices~\ref{app:proof_delay}--\ref{app:scope_boundary}.
+
+% ==========================================================================
+\section{Related Work and Prior-Art Boundaries}
+\label{sec:related}
+% ==========================================================================
+
+Table~\ref{tab:prior_art} summarizes the assumptions, available data, statistical targets, and originality boundaries separating our candidate synthesis from four intersecting bodies of literature.
+
+\input{../tables/tab1_prior_art_comparison.tex}
+
+\subsection{BOF Off-Gas Soft Sensing and Data-Provenance Overlap Audit}
+
+Dynamic BOF monitoring traditionally combines off-gas mass-balance models or sub-lance measurements with step-response and multizone kinetic models \citep{KattenbeltRoffel2008,Sandloebes2011InSitu,DeringSwartzDogan2020}. Because furnace-mouth radiation reflects high-temperature reaction states instantaneously without duct transit lag, \citet{Han2020IIoT} introduced deep learning over continuous converter-mouth spectrometer sequences for late-blow carbon and temperature prediction. Subsequent studies expanded optical-process fusion to flue-gas profile prediction and cumulative decarburization \citep{Xie2024OffGasForecasting,Guo2025Reblowing,Wu2026FlueGas,An2026Decarburization}. Notably, \citet{Xie2024OffGasForecasting} framed $32\,\mathrm{s}$-ahead $\mathrm{CO}$ and $\mathrm{CO}_2$ curve prediction explicitly as a fixed-horizon forecasting problem with external validation, whereas \citet{An2026Decarburization} aligned synchronously sampled ($0.5\,\mathrm{s}$) $2{,}048$-channel spectra ($300$--$1{,}100\,\mathrm{nm}$) and off-gas signals across two converters ($7$ heats on Converter~A and $6$ heats on Converter~B) using training-heat median averaged-spectrum cross-correlation lags before fitting tree-stacking ensembles.
+
+\emph{Provenance-overlap precaution.} Our ten-heat development archive (originating from the 2026 APMCM Problem~B release; Section~\ref{sec:formulation}) likewise records $0.5\,\mathrm{s}$ nominal sequences of $\sim 2{,}047$ visible--near-infrared channels ($\sim 339$--$1{,}028\,\mathrm{nm}$), cumulative oxygen consumption, and $\mathrm{CO}/\mathrm{CO}_2$ series across two cohort prefixes ($4$ \texttt{6B} heats and $6$ \texttt{6C} heats, with typical blow lengths of $1{,}311$--$1{,}555$ rows closely resembling the $1{,}480$-row matrices described in \citealt{An2026Decarburization}). While similarity in spectrometer pixel count, sampling rate, and heat duration does not prove identical plant provenance without raw file hashes or converter logs, shared hardware lineage or overlapping heats between the competition archive and recent academic BOF datasets \citep{Han2020IIoT,Wu2026FlueGas,An2026Decarburization} \emph{cannot be ruled out}. Consequently, published metrics in those papers must not be treated as independent external validations of the ten-heat archive analyzed here.
+
+\subsection{Time-Delay Identifiability and Calibration Transfer in Process Soft Sensors}
+
+Time-delay estimation via cross-correlation and generalized prewhitening is classical \citep{KnappCarter1976GCC}, as are structural identifiability limits in delayed linear systems with unmeasured inputs and blind deconvolution \citep{ChoudharyMitra2014BlindDeconv,ZhangXu2015DelayIdentifiability} and industrial sensor fusion under variable delays \citep{Sansana2020IrregularDelays}. Proposition~\ref{prop:delay_nonid} does not claim a new general deconvolution theorem; rather, it specializes shift-convolution equivalence to the coupled bath--hood--duct BOF topology to clarify why a high cross-correlation peak cannot certify pure duct transit delay without an upstream concentration anchor such as in-situ mouth gas probing \citep{Sandloebes2011InSitu}.
+
+Similarly, degradation of optical chemometric models across instruments or operating campaigns has been studied since classical piece-wise direct standardization \citep{Wang1992CalibrationTransfer}, batch functional principal component regression \citep{Mears2016FunctionalPCR}, and modern industrial transfer-learning surveys \citep{Chai2025CrossDomainSurvey,TransferSoftSensorsIECR2026}. Neither negative transfer nor norm-bounded robust least squares \citep{ElGhaouiLebret1997RobustLS} is novel. Our empirical contribution in this dimension lies in demonstrating---under leakage-free causal prefix verification and matched-cohort controls---that source-only cross-validation systematically underestimates cross-cohort spectral shift (selecting zero robustness radius in block-SOCP regression), making post-deployment target risk certification indispensable.
+
+\subsection{Partial Identification, Active Risk Monitoring, and Sequential Composite Testing}
+
+Foundational impossibility theorems establish that source labeled data and unlabeled target covariates cannot point-identify target prediction risk without restrictions on covariate-conditional outcome shift \citep{Manski2005MissingData,BenDavid2010Impossibility}. Very recently, \citet{ChoiKimKim2026SurvivalBounds} (arXiv preprint) derived sharp partial-identification intervals directly for the Brier-risk contrast between two locked survival predictors without target outcomes under bounded log-odds shift, showing that direct contrast identification is narrower than subtracting marginal risk bounds. Our population squared-loss interval (Proposition~\ref{prop:pop_sharp_bounds}) exploits the analogous direct paired-contrast linearity $D = 2h(W)(Y-c(W))$ under conditional-mean shift envelopes, and then asks how sparse target labels should be sequentially allocated when the unlabeled interval spans zero.
+
+When representative target labels can be queried, active testing \citep{Kossen2021ActiveTesting}, sequential risk monitoring \citep{PodkopaevRamdas2022RiskMonitoring,ChoeRamdas2024ComparingForecasters}, prediction-powered inference (PPI) \citep{Angelopoulos2023PPI,ZrnicCandes2024ActiveStatisticalInference,Fisch2024StratifiedPPI}, and prediction-powered risk monitoring (PPRM) \citep{Zhang2026PPRM} combine model predictions with small gold-standard label sets to reduce variance or trigger anytime-valid distribution-shift alarms. In parallel, sequential composite mean testing across multiple data streams has advanced rapidly through time-uniform supermartingale confidence sequences \citep{Howard2021ConfidenceSequences}, controlled sensing under composite hypotheses and unequal action costs \citep{NitinawaratVeeravalli2015NonUniformCost,Deshmukh2021CompositeControlledSensing}, expectation-averaged betting across streams (\texttt{PEAK}; \citealt{ChoGanKallus2024PEAK}), and cost-free sequentialization of fixed-horizon tests \citep{KoningVanMeer2026AnytimeValid}. As audited in Stage~4 of our research log, the cost-weighted threshold $F_c(t_c) = \gamma/2$ in Theorem~\ref{thm:cost_threshold_upper} admits an exact interpretation as a weighted-box modulus of continuity in the sense of \citet{Donoho1994OptimalRecovery}. Thus, standalone mathematical novelty is not claimed for Hoeffding supermartingales, stopped-KL bounds, or modulus thresholds individually; the candidate contribution is their unified adaptation to honest three-way paired-risk certification with explicit fixed-subset omission barriers and whole-heat cluster repair under batch serial dependence.
+
+% ==========================================================================
+\section{Industrial Metrology, Delay Non-Identifiability, and Problem Formulation}
+\label{sec:formulation}
+% ==========================================================================
+
+\subsection{BOF Measurement Architecture and Metrological Audit}
+
+Consider a batch population of converter heats indexed by $h \in \{1,\dots,H\}$. Within heat $h$, discrete acquisition rows $i \in \{1,\dots,T_h\}$ record a tuple $(S_{h,i}, O_{h,i}, Y^{\mathrm{CO_2}}_{h,i}, Y^{\mathrm{CO}}_{h,i})$, where $S_{h,i} \in [0, 65{,}535]^{p}$ ($p = 2{,}047$) denotes raw 16-bit optical intensity counts across visible--near-infrared channels at the converter mouth, $O_{h,i}$ denotes a monotonically nondecreasing cumulative oxygen consumption counter, and $Y^{g}_{h,i}$ ($g \in \{\mathrm{CO_2}, \mathrm{CO}\}$) denotes the recorded downstream off-gas analyzer output.
+
+\input{../tables/tab2_bof_archive_audit.tex}
+
+A comprehensive metrological audit of the ten archival BOF workbooks (Table~\ref{tab:bof_audit}; total $13{,}589$ rows) reveals four structural constraints that govern all valid statistical modeling:
+\begin{enumerate}[leftmargin=1.8em]
+  \item \textbf{Cohort wavelength-grid and ADC-clipping asymmetry.} The four \texttt{6B} heats use a $2{,}047$-channel grid spanning $340.535$--$1{,}027.963\,\mathrm{nm}$ (median step $0.3385\,\mathrm{nm}$) with negligible 16-bit ceiling clipping ($0$--$13$ cells per heat across only $2$ rows). The six \texttt{6C} heats use a distinct $2{,}047$-channel grid spanning $339.390$--$1{,}023.303\,\mathrm{nm}$ (median step $0.3370\,\mathrm{nm}$), systematically higher initial mean log-intensity ($7.10$--$7.91$ vs.\ $6.41$--$7.19$), and heavy mid-blow 16-bit right-censoring at $65{,}535$ around alkali-metal emission bands ($14{,}782$ of the $14{,}805$ total clipped cells across $90$ rows). Because instrument serial numbers, optical attenuation filters, and steel-grade schedules are undocumented, \texttt{6B} versus \texttt{6C} differences represent \emph{confounded cohort/domain shifts}, not isolated causal spectrometer effects.
+  \item \textbf{Counter quantization and fifth-heat timebase ambiguity.} No hardware wall-clock column is present. In nine regular heats, $48.3\%$--$52.7\%$ of consecutive rows exhibit zero cumulative-oxygen increment ($\Delta O_{h,i} = 0$), consistent with $1\,\mathrm{Hz}$ counter quantization sampled at $2\,\mathrm{Hz}$ ($\Delta t = 0.5\,\mathrm{s}$). Heat \texttt{6C02057} contains only $775$ rows delivering $3{,}536.6\,\mathrm{m^3}$ net oxygen ($9.14\,\mathrm{m^3/s}$ under $0.5\,\mathrm{s}$/row would be unphysical) with $31.3\%$ zero increments, matching irregular $0.5\,\mathrm{s}$ frame loss rather than uniform $1.0\,\mathrm{s}$ thinning. Because exact missing-frame timestamps cannot be uniquely reconstructed without plant logs (best joint reconstruction position MAE $9.384\,\mathrm{s}$), all analyses treat the uniform $1.0\,\mathrm{s}$ fifth-heat assignment (\texttt{H1}) and four $0.5\,\mathrm{s}$ missing-frame candidate axes (\texttt{H2-R711}, \texttt{H2-R740}, \texttt{H2-R763}, \texttt{H2-C740}) as conditional sensitivity scenarios rather than recovered ground-truth clocks.
+  \item \textbf{Uncalibrated analyzer channel units.} Workbook headers label $\mathrm{CO}$ and $\mathrm{CO_2}$ as concentrations whereas problem documentation refers to volumetric flow ($\mathrm{m^3/s}$); treating recorded values directly as $\mathrm{m^3/s}$ under \texttt{H1} yields off-gas oxygen equivalents $5.46$--$6.53\times$ blown lance oxygen. Without an independent hood off-gas flowmeter $F_{\mathrm{duct}}(t)$ and pressure/temperature calibration sheet, target outcomes $Y^g_{h,i}$ must be interpreted strictly in \emph{recorded analyzer channel units}.
+  \item \textbf{Near-unit within-heat serial correlation.} Within individual heats, lag-one autocorrelations reach $0.998$--$1.000$ for $\mathrm{CO}$, $0.994$--$1.000$ for $\mathrm{CO}_2$, $\approx 1.000$ for cumulative oxygen, and $0.453$--$0.771$ for row-mean spectral intensity. The $13{,}589$ rows are therefore not independent observations; the whole heat ($H=10$) is the minimum defensible cluster unit for splitting and inference.
+\end{enumerate}
+
+\subsection{Shift-Convolution Non-Identifiability of Pure Physical Transport Delay}
+
+Suppose downstream analyzer output $Y_{\mathrm{obs}}(t)$ over an observation window $\mathcal{T}$ follows a causal linear convolution of an unmeasured upstream species generation trajectory $x(t) \ge 0$ shifted by pure physical duct transport delay $\tau_{\mathrm{tr}} \ge 0$:
+\begin{equation}
+  \label{eq:convolution_model}
+  Y_{\mathrm{obs}}(t) = G(t; x, \tau_{\mathrm{tr}}) + \varepsilon(t), \qquad
+  G(t; x, \tau_{\mathrm{tr}}) = \int_0^\infty K(u)\,x(t - \tau_{\mathrm{tr}} - u)\,du,
+\end{equation}
+where $K(u) \ge 0$ ($\int_0^\infty K(u)\,du = 1$) captures hood mixing and analyzer cell residence, and $\varepsilon(t)$ is zero-mean observation noise whose law does not depend on $(x,\tau_{\mathrm{tr}})$. Let $I_{\mathrm{aux}}$ denote all observed upstream channels (lance oxygen counter $O(t)$ and uncalibrated mouth spectra $S(t)$), and let $\mathcal{X}_{\mathrm{adm}}(I_{\mathrm{aux}})$ denote the set of physically admissible latent generation trajectories compatible with $I_{\mathrm{aux}}$.
+
+\begin{proposition}[Conditional Shift-Convolution Non-Identifiability and Two-Point Minimax Error Floor]
+\label{prop:delay_nonid}
+Under model~\eqref{eq:convolution_model} with fixed time-invariant kernel $K$, suppose there exist $\tau_1 \ge 0$, $c \neq 0$ with $\tau_2 = \tau_1 + c \ge 0$, and $x \in \mathcal{X}_{\mathrm{adm}}(I_{\mathrm{aux}})$ such that the time-shifted trajectory $x_c(s) := x(s + c)$ also belongs to $\mathcal{X}_{\mathrm{adm}}(I_{\mathrm{aux}})$. Then:
+\begin{enumerate}[leftmargin=1.8em,label=(\roman*)]
+  \item $G(t; x, \tau_1) = G(t; x_c, \tau_2)$ for all $t \in \mathcal{T}$, so $\theta_1 = (x, \tau_1)$ and $\theta_2 = (x_c, \tau_2)$ induce identical joint probability distributions over $(I_{\mathrm{aux}}, Y_{\mathrm{obs}})$;
+  \item Every measurable delay estimator $\widehat{\tau} = \widehat{\tau}(I_{\mathrm{aux}}, Y_{\mathrm{obs}})$ satisfies the sample-size- and SNR-independent minimax lower bound
+  \begin{equation}
+    \label{eq:delay_minimax}
+    \max_{k \in \{1,2\}} \mathbb{E}_{\theta_k}\bigl|\widehat{\tau} - \tau_k\bigr| \ge \frac{|\tau_1 - \tau_2|}{2}.
+  \end{equation}
+\end{enumerate}
+\end{proposition}
+
+The proof and explicit symmetry-breaking conditions (such as a known deterministic reaction operator $x = \mathcal{F}(q)$, exact reaction onset boundary, or calibrated in-situ mouth gas analyzer; \citealt{Sandloebes2011InSitu}) appear in Appendix~\ref{app:proof_delay}. Proposition~\ref{prop:delay_nonid} compels a strict metrological distinction among three quantities: (a) \emph{pure physical duct transport delay} $\tau_{\mathrm{tr}}$ (unidentified in the present archive), (b) \emph{empirical effective alignment lag} $\hat{\tau}_{\mathrm{CCF}}$ (which absorbs bath emulsion residence, hood post-combustion phase, and analyzer kernel centroid, and can be severely biased by shared slow blow-stage trends), and (c) a \emph{prespecified causal forecast lead horizon} $d > 0$.
+
+\subsection{Causal Publication Firewall and Cumulative-Oxygen Progression Coordinate}
+
+To evaluate off-gas soft sensors without relying on unidentifiable physical transport delays or leaking future measurements, we fix a forecast horizon $d > 0$ (e.g., $d \in \{10, 20, 30, 45\}\,\mathrm{s}$, or a training-fold calibrated nominal lead $d_g$ computed strictly inside training heats) on a common detector scoring domain $t_{\mathrm{det}} \ge 60.0\,\mathrm{s}$ ($N_{\mathrm{tot}} = 12{,}449$ scored points per gas across the ten heats under \texttt{H1}). For any target reading at detector time $t_{\mathrm{det}}$, the forecast must be published at $t_{\mathrm{pub}} = t_{\mathrm{det}} - d$ using only causal history:
+\begin{equation}
+  \label{eq:causal_firewall}
+  \mathcal{I}_{h}(t_{\mathrm{pub}}) = \Bigl\{ (S_{h,r}, O_{h,r}) : t_{h,r} \le t_{\mathrm{pub}} \Bigr\}
+  \cup \Bigl\{ Y^g_{h,m} : t_{h,m} \in \mathcal{T}_{\mathrm{fb},h} \cap [0, t_{\mathrm{pub}}] \Bigr\},
+\end{equation}
+where $\mathcal{T}_{\mathrm{fb},h} = \varnothing$ in open-loop operation and $\mathcal{T}_{\mathrm{fb},h}$ contains sparse scheduled analyzer verification ticks arriving at or before $t_{\mathrm{pub}}$ in feedback operation. Because wall-clock blow progression is distorted by oxygen-valve pauses and fifth-heat frame dropouts, baseline process trajectories are parameterized along monotonically nondecreasing cumulative oxygen consumption $O_h(t)$ (and causal nonnegative integral cubic B-spline flow derivatives $\hat{q}_h(t) \ge 0$ matching quantized counter readings without future lookahead), retaining raw cumulative oxygen dose and elapsed time as mandatory ablation controls.
+
+\subsection{Paired Prediction-Risk Contrast and Two Statistical Regimes}
+
+Let $b(X)$ denote a frozen process-only baseline predictor and $f(W)$ ($W = (X, S)$) denote a frozen spectrally augmented predictor, both trained and hyperparameter-selected exclusively on source-domain heats $\mathcal{D}_S$. At target evaluation point $(W, Y)$ under squared error, define the pointwise predictor disagreement, midpoint, and \emph{paired squared-loss risk gain}:
+\begin{equation}
+  \label{eq:paired_loss_def}
+  \begin{aligned}
+    h(W) &:= f(W) - b(X), \qquad c(W) := \frac{f(W) + b(X)}{2}, \\
+    D &:= (Y - b(X))^2 - (Y - f(W))^2 = 2 h(W)\bigl(Y - c(W)\bigr).
+  \end{aligned}
+\end{equation}
+Under~\eqref{eq:paired_loss_def}, $D > 0$ indicates that spectral fusion $f$ achieves strictly smaller squared error than the process baseline $b$, whereas $D < 0$ indicates spectral degradation (negative transfer). Note that our archived fixed-trace diagnostic scripts (\texttt{experiments/claim3\_redesign}) record the negated quantity $e = -D = (f - Y)^2 - (b - Y)^2$ (\emph{paired excess loss}, where $e > 0$ denotes fusion degradation); we state which sign convention is plotted in every empirical table and figure while keeping~\eqref{eq:paired_loss_def} as our canonical theoretical definition.
+
+Crucially, certifying incremental value requires distinguishing two statistical estimands that operate at different levels of generality:
+\begin{itemize}[leftmargin=1.8em]
+  \item \textbf{Regime~I (Fixed Finite-Trace Estimand):} Conditional on a realized finite sequence of $N$ published target forecasts $\{(b_i, f_i)\}_{i=1}^N$ with true outcomes $\{y_i\}_{i=1}^N \in [L, U]^N$, the target quantity is the finite-trace average $\Delta_{\mathrm{tr}} := \frac{1}{N}\sum_{i=1}^N D_i$ (equivalently $\bar{E} = -\Delta_{\mathrm{tr}} = \frac{1}{N}\sum_{i=1}^N e_i$), where uncertainty arises solely from observing $y_i$ only on a sparse queried index subset $S \subset \{1,\dots,N\}$.
+  \item \textbf{Regime~II (Future-Heat Population Estimand):} Across a target population $\mathbb{P}_T$ of independent future converter heats, the target quantity is the population expectation $\Delta := \mathbb{E}_T[D]$, where inference must account for both partial identification of unobserved strata and sampling variability across independent cluster draws.
+\end{itemize}
+
+% ==========================================================================
+\section{Mathematical Framework for Paired Incremental-Risk Certification}
+\label{sec:math}
+% ==========================================================================
+
+\subsection{Unlabeled Non-Identification and Fixed-Trace Deterministic Box Bounds}
+
+Even if the entire target covariate stream $\{W_i\}_{i=1}^N$ and the exact target feature marginal $\mathbb{P}_T^W$ are observed without error, the sign of $\Delta$ is unidentifiable without constraints linking $\mu_T(W) = \mathbb{E}_T[Y \mid W]$ to the source domain. Consider convex combinations $f_w(W) = (1-w)b(X) + w f(W)$ for $w \in [0, 1]$, with target squared-error risk $R_T(w) = \mathbb{E}_T[(Y - f_w(W))^2]$.
+
+\begin{proposition}[Unlabeled Sign Non-Identification and Minimax Blending Weight]
+\label{prop:unlabeled_and_weight}
+Under squared loss, $R_T(w) - R_T(0) = B_g w^2 - 2 A_g w$ for all $w \in [0, 1]$, where $B_g = \mathbb{E}_T[h(W)^2]$ is point-identified by $\mathbb{P}_T^W$ and $A_g = \mathbb{E}_T[(Y - b(X))h(W)]$.
+\begin{enumerate}[leftmargin=1.8em,label=(\roman*)]
+  \item \emph{(Two-world counterexample.)} For outcomes bounded in $[L, U] = [0, 100]$, there exist a source distribution $\mathbb{P}_S$ with positive spectral gain $\mathbb{E}_S[D] = +100$ and two target distributions $\mathbb{P}_{T,+}, \mathbb{P}_{T,-}$ sharing the exact source covariate marginal $\mathbb{P}_T^W = \mathbb{P}_S^W$ such that $\Delta(\mathbb{P}_{T,+}) = +100$ ($w^\star = 1$) whereas $\Delta(\mathbb{P}_{T,-}) = -300$ ($A_g = -100$, so every $w > 0$ strictly increases target MSE relative to $b$).
+  \item \emph{(Minimax safe weight.)} If $B_g > 0$ and $A_g$ is partially identified within a valid interval $[a_L, a_U]$, the unique minimax excess-risk weight solving $\min_{w\in[0,1]} \sup_{A_g\in[a_L,a_U]}(B_g w^2 - 2 A_g w)$ is $w^\star = \mathrm{clip}(a_L / B_g, 0, 1)$, which admits positive spectral weight if and only if $a_L > 0$.
+\end{enumerate}
+\end{proposition}
+
+Proposition~\ref{prop:unlabeled_and_weight} is an elementary specialization of domain-adaptation impossibility \citep{BenDavid2010Impossibility}, recorded here because it explains why any purely source-calibrated shrinkage or robustness radius (including block-SOCP DRO) cannot guarantee positive target transfer when $A_g$ changes sign.
+
+Now consider Regime~I on a fixed finite trace of $N$ timestamps under the weakest non-trivial assumption: an independently justified outcome range $y_i \in [L, U]$ ($b_i, f_i \in [L, U]$) with no cross-time trajectory smoothness assumptions. Write $e_i(y) = (f_i - y)^2 - (b_i - y)^2 = -D_i(y) = h_i^2 + 2 h_i(b_i - y)$, $\ell_i = \min\{e_i(L), e_i(U)\}$, and $u_i = \max\{e_i(L), e_i(U)\}$.
+
+\begin{proposition}[Sharp Fixed-Trace Box Identification Interval and Hindsight-Oracle Label Floor]
+\label{prop:fixed_trace_box}
+Suppose labels $\{y_i : i \in S\}$ are observed on $S \subseteq \{1,\dots,N\}$ and unobserved outcomes satisfy only $y_i \in [L, U]$ ($i \notin S$).
+\begin{enumerate}[leftmargin=1.8em,label=(\roman*)]
+  \item \emph{(Sharp deterministic interval.)} The sharp identification set for the full-trace mean excess loss $\bar{E} = -\Delta_{\mathrm{tr}} = \frac{1}{N}\sum_{i=1}^N e_i(y_i)$ is $[E_L(S), E_U(S)]$, where
+  \begin{equation}
+    \label{eq:fixed_trace_bounds}
+    E_L(S) = \frac{1}{N}\left(\sum_{i \in S} e_i(y_i) + \sum_{i \notin S} \ell_i\right), \qquad
+    E_U(S) = \frac{1}{N}\left(\sum_{i \in S} e_i(y_i) + \sum_{i \notin S} u_i\right),
+  \end{equation}
+  with exact width $E_U(S) - E_L(S) = \frac{2(U - L)}{N}\sum_{i \notin S} |h_i|$. Among causal block schedules querying one index per disjoint published block $\mathcal{B}_m$, selecting $i_m \in \arg\max_{i \in \mathcal{B}_m} |h_i|$ minimizes $E_U(S) - E_L(S)$.
+  \item \emph{(Exact hindsight-oracle minimum query floor.)} If $\bar{E} > 0$ ($\Delta_{\mathrm{tr}} < 0$), sort $\{e_i(y_i) - \ell_i\}_{i=1}^N$ in descending order $v_{(1)} \ge \dots \ge v_{(N)} \ge 0$; then no deterministic query set of size $|S| < k^\star$ can certify $E_L(S) > 0$, where $k^\star = \min\bigl\{k \in \{0,\dots,N\} : \sum_{r=1}^k v_{(r)} > -\sum_{i=1}^N \ell_i\bigr\}$. Symmetrically, if $\bar{E} < 0$ ($\Delta_{\mathrm{tr}} > 0$), sorting $w_i = u_i - e_i(y_i)$ descending gives the exact minimum query count $k^\star = \min\bigl\{k : \sum_{r=1}^k w_{(r)} > \sum_{i=1}^N u_i\bigr\}$ required to certify $E_U(S) < 0$.
+\end{enumerate}
+\end{proposition}
+
+Notice that $k^\star$ in Proposition~\ref{prop:fixed_trace_box}(ii) is a \emph{non-deployable hindsight-oracle lower bound} for a specific deterministic box-only certificate on a realized trace---not a universal label fraction required under statistical sampling or physical smoothness constraints. Within the same finite-trace setting, one can also enforce deterministic cumulative excess-loss budgets online or randomize query locations within blocks to obtain design-unbiased risk estimates:
+
+\begin{proposition}[Deterministic Excess-Loss Ledger and PPS Randomized Block Audit]
+\label{prop:ledger_and_pps}
+Assume $y_i, b_i, f_i \in [L, U]$ on a fixed $N$-step trace.
+\begin{enumerate}[leftmargin=1.8em,label=(\roman*)]
+  \item \emph{(Worst-case excess-loss ledger.)} Let $\bar{e}_k(w) = h_k^2 w^2 + a_k w$ denote the exact maximum of $(b_k + w h_k - y)^2 - (b_k - y)^2$ over $y \in [L, U]$, where $a_k = 2 h_k(b_k - L)$ if $h_k \ge 0$ and $2 h_k(b_k - U)$ if $h_k < 0$. If an online rule charges $\bar{e}_k(w_k)$ at forecast publication, settles only observed delayed labels with realized excess loss, and restricts $w_k \in [0,1]$ so the unsettled ledger never exceeds a nondecreasing budget $B_k$, then $\sum_{j=1}^k e_j(w_j, y_j) \le B_k$ deterministically for every $k$ and every sequence $\{y_j\} \in [L, U]^N$.
+  \item \emph{(Disagreement-PPS block audit.)} Partition $\{1,\dots,N\}$ into $M$ disjoint blocks $\mathcal{B}_1,\dots,\mathcal{B}_M$, set $m=(L+U)/2$, $c_i = h_i^2 + 2h_i(b_i-m)$, and $r_i = -2h_i(y_i-m)$. Sampling one index $I_m \in \mathcal{B}_m$ independently with probabilities $p_i = |h_i| / H_m$ ($H_m = \sum_{l\in\mathcal{B}_m} |h_l| > 0$) yields the design-unbiased estimator $\widehat{E}_{\mathrm{PPS}} = \frac{1}{N}\bigl(\sum_{i=1}^N c_i + \sum_{m=1}^M r_{I_m}/p_{I_m}\bigr)$ minimizing the maximum block residual bound $(U-L)H_m$, with exact finite-population Hoeffding half-width $\varepsilon_{\mathrm{PPS}} = \frac{U-L}{N}\sqrt{2\log(2/\alpha)\sum_{m=1}^M H_m^2}$.
+\end{enumerate}
+\end{proposition}
+
+\subsection{Stratified Population Partial Identification and Honest Three-Way Decision Problem}
+
+We now move to Regime~II, where the objective is to certify the population paired risk gain $\Delta = \mathbb{E}_T[D]$ across future independent experimental units under domain shift. Suppose $a(W) \le Y \le b(W)$ almost surely, and on a prespecified source-covered covariate region $\mathcal{C} \subseteq \mathcal{W}$ (where $\mathbb{P}_T^W|_{\mathcal{C}} \ll \mathbb{P}_S^W|_{\mathcal{C}}$), the conditional outcome expectations $\mu_J(w) = \mathbb{E}_J[Y \mid W=w]$ ($J \in \{S, T\}$) satisfy a sensitivity shift envelope $|\mu_T(w) - \mu_S(w)| \le \eta(w)$ with $\eta(w) \ge 0$. Set $A(w) = \max\{a(w), \mu_S(w) - \eta(w)\}$ and $B(w) = \min\{b(w), \mu_S(w) + \eta(w)\}$ on $\mathcal{C}$ (requiring $A(w) \le B(w)$ $\mathbb{P}_T$-a.s.), and $[A(w), B(w)] = [a(w), b(w)]$ outside $\mathcal{C}$.
+
+\begin{proposition}[Sharp Population Squared-Loss Partial Identification]
+\label{prop:pop_sharp_bounds}
+For each $w \in \mathcal{W}$, define $q_-(w) = \min\{2h(w)(A(w)-c(w)),\, 2h(w)(B(w)-c(w))\}$ and $q_+(w) = \max\{2h(w)(A(w)-c(w)),\, 2h(w)(B(w)-c(w))\}$. Under the support and conditional-mean shift restrictions above, the sharp population identified set for $\Delta = \mathbb{E}_T[D]$ prior to observing target outcomes is $[L_0, U_0] := [\mathbb{E}_T[q_-(W)],\, \mathbb{E}_T[q_+(W)]]$, with exact width
+\begin{equation}
+  \label{eq:pop_width}
+  U_0 - L_0 = 2\,\mathbb{E}_T\Bigl[\bigl|h(W)\bigr|\bigl(B(W) - A(W)\bigr)\Bigr].
+\end{equation}
+In particular, when $\mathcal{C} = \mathcal{W}$ and physical truncation does not bind ($a(W) \le \mu_S(W)-\eta(W)$ and $\mu_S(W)+\eta(W) \le b(W)$), $[L_0, U_0] = [\Delta_{\mathrm{cen}} - H_{\eta},\, \Delta_{\mathrm{cen}} + H_{\eta}]$ where $\Delta_{\mathrm{cen}} = \mathbb{E}_T[2h(W)(\mu_S(W)-c(W))]$ and $H_{\eta} = 2\mathbb{E}_T[|h(W)|\eta(W)]$, so $|\Delta_{\mathrm{cen}}| > H_{\eta}$ is necessary and sufficient for zero-label strict sign certification.
+\end{proposition}
+
+When $0 \in [L_0, U_0]$, unlabeled information cannot certify whether $f$ improves or degrades $b$, and sparse target labels must be acquired. Partition $\mathcal{W}$ into $K$ prespecified measurable strata $H_1,\dots,H_K$ (for example, by predictor disagreement $|h(W)|$ and operating regime) with positive target masses $\pi_j = \mathbb{P}_T(W \in H_j) > 0$, $\sum_{j=1}^K \pi_j = 1$ (treated as known in Theorems~\ref{thm:cost_threshold_upper}--\ref{thm:anytime_supermartingale}; finite-sample estimation uncertainty in $\pi_j$ and $\mu_S$ requires an additional confidence budget as noted in Section~\ref{sec:discussion}). Let $\theta_j = \mathbb{E}_T[D \mid W \in H_j] \in [a_j, b_j]$ denote the stratum mean, where $a_j = \mathbb{E}_T[q_-(W)\mid H_j]$, $b_j = \mathbb{E}_T[q_+(W)\mid H_j]$, midpoint $m_j = (a_j+b_j)/2$, and structural radius $s_j = (b_j-a_j)/2$, so $\Delta = \sum_{j=1}^K \pi_j \theta_j \in [M - H, M + H]$ with $M = \sum_j \pi_j m_j$ and $H = \sum_j \pi_j s_j$. Suppose individual labeled draws in stratum $j$ have known bounded range $D \in [d_j - r_j/2, d_j + r_j/2]$ ($r_j > 0$, noting carefully that individual observation range $r_j$ is distinct from conditional-mean uncertainty $2s_j$) and acquisition cost $c_j > 0$. Write $w_j = \pi_j r_j$ and $z_j = s_j / r_j$.
+
+\begin{definition}[Honest Three-Way Incremental-Risk Certification]
+\label{def:honest_cert}
+Fix a practical risk margin $\gamma > 0$ (assuming $-\gamma, 0, +\gamma \in [M-H, M+H]$ and $\gamma/2 < H$) and error tolerances $\alpha, \beta \in (0, 1/2)$. A sequential or fixed-budget certification policy outputs a three-way decision $d \in \{-1, 0, +1\}$---where $d = +1$ certifies positive incremental gain ($\Delta > 0$), $d = -1$ certifies negative transfer ($\Delta < 0$), and $d = 0$ abstains (``cannot certify'')---and is \emph{$(\alpha,\beta,\gamma)$-honest} over an admissible law class $\mathcal{P}$ if, for every $\mathbb{P} \in \mathcal{P}$:
+\begin{align}
+  \mathbb{P}(d = +1) \le \alpha \quad \text{whenever } \Delta(\mathbb{P}) \le 0, &\qquad
+  \mathbb{P}(d = -1) \le \alpha \quad \text{whenever } \Delta(\mathbb{P}) \ge 0, \label{eq:honest_type1}\\
+  \mathbb{P}(d = +1) \ge 1 - \beta \quad \text{whenever } \Delta(\mathbb{P}) \ge \gamma, &\qquad
+  \mathbb{P}(d = -1) \ge 1 - \beta \quad \text{whenever } \Delta(\mathbb{P}) \le -\gamma, \label{eq:honest_power}
+\end{align}
+with $\mathbb{P}(d \neq 0) \le \alpha$ at $\Delta(\mathbb{P}) = 0$.
+\end{definition}
+
+Definition~\ref{def:honest_cert} enforces three crucial scientific distinctions: (i) $d = 0$ represents \emph{insufficient evidence to certify}, never confirmation that $\Delta = 0$; (ii) unlike separated binary tests of $H_+: \Delta \ge \gamma$ versus $H_-: \Delta \le -\gamma$ (where behavior on $(-\gamma, \gamma)$ is unconstrained),~\eqref{eq:honest_type1} controls false sign certificates uniformly across the entire parameter space including $\Delta = 0$; and (iii) $d = -1$ provides an explicit statistical certificate of harmful negative transfer.
+
+\subsection{Cost-Weighted Structural-Threshold Law, Omission Barrier, and Anytime Certification}
+
+For any nonempty sampled subset of strata $S \subseteq \{1,\dots,K\}$, define the active range mass $A(S) = \sum_{j \in S} w_j$, cost-weighted active mass $A_c(S) = \sum_{j \in S} w_j \sqrt{c_j}$, and omitted-stratum worst-case structural bias $B(S) = \sum_{j \notin S} \pi_j s_j$. Define the cost-weighted structural-threshold function
+\begin{equation}
+  \label{eq:modulus_Fc}
+  F_c(t) := \sum_{j=1}^K w_j \min\bigl(z_j,\, t\sqrt{c_j}\bigr), \qquad t \ge 0.
+\end{equation}
+Because $0 < \gamma/2 < H = \lim_{t\to\infty} F_c(t)$, the scalar equation $F_c(t_c) = \gamma/2$ admits a unique root $t_c > 0$. (Under unit costs $c_j \equiv 1$, we write $F(t_h) = \gamma/2$.)
+
+\begin{theorem}[Cost-Weighted Structural-Threshold Allocation and Fixed-Budget Upper Bound]
+\label{thm:cost_threshold_upper}
+Assume independent representative target label draws within each queried stratum $j \in S$ and valid structural boxes $\theta_j \in [a_j, b_j]$.
+\begin{enumerate}[leftmargin=1.8em,label=(\roman*)]
+  \item For any fixed subset $S$ satisfying $2 B(S) < \gamma$, allocating $n_j = \bigl\lceil C_0(S)\, w_j / (A_c(S)\sqrt{c_j})\bigr\rceil$ labels to $j \in S$ (and $n_j = 0$ for $j \notin S$) with
+  \begin{equation}
+    C_0(S) = \frac{A_c(S)^2 \bigl(\sqrt{\log(2/\alpha)} + \sqrt{\log(1/\beta)}\bigr)^2}{2\bigl(\gamma - 2 B(S)\bigr)^2}
+  \end{equation}
+  yields an $(\alpha,\beta,\gamma)$-honest fixed-look certification rule at total cost at most $C_0(S) + \sum_{j\in S} c_j$.
+  \item Across all subsets $\{S : 2B(S) < \gamma\}$, the continuous cost bound $C_0(S)$ is minimized by the threshold-active stratum set
+  \begin{equation}
+    \label{eq:optimal_subset}
+    S_c = \bigl\{j \in \{1,\dots,K\} : z_j > t_c \sqrt{c_j}\bigr\}, \qquad \text{where } F_c(t_c) = \frac{\gamma}{2},
+  \end{equation}
+  achieving $\min_{S: 2B(S)<\gamma} C_0(S) = \bigl(\sqrt{\log(2/\alpha)} + \sqrt{\log(1/\beta)}\bigr)^2 / (8 t_c^2)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Matching Supervision-Cost Lower Bound and Exact Fixed-Subset Omission Obstruction]
+\label{thm:lower_and_obstruction}
+Suppose the admissible law class $\mathcal{P}$ contains endpoint-supported distributions on $\{d_j - r_j/2, d_j + r_j/2\}$ whose Bernoulli parameters $\frac{1}{2} + (\theta_j - d_j)/r_j$ lie in $[\epsilon, 1-\epsilon]$ ($0 < \epsilon \le 1/2$) for all $\theta_j \in [a_j, b_j]$.
+\begin{enumerate}[leftmargin=1.8em,label=(\roman*)]
+  \item \emph{(Exact fixed-subset obstruction.)} If a policy queries only strata in a fixed subset $S$ with $2 B(S) \ge \gamma$, no sample size can make the policy $(\alpha,\beta,\gamma)$-honest over $\mathcal{P}$ when $1-\beta > \alpha$: there exist admissible laws $\mathbb{P}^0, \mathbb{P}^+ \in \mathcal{P}$ with $\Delta(\mathbb{P}^0) = 0$ and $\Delta(\mathbb{P}^+) = \gamma$ that induce identical observation distributions on $S$. Thus $2 B(S) < \gamma$ is both necessary and sufficient for uniform fixed-subset honest certifiability.
+  \item \emph{(Sequential cost lower bound.)} Every adaptive sequential policy (permitted to query all strata $1,\dots,K$) that is $(\alpha,\beta,\gamma)$-honest over $\mathcal{P}$ satisfies
+  \begin{equation}
+    \label{eq:kl_cost_lower}
+    \sup_{\mathbb{P} \in \mathcal{P}} \mathbb{E}_{\mathbb{P}}\left[\sum_{j=1}^K c_j N_j(\tau)\right]
+    \ge \frac{\epsilon(1-\epsilon)\max\{\mathrm{kl}(1-\beta,\alpha),\, \mathrm{kl}(\alpha,1-\beta)\}}{4 t_c^2},
+  \end{equation}
+  matching Theorem~\ref{thm:cost_threshold_upper}(ii) in order $\Theta_\epsilon\bigl((\log(1/\alpha)+\log(1/\beta))/t_c^2\bigr)$ up to integer-rounding overhead $\sum_{j\in S_c} c_j$.
+\end{enumerate}
+\end{theorem}
+
+Notice the operational difference between separated binary testing and honest three-way certification illustrated in Figure~\ref{fig:threshold_geometry}(b): in a separated centered binary test of $\Delta \ge \gamma$ versus $\Delta \le -\gamma$ (Stage~2 of the repository), the threshold equation is $F(t^\star) = \gamma$, permitting omitted bias up to $B(S) < \gamma$; for honest three-way certification protecting against false certificates at $\Delta = 0$, the threshold tightens to $F_c(t_c) = \gamma/2$ because omitted strata can shift in opposite directions under $\Delta = 0$ and $\Delta = \gamma$, consuming $2B(S)$ of the margin. Furthermore, as noted in Section~\ref{sec:related}, $F_c(t) = \max\{\sum_j w_j v_j : 0 \le v_j \le z_j,\, v_j \le t\sqrt{c_j}\}$ is precisely a weighted-box modulus \citep{Donoho1994OptimalRecovery}, providing a clean geometric explanation for why strata with small disagreement-to-cost uncertainty $z_j/\sqrt{c_j} \le t_c$ should be left unqueried provided their structural bounds are valid.
+
+To allow early stopping when the true risk gain or negative-transfer degradation is large while retaining finite worst-case sample budgets, Theorem~\ref{thm:anytime_supermartingale} equips the active subset $S_h$ (under unit costs $c_j \equiv 1$, $t_h = t_c$) with two-sided capped Hoeffding supermartingales:
+
+\begin{theorem}[Capped Anytime-Valid Hoeffding Supermartingale Certification]
+\label{thm:anytime_supermartingale}
+Under the assumptions of Theorem~\ref{thm:cost_threshold_upper} with $c_j \equiv 1$, let $S_h = \{j : z_j > t_h\}$ where $F(t_h) = \gamma/2$, $A = A(S_h)$, and $B = B(S_h) < \gamma/2$. At each step $i \ge 1$, sample stratum $J_i \in S_h$ independently with probability $q_j = w_j / A$, observe $D_i \sim \mathbb{P}_T(D \mid H_{J_i})$, and form $G_i = \sum_{j \notin S_h} \pi_j m_j + \sum_{j \in S_h} \pi_j d_j + A(D_i - d_{J_i})/r_{J_i}$. Set $\delta = \min(\alpha/2, \beta/2)$,
+\begin{equation}
+  N_{\max} = \left\lceil \frac{\bigl(\sqrt{\log(1/\delta)} + \sqrt{\log(1/(\beta - \delta))}\bigr)^2}{8 t_h^2} \right\rceil, \qquad
+  \lambda = \sqrt{\frac{8\log(1/\delta)}{N_{\max}}},
+\end{equation}
+and define the two nonnegative processes
+\begin{equation}
+  \label{eq:supermartingales}
+  E_n^+ = \exp\left(\lambda \sum_{i=1}^n \frac{G_i - B}{A} - \frac{n\lambda^2}{8}\right), \qquad
+  E_n^- = \exp\left(\lambda \sum_{i=1}^n \frac{-G_i - B}{A} - \frac{n\lambda^2}{8}\right).
+\end{equation}
+Stop at $\tau = \inf\{n \in \{1,\dots,N_{\max}\} : \max(E_n^+, E_n^-) \ge 1/\delta\} \wedge N_{\max}$, outputting $d = +1$ if $E_\tau^+ \ge 1/\delta$, $d = -1$ if $E_\tau^- \ge 1/\delta$, and $d = 0$ otherwise. Then $E_n^+$ and $E_n^-$ cannot cross $1/\delta$ simultaneously, false-sign control~\eqref{eq:honest_type1} holds uniformly across all stopping times (including before $N_{\max}$), and finite-cap power~\eqref{eq:honest_power} holds at level $1 - \beta$.
+\end{theorem}
+
+\subsection{Cluster-Unit Repair Under Within-Heat Dependence and Misspecification Sensitivity}
+
+Theorems~\ref{thm:cost_threshold_upper}--\ref{thm:anytime_supermartingale} require independent representative draws from $\mathbb{P}_T(\cdot \mid H_j)$ and valid structural envelopes $[a_j, b_j]$. Both conditions are vulnerable in industrial batch operation: consecutive $0.5\,\mathrm{s}$ frames within a converter blow exhibit $r_1 \ge 0.994$, and unverified shift bounds $\eta(w)$ may be violated in omitted strata. Proposition~\ref{prop:cluster_repair} formalizes the cluster-level repair and misspecification sensitivity bound:
+
+\begin{proposition}[Whole-Heat Cluster Aggregation and Structural-Violation Sensitivity]
+\label{prop:cluster_repair}
+\begin{enumerate}[leftmargin=1.8em,label=(\roman*)]
+  \item \emph{(Heat-level cluster unit.)} Suppose distinct heats $h = 1, 2, \dots$ are drawn independently from a target heat population, each generating an arbitrarily autocorrelated within-heat sequence $\{D_{h,t}\}_{t=1}^{T_h} \subset [-M, M]^{T_h}$. Then the heat-average contrast $G_h := \frac{1}{T_h}\sum_{t=1}^{T_h} D_{h,t} \in [-M, M]$ is independent across heats $h$; applying Theorems~\ref{thm:cost_threshold_upper}--\ref{thm:anytime_supermartingale} to heat-level draws $\{G_h\}$ (stratified by pre-verification heat covariates) preserves exact nonasymptotic false-certificate control $\le \alpha$ for the equal-heat estimand $\Delta_{\mathrm{heat}} = \mathbb{E}_T[G_h]$.
+  \item \emph{(Structural misspecification bias.)} If $\mu_T(w)$ violates $[A(w), B(w)]$ by pointwise distance $e(w) = \mathrm{dist}(\mu_T(w), [A(w), B(w)])$, the population identified interval shifts by at most $2\mathbb{E}_T[|h(W)|\,e(W)]$. Without an independently calibrated upper bound on this violation term or positive sampling propensity across all positive-mass regions, fixed-subset procedures omitting strata $S^c$ have no unconditional false-certificate guarantee.
+\end{enumerate}
+\end{proposition}
+
+% ==========================================================================
+\section{Experimental and Falsification Design}
+\label{sec:design}
+% ==========================================================================
+
+To maintain strict evidentiary transparency, we separate our empirical and numerical investigations into three distinct tiers with explicit reproducibility provenance. Because the binary archive \texttt{Data.zip} (SHA-256 \path{cb662ce5ea17c247d0733ec8a4245fec37abf82d823a0ddc08597b300d95a727}) is managed via Git LFS in the read-only competition archive and external raw Mendeley/Zenodo binaries are not redistributed in the repository, Tier~I and Tier~II analyses audit and visualize verified fold- and trial-level outputs committed under \path{results/} and \path{experiments/external_validation_round1/results/}, whereas Tier~III executes the self-contained Stage~4 Monte Carlo falsification protocol directly alongside our reproducible plotting pipeline (\path{paper/figures/generate_figures.py}).
+
+\subsection{Tier~I: Historical Ten-Heat BOF Audit, Falsification Suite, and Cross-Cohort Protocols}
+
+All BOF predictive evaluations enforce the causal publication firewall~\eqref{eq:causal_firewall} on the $t_{\mathrm{det}} \ge 60.0\,\mathrm{s}$ scoring domain ($N_{\mathrm{tot}} = 12{,}449$ points per gas under \texttt{H1}), audited by $140$ automated truncated-prefix re-execution tests (truncating raw $2{,}047$-channel spectra $S_{h,1:k}$ before re-running despiking, band/line integration, sliding differences, and prediction; maximum end-to-end discrepancy $4.974 \times 10^{-14}$). Four structured protocols test \textbf{(A1)--(A3)}:
+\begin{enumerate}[leftmargin=1.8em]
+  \item \textbf{Stage-adjusted lag regressions and half-synthetic SNR benchmarks:} Across six timebases (nine regular $0.5\,\mathrm{s}$ heats, \texttt{H1}, and four \texttt{H2} candidate clocks), apparent oxygen-to-gas lags are estimated in $180\,\mathrm{s}$ windows ($60\,\mathrm{s}$ centered detrending, $2\,\mathrm{s}$ bins) and regressed on within-heat standardized lance flow with heat fixed effects and cluster-$t$ $95\%$ confidence intervals ($H-1$ degrees of freedom), supplemented by $4{,}200$ circular-shift controls, $2{,}400$ empirical-noise delay-injection panels, Welch coherence diagnostics ($0.015$--$0.10\,\mathrm{Hz}$), and a fresh $200$-panel/SNR two-world shift-equivalence simulation (\texttt{verify\_claim1.cjs}, seed \texttt{20261202}).
+  \item \textbf{Falsification of asymmetric residual bases, initial-frame confounders, and single-heat leverage:} In the legacy competition code (\texttt{model\_core.py}, line~52), multimodal ridge fusion was permitted to use the two-component functional PCA initial-spectrum prior (\texttt{fpcr}) as its residual base on $\mathrm{CO}$ but hard-coded to exclude \texttt{fpcr} on $\mathrm{CO}_2$. Experiment~1 constructs a symmetric candidate pool (\texttt{fusion\_sym}) unlocking \texttt{base $\in$ \{median, sim, fpcr\}} identically for both gases across Setting~A ($d_g \approx 13$--$14\,\mathrm{s}$), fixed $d = 20\,\mathrm{s}$, and $d = 30\,\mathrm{s}$, under open-loop ($0\,\mathrm{s}$), $5\,\mathrm{s}$, and $15\,\mathrm{s}$ causal feedback. Experiment~2 decomposes the initial-frame feature vector \texttt{pref} (discovering that initial spline flow \texttt{q[0]} was identically zero across all ten heats) and runs $200$ fixed-point-free derangement permutations (seed \texttt{20261202}), plus an exact $4!\times 6! = 17{,}280$ cohort-stratified permutation test across all five clocks. Experiment~3 strips anomalous fifth heat \texttt{6C02057} and high-saturation heat \texttt{6C02058} entirely from outer/inner loops, lag calibration, fPCA basis extraction, and standardization, evaluating $10{,}000$ heat-level paired bootstrap replicates and exact two-sided Wilcoxon signed-rank tests. Experiment~4A replaces $32$ equal-width spectral bins with $7$ metallurgical narrow atomic/band windows (Na~D $586$--$592\,\mathrm{nm}$, K doublet $763$--$773\,\mathrm{nm}$, Fe/Ca/Mn bands, O~I triplet $775$--$780\,\mathrm{nm}$, dual-color log ratio, and $65{,}535$ saturation fraction).
+  \item \textbf{Matched cross-cohort transfer and robust/adaptive negative verdicts:} To isolate cross-cohort transfer from sample-size reduction, \texttt{6B}$\to$\texttt{6C} (training on all $4$ \texttt{6B} heats, testing on the $6$ \texttt{6C} heats) is compared against all $\binom{6}{4} = 15$ matched four-heat within-cohort \texttt{6C}$\to$\texttt{6C} subsets (and $5$ regular-only \texttt{6C} subsets) on identical target heats across Setting~A and $d \in \{10, 20, 30, 45\}\,\mathrm{s}$, five clocks, and three process-coordinate controls (elapsed wall-clock time, raw cumulative oxygen dose, and spline oxygen dose). Two candidate remedies are audited under nested source-only selection: block-norm distributionally robust optimization / second-order cone programming (V3.1, $3{,}640$ score rows) and recursive least-squares / coupled Ornstein--Uhlenbeck residual filtering (V3.2, $1{,}100$ score rows).
+  \item \textbf{Fixed-trace sparse-label certification, randomized PPS audits, and delayed expert weighting:} Fixing frozen $d = 30\,\mathrm{s}$ open-loop oxygen-baseline and fusion experts under conditional range $[L, U] = [0, 100]$, we evaluate sharp box intervals~\eqref{eq:fixed_trace_bounds} under $5\,\mathrm{s}$ causal max-$|h_i|$ block queries ($\approx 11.70\%$ of detector rows), compute exact hindsight-oracle minimum label fractions $k^\star / N$ per heat, run $1{,}000$ randomized uniform and PPS block-audit schedules per heat (plus $10\,\mathrm{s}$ and $20\,\mathrm{s}$ within-heat SRSWOR Gaussian intervals), and compare eight online delayed adaptation rules ($2{,}464$ scores, $180$ prefix checks with zero discrepancy) including discounted delayed least squares, Hedge, and exact ledger-capped blending ($0\%$, $5\%$, $20\%$ source-MSE budgets).
+\end{enumerate}
+
+\subsection{Tier~II: External Non-BOF Methodological Stress Benchmarks}
+
+Because no second independent BOF campaign is currently available, two public non-BOF datasets (seed \texttt{20261203}) are used strictly to test methodological failure modes and partial-identification interval mechanics:
+\begin{enumerate}[leftmargin=1.8em]
+  \item \textbf{Mendeley industrial-hall multi-sensor delay-injection test \citep{Pascal2024MendeleyFire}:} $248{,}502$ rows across $9$ sensor nodes ($10\,\mathrm{s}$ median sampling; SHA-256 \texttt{b431b611...90f9475c17134839}; note that the supplied CSV contains $23$ columns without the documented UV channel, so only $\mathrm{CO}$ and $\mathrm{CO}_2$ traces are analyzed). Known artificial delays ($10, 30, 60, 90\,\mathrm{s}$) are injected into $600$-point contiguous segments alongside AR(1) noise ($0.3$ or $0.6$ SD) and a shared slow common-mode component ($0, 1, 5, 10\times$ source SD), yielding $9{,}088$ trials comparing raw CCF, linear-detrended CCF, first-difference CCF, and AR(1)-prewhitened CCF.
+  \item \textbf{Zenodo flame-chemiluminescence acquisition-shift and sparse-label test \citep{Mueller2025FlameChemiluminescencePaper,Mueller2025FlameChemiluminescenceData}:} Two sets (\texttt{SET1} and \texttt{SET2}, SHA-256 \texttt{925aa32c...733463918c5828ca}) each comprising $3{,}030$ spectra ($1{,}024$ channels, $282.375$--$551.368\,\mathrm{nm}$) across $303$ identical operating conditions ($10$ replicates/condition) acquired under shifted gas-exit velocity and background illumination, predicting $\mathrm{CH}_4$ blend ($[0, 100]$), $\mathrm{CO}_2$/inert content ($[0, 10]$), and equivalence ratio $\phi$ ($[0.77, 1.25]$). Partial least-squares (PLS) complexity and standard normal variate (SNV) normalization are selected solely via five-fold condition-grouped CV on \texttt{SET1}, then frozen to evaluate transfer and sparse-label box intervals ($5\%$--$50\%$ budgets) on the $303$ \texttt{SET2} condition means.
+\end{enumerate}
+
+\subsection{Tier~III: Synthetic Monte Carlo Stress Test of Sequential Honest Certification}
+
+To verify Theorem~\ref{thm:anytime_supermartingale} and test its vulnerability when frame-level serial dependence or invalid shift boxes violate maintained assumptions, we evaluate the three-stratum benchmark $\pi = (0.1, 0.2, 0.7)$, $r = (1, 1, 1)$, $d = m = (0, 0, 0)$, $z = (0.20, 0.01, 0.005)$, $\gamma = 0.015$, and $\alpha = \beta = 0.05$ ($H = 0.0255$, $t_h = 0.020$, $S_h = \{1\}$, $A = 0.10$, $B = 0.0055$, cap $N_{\max} = 4{,}612$). Alongside the $3{,}000$-trajectory Stage~3 i.i.d.\ verification across boundary-null and $\pm\gamma$ margin worlds, the Stage~4 stress protocol (\texttt{scripts/stage4\_falsification.py}, seed \texttt{20261206}, $10{,}000$ trajectories per cell) injects within-block repetition ($L \in \{10, 50\}$, mimicking strong within-heat persistence while preserving marginal means), omitted-stratum box misspecification ($\theta_2 = -0.10$, true $\Delta = -0.0105$ while $H_1$ matches $p_1 = 0.595$), and whole-cluster unit aggregation (Proposition~\ref{prop:cluster_repair}).
+
+% ==========================================================================
+\section{Results and Falsification Analysis}
+\label{sec:results}
+% ==========================================================================
+
+\subsection{Delay Non-Identifiability and Common-Mode Cross-Correlation Bias}
+
+Figure~\ref{fig:delay_nonid} integrates our analytical, archival BOF, and external stress-test evidence on \textbf{(A1)}. In the two-world synthetic benchmark (Figure~\ref{fig:delay_nonid}a), Worlds~1 and~2 share total effective delay $41\,\mathrm{s}$ ($40\,\mathrm{s}$ pure reaction-plus-transport sum plus a $1\,\mathrm{s}$ three-tap mixing kernel centroid) but split reaction versus pure transport delay as $(32, 8)\,\mathrm{s}$ versus $(12, 28)\,\mathrm{s}$, inducing identical observed distributions (\texttt{max\_observed\_difference = 0}). As SNR increases from $0.15$ to noiseless, empirical CCF converges to the effective alignment lag ($41.0\,\mathrm{s}$, effective MAE $\to 0\,\mathrm{s}$), yet pure transport-delay MAE remains permanently locked at $33.0\,\mathrm{s}$ and $13.0\,\mathrm{s}$---both bounded below by Proposition~\ref{prop:delay_nonid}'s minimax floor $|\tau_1 - \tau_2|/2 = 10\,\mathrm{s}$.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/fig1_delay_nonidentifiability.pdf}
+  \caption{Physical delay non-identifiability and common-mode cross-correlation bias. \textbf{(a)} Executed two-world shift-equivalence check ($n=200$ panels/SNR, seed \texttt{20261202}): empirical CCF converges to total effective lag ($41\,\mathrm{s}$) while pure transport-delay errors remain bounded below by $|\tau_1-\tau_2|/2 = 10\,\mathrm{s}$. \textbf{(b)} Historical ten-heat BOF stage-adjusted regressions of apparent lag ($120\,\mathrm{s}$ windows) on within-heat standardized lance oxygen flow ($H=9$--$10$ heat clusters; cluster-$t$ $95\%$ CIs): all $12$ intervals across six timebases span zero. \textbf{(c)} External non-BOF Mendeley known-delay injection stress test ($9{,}088$ trials across $9$ sensor nodes; $568$ trials/cell): shared slow trends degrade raw and linear-detrended CCF within-$\pm 10\,\mathrm{s}$ accuracy to $53.5\%$--$53.7\%$ despite $0.9968$ mean peak correlation, whereas first-difference and AR(1)-prewhitened CCF retain $99.8\%$ and $99.6\%$ recovery.}
+  \label{fig:delay_nonid}
+\end{figure}
+
+On the ten BOF heats, apparent detrended oxygen-to-gas lags lie around $28$--$51\,\mathrm{s}$ for $\mathrm{CO}$ and $37$--$73\,\mathrm{s}$ for $\mathrm{CO}_2$ across oxygen-flow tertiles, failing to decrease monotonically with higher lance flow; stage-adjusted within-heat regressions across all six clock models yield $12/12$ cluster-$t$ $95\%$ confidence intervals spanning zero (Figure~\ref{fig:delay_nonid}b; e.g., \texttt{H1} $\mathrm{CO}_2$: $\hat{\beta} = +2.52\,\mathrm{s/SD}$, $95\%$ CI $[-2.08, +7.13]$; $\mathrm{CO}$: $\hat{\beta} = -0.01\,\mathrm{s/SD}$, $95\%$ CI $[-4.19, +4.17]$), and only $2/20$ heat--gas pairs meet the Welch coherence threshold $\ge 0.5$ in $0.015$--$0.10\,\mathrm{Hz}$. In the external Mendeley delay-injection benchmark (Figure~\ref{fig:delay_nonid}c; Table~\ref{tab:external_stress}), adding a shared slow trend of $10$ source SD causes raw CCF within-$\pm 10\,\mathrm{s}$ recovery to drop from $100.0\%$ to $53.5\%$ ($\mathrm{MAE} = 30.32\,\mathrm{s}$) even as mean peak correlation climbs from $0.9055$ to $0.9968$, whereas first-differencing ($99.8\%$, $\mathrm{MAE} = 0.04\,\mathrm{s}$) and AR(1) prewhitening ($99.6\%$, $\mathrm{MAE} = 0.26\,\mathrm{s}$) eliminate the common-mode bias. Together, these diagnostics confirm that high CCF peaks do not validate physical transport delay and motivate fixed-horizon causal evaluation.
+
+\subsection{Falsification of In-Domain Baseline Artifacts and Cross-Cohort Negative Transfer}
+
+Table~\ref{tab:falsification_transfer} and Figure~\ref{fig:bof_falsification} report the core empirical findings of our BOF falsification suite. First, Experiment~1 decisively \emph{falsifies} the competition claim that the minimal initial-frame spectral prior (\texttt{prior\_fpcr}) dominates full-process spectral fusion on $\mathrm{CO}_2$ in mixed ten-heat nested LOHO. Once the asymmetric hard-coded exclusion of the \texttt{fpcr} base on $\mathrm{CO}_2$ is removed (\texttt{fusion\_sym}, even without expanding the original hyperparameter grid), symmetric full-process fusion outperforms \texttt{prior\_fpcr} in $8$ of $9$ $\mathrm{CO}_2$ horizon--feedback cells (Figure~\ref{fig:bof_falsification}b; Setting~A open-loop macro $R^2$: $0.7101$ vs.\ $0.6973$, $\mathrm{RMSE}$ $2.0366$ vs.\ $2.0939$; $5\,\mathrm{s}$ feedback: $0.9323$ vs.\ $0.9313$), and nested inner CV selects \texttt{prior\_fpcr} on $0/10$ folds ($0\%$, down from $100\%$) while selecting \texttt{fusion\_fpcr} on $9/10$ open-loop and $10/10$ feedback folds.
+
+\input{../tables/tab3_falsification_and_transfer.tex}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/fig2_bof_cohort_shift_and_falsification.pdf}
+  \caption{BOF cohort metrological shift, symmetric-base falsification, and matched cross-cohort negative transfer. \textbf{(a)} Per-heat first-frame mean log-intensity versus $\log_{10}(1 + \text{clipped cells at } 65{,}535)$, showing complete separation between unclipped \texttt{6B} heats ($4$ heats) and strongly saturated \texttt{6C} heats ($6$ heats; \texttt{6C02057*} has $775$ rows with unresolved frame-drop timestamps). \textbf{(b)} Mixed $10$-heat nested-LOHO $\mathrm{CO}_2$ macro $R^2$: removing the legacy asymmetric base restriction causes symmetric fusion (\texttt{fusion\_sym}) to overtake \texttt{prior\_fpcr} ($0/10$ inner-CV selections for \texttt{prior\_fpcr}). \textbf{(c)} Target-heat $\mathrm{CO}_2$ open-loop $R^2$ (Setting~A, \texttt{H1}) for each \texttt{6C} heat under cross-cohort $6\mathrm{B}\to 6\mathrm{C}$ transfer (macro $R^2 = -0.9720$) versus matched $4$-heat within-cohort $6\mathrm{C}\to 6\mathrm{C}$ training ($+0.4469$), compared against zero-spectrum oxygen-dose ($+0.4262$) and elapsed-time ($+0.2395$) mean curves.}
+  \label{fig:bof_falsification}
+\end{figure}
+
+Second, Experiments~2 and~3 clarify both why the initial-frame spectrum appeared informative in mixed LOHO and why single-heat leverage distorted earlier comparisons. Code-level inspection confirmed that initial spline flow $\hat{q}_h(0)$ was identically zero across all ten heats, making \texttt{prior\_fpcr} mathematically identical to a pure six-dimensional first-frame spectral adjustment ($|\Delta R^2| \le 2.22 \times 10^{-16}$). Under $200$ derangement permutations ($p = 0.0149$ at Setting~A, $p = 0.0100$ at $d=30\,\mathrm{s}$) and exact $17{,}280$-permutation cohort-stratified tests ($p = 167/17{,}280 = 0.00966$ on \texttt{H1}; $0.00961$--$0.01094$ across all four \texttt{H2} clocks), initial-frame spectra exhibit statistically genuine within-cohort association beyond cohort labels alone---yet Figure~\ref{fig:bof_falsification}a shows that first-frame intensity also acts as a batch-regime indicator separating \texttt{6B} ($6.41$--$7.19$) from \texttt{6C} ($7.10$--$7.91$). Moreover, stripping anomalous heat \texttt{6C02057} and retraining on the $9$ regular heats reverses even the legacy asymmetric comparison in open loop ($\Delta R^2 = -0.0274$, bootstrap $95\%$ CI $[-0.0805, +0.0137]$), eliminates $5\,\mathrm{s}$ feedback significance (Wilcoxon $p = 0.3008$), and yields a significant open-loop advantage for \texttt{fusion\_sym} ($0.7421$ vs.\ $0.6919$, $95\%$ CI $[-0.1032, -0.0086]$). Replacing $32$ wideband bins with $2{,}047$-channel metallurgical narrow emission lines (Experiment~4A) slightly improves $d=30\,\mathrm{s}$ open-loop $\mathrm{CO}_2$ ($0.6979$ vs.\ $0.6857$) but trails wideband \texttt{fusion\_sym} at Setting~A ($0.6696$ vs.\ $0.7101$), because alkali-metal narrow lines suffer heavy $65{,}535$ right-censoring in \texttt{6C} mid-blow frames.
+
+Third, when evaluation shifts from mixed LOHO to \emph{cross-cohort deployment} (\textbf{A2}), frozen spectral fusion exhibits dramatic negative transfer (Figure~\ref{fig:bof_falsification}c; Table~\ref{tab:falsification_transfer}). Trained on the four unclipped \texttt{6B} heats and deployed open-loop to the six \texttt{6C} heats (whose initial spectral features shift by $2.15$--$2.36\,\sigma$ relative to \texttt{6B}), \texttt{fusion\_sym} collapses to macro $R^2 = -0.9720$ ($\mathrm{RMSE} = 4.9214$) at Setting~A and $-1.4479$ at $d = 30\,\mathrm{s}$ (and $-1.4863$ to $-1.4420$ across all four \texttt{H2} candidate clocks), narrow-line \texttt{fusion\_physics} drops to $-0.5157$, and even first-frame \texttt{prior\_fpcr} degrades to $+0.3472$---all inferior to the zero-spectrum oxygen-dose mean baseline ($+0.4262$ at Setting~A, $+0.4056$ at $30\,\mathrm{s}$). Matched four-heat within-cohort \texttt{6C}$\to$\texttt{6C} training achieves $+0.4469$ (positive macro $R^2$ on all $15/15$ four-heat \texttt{6C} subsets), confirming that the collapse stems from cross-cohort distribution shift rather than four-heat training size. Clock-coordinate controls further show that cumulative oxygen dose substantially outperforms elapsed wall-clock time on \texttt{6B}$\to$\texttt{6C} ($0.4244$ raw oxygen dose and $0.4262$ spline oxygen dose vs.\ $0.2395$ elapsed time), establishing the value of the monotonic oxygen coordinate while falsifying any unique accuracy advantage of cubic B-spline smoothing over raw cumulative oxygen.
+
+Crucially, source-only robust modeling fails to prevent this negative transfer: in independent prototype verification V3.1 ($3{,}640$ score rows), nested source-only LOHO inside \texttt{6B} selected zero robustness radius ($\epsilon = 0$) at every horizon for both spectral-norm and furnace-offset SOCP objectives, yielding $R^2 = -0.3422$ at Setting~A and $-0.4493$ at $30\,\mathrm{s}$ (and even post-hoc exploratory radius sweeps plateaued at $0.4058 < 0.4262$ while failing mixed-LOHO non-inferiority: $0.5804$/$0.6189$ vs.\ $0.7101$). Coupled RLS/Ornstein--Uhlenbeck residual filtering (V3.2) likewise degraded final-$60\,\mathrm{s}$ RMSE across all four horizons and reduced $\mathrm{CO}_2$ interval coverage from $92.57\%$ to $82.93\%$.
+
+\input{../tables/tab4_external_method_stress.tex}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/fig3_external_zenodo_transfer_and_bounds.pdf}
+  \caption{External non-BOF methodological stress test on Zenodo flame-chemiluminescence spectra \citep{Mueller2025FlameChemiluminescencePaper,Mueller2025FlameChemiluminescenceData} ($303$ condition means $\times 10$ technical replicates per set). \textbf{(a)} Acquisition-shift transfer from \texttt{SET1} (five-fold condition-grouped source CV) to \texttt{SET2}: raw $40$-component PLS collapses to $R^2 = -1.144$ on $\mathrm{CO}_2$/inert composition despite $0.834$ source CV, whereas per-spectrum SNV normalization ($20$-component PLS selected solely on \texttt{SET1}) restores $R^2 = +0.768$. \textbf{(b)} Deterministic box-bounded partial-identification intervals $[E_L(S), E_U(S)]$ for $\mathrm{CO}_2$ paired excess MSE (SNV minus Raw PLS; negative certifies SNV superiority) under conditional outcome box $[0, 10]$: top-disagreement queries narrow interval width by $17.9\%$ at $10\%$ labels relative to random schedules, fail to certify sign at $10\%$--$20\%$, cross zero above the $24.8\%$ hindsight-oracle floor, and certify SNV's gain at $50\%$ labels.}
+  \label{fig:zenodo_external}
+\end{figure}
+
+In the external Zenodo flame-chemiluminescence benchmark (Figure~\ref{fig:zenodo_external}a; Table~\ref{tab:external_stress}), raw $40$-component PLS trained on \texttt{SET1} exhibits an analogous cross-condition collapse on \texttt{SET2} for $\mathrm{CO}_2$/inert composition ($R^2$ drops from $0.834$ in grouped \texttt{SET1} CV to $-1.144$ on \texttt{SET2}, despite $0.9959$ median spectral Pearson correlation), whereas per-spectrum SNV normalization selected solely on \texttt{SET1} restores \texttt{SET2} $R^2$ to $+0.768$ ($+0.933$ on $\mathrm{CH}_4$, $+0.914$ on $\phi$). This confirms in a controlled optical setting that subtle acquisition shifts can invert $\mathrm{CO}_2$ spectral regressions into negative transfer, while cautioning against claiming universal failure of normalized optical preprocessing.
+
+\subsection{Fixed-Trace Sparse-Label Identification Floors, Randomized Audits, and Online Ledgers}
+
+Having established that cross-cohort shift can turn positive source gains into severe target losses that source-only model selection fails to detect, we examine how much target-domain outcome verification is needed to certify the sign of paired excess risk (\textbf{A3}).
+
+On the external Zenodo \texttt{SET2} benchmark (Figure~\ref{fig:zenodo_external}b; Table~\ref{tab:external_stress}), deterministic box-bounded intervals (Proposition~\ref{prop:fixed_trace_box}) contain the true full-set excess MSE ($\mathrm{CH}_4$: $-333.58$; $\mathrm{CO}_2$: $-12.68$; $\phi$: $-0.00316$) across $100\%$ of tested schedules. At a $10\%$ label budget ($30/303$ conditions), top-disagreement queries narrow mean interval width relative to $1{,}000$ random schedules by $26.6\%$ ($\mathrm{CH}_4$), $17.9\%$ ($\mathrm{CO}_2$), and $27.8\%$ ($\phi$), yet neither random nor top-disagreement sampling certifies the sign ($0 \in [E_L, E_U]$). Exact hindsight-oracle minimum label fractions are $24.8\%$ ($\mathrm{CO}_2$), $34.3\%$ ($\mathrm{CH}_4$), and $53.5\%$ ($\phi$); accordingly, top-disagreement sampling successfully certifies SNV's superiority at a $50\%$ budget for $\mathrm{CH}_4$ and $\mathrm{CO}_2$ while abstaining on $\phi$.
+
+\input{../tables/tab5_sparse_audit_bof.tex}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/fig4_bof_sparse_audit_and_adaptation.pdf}
+  \caption{Fixed-trace sparse-label partial-identification limits, randomized audit diagnostics, and delayed online expert adaptation on the ten BOF heats ($d=30\,\mathrm{s}$, conditional box $[0,100]$). \textbf{(a)} Per-heat hindsight-oracle minimum label fraction $k^\star/N$ required for a deterministic box-only sign certificate on $6\mathrm{B}\to 6\mathrm{C}$ ($\mathrm{CO}_2$ median $92.68\%$; $\mathrm{CO}$ median $55.92\%$) versus the $11.70\%$ ($1$ query / $5\,\mathrm{s}$) causal budget ($0/6$ heats certified). \textbf{(b)} Empirical coverage of naive within-trace SRSWOR Gaussian $95\%$ confidence intervals ($2$ labels / $10\,\mathrm{s}$ and $4$ labels / $20\,\mathrm{s}$ blocks across $1{,}000$ schedules/heat), exposing severe undercoverage ($83.0\%$ mean, $54.3\%$ worst heat on $\mathrm{CO}_2$ at $10\,\mathrm{s}$); inset notes $66.8\%$ RMSE reduction from PPS block sampling ($0.1951$ vs.\ $0.5880$). \textbf{(c)} Pareto trade-off at $d=30\,\mathrm{s}$ ($5\,\mathrm{s}$ delayed feedback) between $6\mathrm{B}\to 6\mathrm{C}$ and mixed-LOHO $\mathrm{CO}_2$ macro $R^2$: deterministic excess-loss ledgers (\texttt{ledger\_5}, \texttt{ledger\_20}) protect baseline risk under shift by suppressing mean fusion weight below $0.10$, thereby forfeiting mixed-LOHO gains.}
+  \label{fig:bof_sparse_audit}
+\end{figure}
+
+On the six BOF \texttt{6B}$\to$\texttt{6C} target heats at $d = 30\,\mathrm{s}$ open loop, true full-trajectory excess MSE of fusion relative to the oxygen baseline is strictly positive (harmful) on every heat ($4.84$--$50.09$ for $\mathrm{CO}_2$; $191.27$--$454.53$ for $\mathrm{CO}$). Yet under the conditional box $[0, 100]$ alone, $1$ causal max-$|h_i|$ query every $5\,\mathrm{s}$ ($11.70\%$ of detector rows) certifies $0/6$ heats for both gases (Table~\ref{tab:bof_sparse_audit}; Figure~\ref{fig:bof_sparse_audit}a), because worst-case excursions across the remaining $88.30\%$ unqueried timestamps dominate realized excess losses: the exact hindsight-oracle minimum label fraction is $91.75\%$--$97.76\%$ (median $92.68\%$) for $\mathrm{CO}_2$ and $53.31\%$--$62.86\%$ (median $55.92\%$) for $\mathrm{CO}$ ($68.85\%$--$97.20\%$, median $82.98\%$ in mixed LOHO $\mathrm{CO}_2$). As emphasized in Section~\ref{sec:math}, this high oracle floor reflects the extreme pessimism of unconstrained frame-wise box bounds rather than inaccuracy of sparse point estimates: all periodic $5\,\mathrm{s}$ phase point estimates are sign-correct on the \texttt{6B}$\to$\texttt{6C} traces, and randomized disagreement-PPS block auditing (Proposition~\ref{prop:ledger_and_pps}(ii)) reduces finite-population point-estimation RMSE on \texttt{6B}$\to$\texttt{6C} $\mathrm{CO}_2$ by $66.8\%$ relative to uniform block sampling ($0.1951$ vs.\ $0.5880$ across $1{,}000$ schedules/heat). However, exact finite-population Hoeffding box intervals still have mean half-width $99.95$ ($0\%$ sign certificates), whereas attempting to obtain narrow intervals via within-trace simple random sampling without replacement (SRSWOR) normal approximations ($2$ labels per $10\,\mathrm{s}$ or $4$ per $20\,\mathrm{s}$ block) produces invalid undercoverage ($83.0\%$ mean and $54.3\%$ worst-heat coverage at $10\,\mathrm{s}$ on $\mathrm{CO}_2$; $80.5\%$ mean and $39.5\%$ worst-heat on $\mathrm{CO}$; Figure~\ref{fig:bof_sparse_audit}b).
+
+Similarly, when $5\,\mathrm{s}$ delayed labels are used online to adapt convex expert weights $w_k \in [0, 1]$ between the oxygen baseline and spectral fusion (Figure~\ref{fig:bof_sparse_audit}c), no tested method simultaneously beats the \texttt{6B}$\to$\texttt{6C} oxygen baseline ($0.7001$) and stays within $0.01$ of mixed-LOHO fusion ($0.8629$). Discounted delayed least squares ($0.6972$ on \texttt{B}$\to$\texttt{C}, $0.8418$ mixed) and Hedge ($0.6985$, $0.8453$) incur transient lag before down-weighting degraded spectra, whereas the deterministic worst-case excess-loss ledger (Proposition~\ref{prop:ledger_and_pps}(i), zero budget violations across all $180$ prefix checks) caps mean fusion weight at $0.0377$--$0.0486$ (\texttt{ledger\_5}), preserving \texttt{6B}$\to$\texttt{6C} baseline performance ($0.7000$) only by virtually shutting off spectral fusion in mixed LOHO ($0.8348$).
+
+\subsection{Population Structural-Threshold Allocation and Sequential Dependence Falsification}
+
+Figures~\ref{fig:threshold_geometry} and~\ref{fig:sequential_falsification} and Table~\ref{tab:sequential_stress} illustrate how stratified conditional-mean shift bounds (Regime~II) overcome box-only vacuity---and why batch-cluster sampling is non-negotiable for statistical validity. Figure~\ref{fig:threshold_geometry}(a) displays the sharp population interval $[L_0(\eta), U_0(\eta)]$ of Proposition~\ref{prop:pop_sharp_bounds}: when the conditional-mean shift bound satisfies $\eta < |\mu_S - c| = 0.15$, $L_0(\eta) > 0$ certifies positive incremental gain with zero target labels; once $\eta \ge 0.15$, $[L_0, U_0]$ straddles zero and sparse target verification is required. On the three-stratum benchmark $\pi = (0.1, 0.2, 0.7)$, $z = (0.20, 0.01, 0.005)$, $\gamma = 0.015$ (Figure~\ref{fig:threshold_geometry}b), solving the honest three-way threshold $F(t_h) = \gamma/2 = 0.0075$ yields $t_h = 0.020$ and active set $S_h = \{1\}$: because strata~2 and~3 have small disagreement-adjusted structural uncertainty ($B(S_h) = 0.0055 < \gamma/2$), Theorem~\ref{thm:cost_threshold_upper} safely omits $90\%$ of the covariate population from labeling, cutting the fixed-look Hoeffding budget from $6{,}658$ (under uninformative $z_j = 0.25$ across all strata) to $N_H = 4{,}167$ ($N_{\max} = 4{,}612$ for the anytime-valid test).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/fig5_structural_threshold_and_geometry.pdf}
+  \caption{Theoretical partial-identification geometry and cost-weighted structural-threshold supervision law (analytical visualizations of Proposition~\ref{prop:pop_sharp_bounds} and Theorems~\ref{thm:cost_threshold_upper}--\ref{thm:lower_and_obstruction}). \textbf{(a)} Sharp population squared-loss interval $[L_0(\eta), U_0(\eta)]$ versus conditional-mean shift envelope $\eta$ ($b=0.30, f=0.70, \mu_S=0.65$, outcome range $[0,1]$), showing the transition at $\eta^\star = |\mu_S - c| = 0.15$ from zero-label positive certification to unlabeled ambiguity requiring target labels. \textbf{(b)} Piecewise-linear weighted-box modulus $F_c(t) = \sum_{j=1}^K w_j \min(z_j, t\sqrt{c_j})$ on the $K=3$ benchmark ($\pi=(0.1,0.2,0.7)$, $z=(0.20,0.01,0.005)$, $\gamma=0.015$), comparing the separated binary threshold $F(t^\star)=\gamma$ ($t^\star=0.095$), the honest three-way threshold $F(t_h)=\gamma/2$ ($t_h=0.020$, sampling only stratum $S_h=\{1\}$ since $2B(S_h)=0.011<\gamma$), and unequal-cost tilting $c=(4,1,1)$ ($t_c=0.010$).}
+  \label{fig:threshold_geometry}
+\end{figure}
+
+\input{../tables/tab6_stage3_stage4_sequential.tex}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/fig6_sequential_dependence_falsification.pdf}
+  \caption{Synthetic Monte Carlo stress test and falsification of sequential three-way risk certification under temporal block dependence and structural misspecification (\texttt{scripts/stage4\_falsification.py}, seed \texttt{20261206}, $10{,}000$ trajectories/cell, $\alpha=\beta=0.05$, $N_{\max}=4{,}612$). \textbf{(a)} Decision proportions (Abstain $d=0$, Certify Gain $d=+1$, Certify Harm $d=-1$) and empirical false-certification rates: i.i.d.\ sampling maintains $1.33\% \le 5\%$ null error, whereas within-block persistence inflates false certificates to $53.76\%$ ($L=10$) and $93.62\%$ ($L=50$), and misspecified omitted-stratum bounds ($\Delta_{\mathrm{true}}=-0.0105$) cause $99.89\%$ wrong positive certificates; aggregating to independent cluster/heat units restores $1.42\%$ error control. \textbf{(b)} Representative positive log-supermartingale trajectories $\log E_n^+$ illustrating early stopping under a valid i.i.d.\ positive alternative ($n=681$), valid i.i.d.\ null abstention at cap, and spurious boundary crossing ($n=221$) under $L=50$ block correlation.}
+  \label{fig:sequential_falsification}
+\end{figure}
+
+Under valid i.i.d.\ sampling and valid structural envelopes (Table~\ref{tab:sequential_stress}, Stage~3 suite), the capped supermartingale rule (Theorem~\ref{thm:anytime_supermartingale}) controls false certificates at $1.90\% \le 5\%$ on the adversarial boundary null ($\Delta = 0$, $p_1 = 0.555$) and $0.00\%$ on the centered null, while certifying positive and negative margins ($\Delta = \pm 0.015$) with $99.93\%$ and $99.90\%$ empirical power at mean stopping budgets of $1{,}542.5$ and $1{,}532.4$ draws ($66.6\%$ early-stopping savings relative to $N_{\max} = 4{,}612$).
+
+However, the $50{,}000$-trajectory Stage~4 falsification suite (Table~\ref{tab:sequential_stress}; Figure~\ref{fig:sequential_falsification}) exposes two decisive failure modes if these sequential bounds are misapplied to raw BOF frame streams:
+\begin{enumerate}[leftmargin=1.8em]
+  \item \emph{Catastrophic false-certification inflation under within-heat correlation:} Repeating observations across blocks of length $L = 10$ and $L = 50$---still far milder persistence than $1{,}400$-row BOF heats with lag-one correlation $r_1 \ge 0.994$---inflates the empirical null false-certification rate from $1.33\%$ (i.i.d.) to $53.76\%$ ($L=10$, mean stop $2{,}844.7$) and $93.62\%$ ($L=50$, mean stop $803.9$; Figure~\ref{fig:sequential_falsification}b). Aggregating trajectories to independent cluster/heat means $G_h$ (Proposition~\ref{prop:cluster_repair}(i)) restores empirical false certification to $1.42\% \le 5\%$, but requires counting \emph{independent heats} rather than $0.5\,\mathrm{s}$ frames against $N_{\max}$.
+  \item \emph{Vulnerability to unverified structural shift boxes:} When omitted stratum~$H_2$ experiences an unmodeled negative shift ($\theta_2 = -0.10$ outside its nominal box $[-0.01, +0.01]$ so true $\Delta = -0.0105 < 0$, while sampled stratum~$H_1$ retains $p_1 = 0.595$), the $S_h$-only procedure outputs a wrong positive certificate ($d = +1$) in $9{,}989 / 10{,}000$ runs ($99.89\%$). Omitting low-disagreement strata is therefore safe only when their shift envelopes rest on hard physical bounds or are actively audited.
+\end{enumerate}
+
+% ==========================================================================
+\section{Discussion, Metrological Limitations, and Pre-Submission Gates}
+\label{sec:discussion}
+% ==========================================================================
+
+\subsection{Separating Predictive-Risk Certification from Process-Safety Guarantees}
+
+A foundational principle of this work is that a statistical certificate on $\Delta = \mathbb{E}_T[(Y - b(X))^2 - (Y - f(X,S))^2]$ evaluates \emph{paired forecast accuracy in recorded analyzer channel units} at horizon $d$; it is \textbf{not} a certificate of metallurgical process safety, lance-control stability, or lance/hood hardware durability. In particular, uncalibrated analyzer columns ($\mathrm{CO}$ and $\mathrm{CO}_2$ header concentration vs.\ prompt volumetric-flow discrepancy), unresolved missing-frame wall-clock timestamps in heat \texttt{6C02057}, and retrospective $5\,\mathrm{s}$ subsampling of continuous $2\,\mathrm{Hz}$ records prohibit claiming verified mass-emission totals or physical analyzer probe lifetime extension without plant flowmeter sheets and intermittent-suction hardware trials. Similarly, because \texttt{6B} and \texttt{6C} cohorts differ simultaneously in wavelength grid ($340.535$--$1{,}027.963\,\mathrm{nm}$ vs.\ $339.390$--$1{,}023.303\,\mathrm{nm}$), 16-bit ADC clipping incidence ($23$ vs.\ $14{,}782$ cells), and undocumented furnace campaign conditions, the observed \texttt{6B}$\to$\texttt{6C} collapse demonstrates \emph{cross-cohort predictor fragility}, not an isolated causal effect of spectrometer replacement.
+
+\subsection{Why Ten Archival Heats Cannot Establish Deployment Readiness}
+
+While whole-heat leave-one-heat-out and matched \texttt{6B}$\to$\texttt{6C} / \texttt{6C}$\to$\texttt{6C} splits eliminate within-heat frame leakage, two fundamental sample-size boundaries remain. First, all preprocessing pipelines, oxygen-dose functional baselines, and diagnostic hypotheses were iteratively developed and audited on the same ten archival heats ($H = 10$); independent code re-execution verifies computational reproducibility ($\le 4.97 \times 10^{-14}$), not out-of-archive statistical generalization. Second, Proposition~\ref{prop:cluster_repair} and Figure~\ref{fig:sequential_falsification} demonstrate that valid sequential population certification must operate on independent heat-level cluster summaries $G_h$. With only $4$ source \texttt{6B} heats and $6$ target \texttt{6C} heats, cluster-level sample sizes are two orders of magnitude smaller than the hundreds to thousands of independent units required when structural uncertainty boxes are wide, and even moderate practical gains require a prospective multi-campaign validation archive of at least $30$--$50$ newly acquired, pre-registered BOF heats (with $3$--$5$ initial heats quarantined if used for wavelength/radiometric calibration).
+
+\subsection{Scope Boundary With Endogenous Structural Audits and Imperfect-Proxy Models}
+
+Because unverified shift bounds in omitted strata can fail (Figure~\ref{fig:sequential_falsification}a), later stages of our broader research programme explored two theoretical extensions: (i) endogenous joint auditing of conditional-mean shift violations alongside paired risk labels (Stages~5--9), and (ii) sequential certification of a binary latent event prevalence $q = \mathbb{P}_T(V=1) < q_0$ using an imperfect binary proxy $G$ calibrated across two bounded-purity anchor cohorts ($\pi_- \in [0,\bar{\pi}_-]$, $\pi_+ \in [\underline{\pi}_+,1]$) under optional paired $(V,G)$ anchor adjudication and bounded channel drift (Stages~19--26). As proved in Appendix~\ref{app:scope_boundary} (Proposition~\ref{prop:unpaired_impossibility}) and audited against the ten BOF workbooks (\path{docs/data/2026-12-06_stage10_bof_measurement_architecture_audit.md}), unpaired marginal streams cannot identify violation-conditioned risk $\mathbb{E}_T[D \mid V=0]$, and the BOF archive lacks both a general structural-failure indicator $V$ (beyond a narrow 16-bit ADC clipping flag $V^{\mathrm{sat}}$ active in $92$ rows across $8$ heats) and a same-scale calibration reference $C$ or bounded-purity anchor cohorts. Furthermore, certifying a binary prevalence threshold $q < q_0$ is not mathematically equivalent to certifying the continuous paired squared-loss contrast $\Delta = \mathbb{E}_T[D]$ without an identified conditional-risk link. We therefore maintain strict estimand separation and reserve the bounded-purity imperfect-proxy information game for a standalone methodological study.
+
+% ==========================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+% ==========================================================================
+
+This research-in-progress manuscript examined when auxiliary converter-mouth optical spectroscopy provides certifiable incremental predictive value over primary cumulative-oxygen records in delayed BOF off-gas soft sensing. Structurally, shift-convolution observational equivalence prevents apparent cross-correlation lag from identifying pure physical duct transport delay without upstream physical anchors, motivating fixed-horizon causal evaluation along cumulative oxygen progression. Empirically, rigorous code- and fold-level falsification on ten archival BOF heats overturned an asymmetric-baseline artifact favoring initial-frame priors in mixed validation, while confirming severe cross-cohort negative transfer ($R^2 = -0.9720$ at Setting~A; $-1.4479$ at $30\,\mathrm{s}$) when frozen spectral fusion crosses uncalibrated wavelength and ADC-saturation regimes---a failure mode left uncorrected by source-selected block-robust regression and over-penalized by worst-case deterministic adaptation ledgers. Mathematically and numerically, our two-regime partial-identification analysis explains why frame-wise box-only bounds require median $92.68\%$ oracle label fractions on fixed $30\,\mathrm{s}$ $\mathrm{CO}_2$ traces, why naive within-trace normal intervals fail nominal coverage ($83.0\%$), and how stratified conditional-mean shift envelopes enable cost-weighted threshold allocation ($F_c(t_c) = \gamma/2$, exact omission barrier $2B(S) < \gamma$) and anytime-valid three-way certification---provided sequential sampling and uncertainty quantification treat whole converter heats, rather than correlated $0.5\,\mathrm{s}$ frames, as the fundamental independent experimental units.
+
+\section*{Declarations and Editorial Disclosures}
+
+\paragraph{Data and Code Availability.}
+All reproducible figure scripts, table generators, analytical and Monte Carlo stress-test scripts, and compact verified fold/trial summaries supporting Manuscript~V0.1 are archived in the \texttt{bof-offgas-soft-sensing} repository (\path{paper/} on branch \texttt{paper-production}, traceable to research commits \texttt{3da38a4} and \texttt{f6f524c}). The ten-heat BOF binary archive (\texttt{Data.zip}, SHA-256 \path{cb662ce5ea17c247d0733ec8a4245fec37abf82d823a0ddc08597b300d95a727}) is referenced by cryptographic hash only and is not redistributed pending formal data-publication permission confirmation. External methodological stress tests use publicly archived datasets on Mendeley Data (\path{10.17632/yghykzm4km.1}; \citealt{Pascal2024MendeleyFire}) and Zenodo (\path{10.5281/zenodo.14733117}; \citealt{Mueller2025FlameChemiluminescenceData}).
+
+\paragraph{Author Contributions, Funding, and Competing Interests.}
+To be completed and signed by all human authors prior to journal submission; no funding grant numbers or institutional approvals are asserted in this working draft.
+
+\paragraph{Declaration of Generative AI and AI-Assisted Technologies in the Writing Process.}
+During the preparation of \emph{Manuscript V0.1 --- Research-in-Progress Edition}, AI-assisted research auditing and academic drafting tools (including Google Antigravity / Gemini) were used to cross-audit branch histories, verify mathematical proofs and bibliographic metadata against repository records, generate reproducible plotting and table scripts from committed experimental outputs, and draft and typeset the English manuscript in \LaTeX\ and editable Word formats. Prior to any formal journal submission, the human authors must verify every equation, numerical value, citation, and scientific limitation against primary records and adapt this disclosure to the target journal's editorial policy.
+
+% ==========================================================================
+\bibliographystyle{abbrvnat}
+\bibliography{../references/references}
+
+% ==========================================================================
+\clearpage
+\appendix
+\input{../math/appendices_proofs.tex}
+
+\end{document}

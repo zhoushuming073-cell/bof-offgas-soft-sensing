@@ -1,0 +1,23 @@
+\begin{table*}[t]
+\centering
+\caption{Fixed-trace sparse-label partial-identification bounds, hindsight-oracle label floors, and randomized block risk-audit diagnostics on the ten BOF heats ($d=30\,\mathrm{s}$ frozen open-loop predictors, conditional outcome box $[0,100]$, $1{,}000$ randomized schedules per heat).}
+\label{tab:bof_sparse_audit}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{p{3.2cm}p{2.2cm}cp{2.6cm}ccp{3.4cm}}
+\toprule
+Certification / audit procedure & Split \& gas & Budget & Error / half-width & Coverage & Certified & Diagnostic interpretation \\
+\midrule
+Deterministic box interval (causal $\max|h_i|$, $5\,\mathrm{s}$) & $6\mathrm{B}\to 6\mathrm{C}$ $\mathrm{CO_2}$ ($6$ heats) & $11.70\%$ & Full width $732.47$ & $100\%$ (exact) & $0/6$ ($0\%$) & Hindsight oracle min: median $92.68\%$ ($91.75$--$97.76\%$) \\
+Deterministic box interval (causal $\max|h_i|$, $5\,\mathrm{s}$) & $6\mathrm{B}\to 6\mathrm{C}$ $\mathrm{CO}$ ($6$ heats) & $11.70\%$ & Full width $3550.44$ & $100\%$ (exact) & $0/6$ ($0\%$) & Hindsight oracle min: median $55.92\%$ ($53.31$--$62.86\%$) \\
+Deterministic box interval (causal $\max|h_i|$, $5\,\mathrm{s}$) & Mixed LOHO $\mathrm{CO_2}$ ($10$ heats) & $11.04\%$ & Full width $166.86$ & $100\%$ (exact) & $0/10$ ($0\%$) & Hindsight oracle min: median $82.98\%$ ($68.85$--$97.20\%$) \\
+\midrule
+Randomized block Hoeffding (Uniform, $5\,\mathrm{s}$) & $6\mathrm{B}\to 6\mathrm{C}$ $\mathrm{CO_2}$ & $134.2$ / heat & RMSE $0.5880$; rad.\ $102.07$ & $100.0\%$ & $0.0\%$ & Design-unbiased point estimate; wide worst-case radius \\
+Randomized block Hoeffding (PPS $\propto|h_i|$, $5\,\mathrm{s}$) & $6\mathrm{B}\to 6\mathrm{C}$ $\mathrm{CO_2}$ & $134.2$ / heat & RMSE $\mathbf{0.1951}$; rad.\ $99.95$ & $100.0\%$ & $0.0\%$ & $66.8\%$ RMSE reduction; box Hoeffding still cannot certify \\
+Within-trace SRSWOR normal CI ($2 / 10\,\mathrm{s}$ blk) & $6\mathrm{B}\to 6\mathrm{C}$ $\mathrm{CO_2}$ & $134.5$ / heat & RMSE $0.2931$; rad.\ $0.495$ & $83.0\%$ (min $54.3\%$) & Invalid* & *Fails nominal $95\%$ coverage under within-heat dependence \\
+Within-trace SRSWOR normal CI ($4 / 20\,\mathrm{s}$ blk) & $6\mathrm{B}\to 6\mathrm{C}$ $\mathrm{CO_2}$ & $135.3$ / heat & RMSE $0.4212$; rad.\ $0.808$ & $90.8\%$ (min $78.3\%$) & Invalid* & *Undercovers nominal $95\%$; motivates heat-level inference \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}

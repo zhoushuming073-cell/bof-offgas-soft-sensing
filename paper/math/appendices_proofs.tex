@@ -1,0 +1,199 @@
+% ==========================================================================
+% Mathematical Appendices (Input by paper/manuscript/main.tex)
+% Unified proofs, counterexamples, and scope-boundary derivations for
+% Manuscript V0.1 — Research-in-Progress Edition.
+% ==========================================================================
+
+\section{Proof of Proposition~\ref{prop:delay_nonid} (Shift-Convolution Non-Identifiability)}
+\label{app:proof_delay}
+
+\begin{proof}[Proof of Proposition~\ref{prop:delay_nonid}]
+Fix a causal, linear time-invariant mixing and analyzer-response kernel $K:[0,\infty)\to[0,\infty)$ satisfying $\int_0^\infty K(u)\,du = 1$. Under the observation model~\eqref{eq:convolution_model}, the noiseless analyzer trajectory induced by a latent upstream gas-generation trajectory $x:\mathbb{R}\to[0,\infty)$ and a pure physical duct transport delay $\tau\ge 0$ is
+\begin{equation}
+  G(t; x, \tau) = \int_0^\infty K(u)\,x(t - \tau - u)\,du, \qquad t \in \mathcal{T}.
+\end{equation}
+Suppose there exists a nonzero shift $c \neq 0$ such that $\tau_c := \tau + c \ge 0$ and the time-shifted latent trajectory $x_c(s) := x(s + c)$ belongs to the admissible physical reaction class $\mathcal{X}_{\mathrm{adm}}(I_{\mathrm{aux}})$ compatible with all observed upstream process and optical channels $I_{\mathrm{aux}}$. Substituting $(x_c, \tau_c)$ yields, for every $t\in\mathcal{T}$,
+\begin{equation}
+  G(t; x_c, \tau_c)
+  = \int_0^\infty K(u)\,x_c(t - (\tau + c) - u)\,du
+  = \int_0^\infty K(u)\,x(t - \tau - c - u + c)\,du
+  = G(t; x, \tau).
+\end{equation}
+Because the additive analyzer noise law $\varepsilon(\cdot)$ does not depend on which of the two observationally equivalent pairs $(x,\tau)$ or $(x_c,\tau_c)$ generated $G$, the joint probability distribution of all observed data $(I_{\mathrm{aux}}, Y_{\mathrm{obs}})$ under $\theta_1 = (x, \tau_1)$ is identical to that under $\theta_2 = (x_c, \tau_2)$ with $\tau_2 = \tau_1 + c$, i.e., $\mathbb{P}_{\theta_1} = \mathbb{P}_{\theta_2}$.
+
+Now let $\widehat{\tau} = \widehat{\tau}(I_{\mathrm{aux}}, Y_{\mathrm{obs}})$ be any measurable estimator of pure physical transport delay. By the triangle inequality, pointwise on the sample space,
+\begin{equation}
+  |\widehat{\tau} - \tau_1| + |\widehat{\tau} - \tau_2| \ge |\tau_1 - \tau_2| = |c|.
+\end{equation}
+Taking expectations under $\mathbb{P}_{\theta_1} = \mathbb{P}_{\theta_2}$ gives
+\begin{equation}
+  \mathbb{E}_{\theta_1}|\widehat{\tau} - \tau_1| + \mathbb{E}_{\theta_2}|\widehat{\tau} - \tau_2| \ge |\tau_1 - \tau_2|,
+\end{equation}
+and therefore
+\begin{equation}
+  \max_{k\in\{1,2\}} \mathbb{E}_{\theta_k}|\widehat{\tau} - \tau_k| \ge \frac{|\tau_1 - \tau_2|}{2},
+\end{equation}
+independently of sample length, sampling frequency, or signal-to-noise ratio.
+
+\emph{Symmetry-breaking conditions.} This equivalence requires both $(x,\tau_1)$ and $(x_c,\tau_2)$ to belong to $\mathcal{X}_{\mathrm{adm}}(I_{\mathrm{aux}})$. If (i) a known deterministic reaction operator $x(t) = \mathcal{F}(q)(t)$ fixes the reaction phase from measured lance oxygen flow $q(t)$ without unmodeled residence shifts, (ii) a sharp physical onset boundary condition $x(t)=0$ for $t<t_0$ with $\inf\{t:x(t)>0\}=t_0$ is known exactly, or (iii) an independently calibrated in-situ converter-mouth gas sensor measures $x(t)$ directly upstream of the hood \citep{Sandloebes2011InSitu}, then $x_c \notin \mathcal{X}_{\mathrm{adm}}(I_{\mathrm{aux}})$ for $c\neq 0$ and the translation symmetry is broken. Uncalibrated mouth optical intensity $S(t)$ does not break the symmetry whenever optical emission co-evolves with the unanchored bath/hood reaction state rather than providing a calibrated concentration anchor for $x(t)$.
+\end{proof}
+
+\section{Proofs for Fixed-Trace Partial Identification, Hindsight-Oracle Floors, and Randomized Block Audits}
+\label{app:proof_fixed_trace}
+
+\begin{proof}[Proof of Proposition~\ref{prop:unlabeled_and_weight}]
+Let $b = b(X)$ and $f = f(W)$ be frozen predictors with pointwise disagreement $h = f - b$. Consider the convex blend $f_w = b + w h = (1-w)b + w f$ for $w \in [0, 1]$. Under squared loss,
+\begin{align}
+  R_T(0) - R_T(w)
+  &= \mathbb{E}_T\bigl[(Y - b)^2 - (Y - b - w h)^2\bigr] \nonumber\\
+  &= \mathbb{E}_T\bigl[2 w (Y - b) h - w^2 h^2\bigr]
+  = 2 A_g w - B_g w^2,
+\end{align}
+where $A_g = \mathbb{E}_T[(Y - b)h]$ and $B_g = \mathbb{E}_T[h^2] \ge 0$. Equivalently, the excess risk relative to the baseline $b$ is $R_T(w) - R_T(0) = B_g w^2 - 2 A_g w$. While the target marginal distribution $\mathbb{P}_T^W$ point-identifies $B_g$, $A_g$ depends linearly on $\mu_T(W) = \mathbb{E}_T[Y \mid W]$.
+
+To verify unlabeled non-identification inside bounded physical support $[L, U] = [0, 100]$, fix $b(X) \equiv 50$ and $h(W) \in \{-10, +10\}$ with $\mathbb{P}(h=10)=\mathbb{P}(h=-10)=1/2$ under both source and target feature laws. Let the source conditional law satisfy $Y = b + h \in \{40, 60\} \subset [0, 100]$, yielding source paired gain $\mathbb{E}_S[D] = \mathbb{E}_S[(Y-b)^2 - (Y-f)^2] = 100 - 0 = +100$. On the target domain, preserve the identical feature marginal $\mathbb{P}_T^W = \mathbb{P}_S^W$: under World $T_+$, let $Y = b + h \in [0, 100]$, giving $\Delta(T_+) = +100$ and $A_g = +100$ ($w^\star = 1$); under World $T_-$, let $Y = b - h \in \{40, 60\} \subset [0, 100]$, giving $(Y-b)^2 = 100$ and $(Y-f)^2 = (-2h)^2 = 400$, so $\Delta(T_-) = -300$ and $A_g = -100$ (where every $w > 0$ strictly worsens baseline risk). Both worlds share the exact source distribution and target covariate law.
+
+Finally, when $A_g$ is known only to lie in a valid interval $[a_L, a_U]$ and $B_g > 0$, the worst-case excess risk over $A_g \in [a_L, a_U]$ for any fixed $w \in [0, 1]$ is
+\begin{equation}
+  \sup_{A_g \in [a_L, a_U]} \bigl(B_g w^2 - 2 A_g w\bigr) = B_g w^2 - 2 a_L w,
+\end{equation}
+because $-2 w \le 0$. This strictly convex quadratic on $[0, 1]$ is uniquely minimized at $w^\star = \mathrm{clip}(a_L / B_g, 0, 1)$, which is strictly positive if and only if $a_L > 0$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:fixed_trace_box}]
+Fix a realized finite target trace of $N$ timestamps with frozen forecasts $\{(b_i, f_i)\}_{i=1}^N$, $b_i, f_i \in [L, U]$, and unobserved outcomes constrained only by the box $y_i \in [L, U]$ for $i \notin S$. Define the per-timestamp paired excess loss of $f$ relative to $b$ (matching the sign convention of the archived scripts in \texttt{experiments/claim3\_redesign}) as
+\begin{equation}
+  e_i(y_i) := (f_i - y_i)^2 - (b_i - y_i)^2 = -D_i(y_i) = h_i^2 + 2 h_i (b_i - y_i), \qquad h_i = f_i - b_i.
+\end{equation}
+Because $e_i(y)$ is affine in $y \in [L, U]$, its exact minimum and maximum over $y \in [L, U]$ are attained at the interval endpoints:
+\begin{equation}
+  \ell_i := \min\bigl\{e_i(L), e_i(U)\bigr\}, \qquad u_i := \max\bigl\{e_i(L), e_i(U)\bigr\},
+\end{equation}
+with pointwise width
+\begin{equation}
+  u_i - \ell_i = \bigl|e_i(L) - e_i(U)\bigr| = \bigl|2 h_i (U - L)\bigr| = 2(U - L)|h_i|.
+\end{equation}
+Since the box model $\prod_{i \notin S} [L, U]$ imposes no cross-timestamp coupling on the missing labels, each $y_i$ ($i \notin S$) can independently attain its minimizing or maximizing endpoint, and convex combinations realize every value in $[\ell_i, u_i]$. Summing over observed indices $i \in S$ (where $e_i = e_i(y_i)$ is known exactly) and unobserved indices $i \notin S$ yields the sharp interval $[E_L(S), E_U(S)]$ for the full-trace mean excess loss $\bar{E} = \frac{1}{N}\sum_{i=1}^N e_i(y_i) = -\Delta_{\mathrm{tr}}$:
+\begin{equation}
+  E_L(S) = \frac{1}{N}\left(\sum_{i \in S} e_i + \sum_{i \notin S} \ell_i\right), \qquad
+  E_U(S) = \frac{1}{N}\left(\sum_{i \in S} e_i + \sum_{i \notin S} u_i\right),
+\end{equation}
+whose width is $E_U(S) - E_L(S) = \frac{2(U-L)}{N}\sum_{i \notin S} |h_i|$. Equivalently, the sharp interval for the paired risk gain $\Delta_{\mathrm{tr}} = -\bar{E}$ is $[-E_U(S), -E_L(S)]$ with identical width. Under a causal block-query constraint selecting one index $i_m \in \mathcal{B}_m$ per disjoint block (where all forecasts in $\mathcal{B}_m$ have already been published prior to the query decision), choosing $i_m \in \arg\max_{i \in \mathcal{B}_m} |h_i|$ maximizes $\sum_{i \in S} |h_i|$ and therefore minimizes $E_U(S) - E_L(S)$ among all block-feasible schedules.
+
+For the hindsight-oracle minimum query count $k^\star$: suppose the realized full-trace excess loss satisfies $\bar{E} > 0$ (negative transfer, $\Delta_{\mathrm{tr}} < 0$). Certifying $E_L(S) > 0$ requires
+\begin{equation}
+  \sum_{i \in S} e_i + \sum_{i \notin S} \ell_i > 0
+  \iff \sum_{i \in S} (e_i - \ell_i) > -\sum_{i=1}^N \ell_i.
+\end{equation}
+Because $e_i - \ell_i \ge 0$ for every $i$, for any subset $S$ of cardinality $|S| = k$, $\sum_{i \in S}(e_i - \ell_i)$ cannot exceed the sum of the $k$ largest values of $\{e_i - \ell_i\}_{i=1}^N$. Hence the smallest $k$ for which the top-$k$ sum strictly exceeds $-\sum_{i=1}^N \ell_i$ (with $k^\star = 0$ if $\sum_{i=1}^N \ell_i > 0$) is a strict lower bound on the number of labels required by \emph{any} deterministic schedule to certify $\bar{E} > 0$ under the box-only model. The case $\bar{E} < 0$ ($\Delta_{\mathrm{tr}} > 0$) follows identically by sorting $u_i - e_i$ in descending order and requiring $\sum_{i \in S}(u_i - e_i) > \sum_{i=1}^N u_i$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:ledger_and_pps}]
+\emph{Part (i): Deterministic cumulative excess-loss ledger.} At forecast step $k$, for weight $w_k \in [0, 1]$, the realized excess loss relative to baseline $b_k$ is $e_k(w_k, y_k) = w_k^2 h_k^2 + 2 w_k h_k (b_k - y_k)$, whose exact worst-case value over $y_k \in [L, U]$ is $\bar{e}_k(w_k) = q_k w_k^2 + a_k w_k$ with $q_k = h_k^2$ and $a_k = 2 h_k (b_k - L)$ if $h_k \ge 0$ else $2 h_k (b_k - U)$. Let $\mathcal{L}_k$ denote the running ledger that charges $\bar{e}_j(w_j)$ upon publication of step $j \le k$ and replaces $\bar{e}_j(w_j)$ by $e_j(w_j, y_j)$ if and only if $y_j$ has been observed by step $k$. Because $e_j(w_j, y_j) \le \bar{e}_j(w_j)$ for all $y_j \in [L, U]$, every label settlement satisfies $\Delta\mathcal{L} = e_j(w_j, y_j) - \bar{e}_j(w_j) \le 0$, and at every step $\sum_{j=1}^k e_j(w_j, y_j) \le \mathcal{L}_k$. Given a nondecreasing cumulative budget $B_k \ge B_{k-1}$ with $\mathcal{L}_0 = 0 \le B_0$, if settlements arriving prior to step $k$ leave $\mathcal{L}_{k^-} \le \mathcal{L}_{k-1} \le B_{k-1} \le B_k$, choosing $w_k \in [0, 1]$ so that $\bar{e}_k(w_k) \le B_k - \mathcal{L}_{k^-}$ (noting $\bar{e}_k(0)=0$ is always feasible) preserves $\mathcal{L}_k = \mathcal{L}_{k^-} + \bar{e}_k(w_k) \le B_k$ by induction.
+
+\emph{Part (ii): PPS randomized block audit.} Partition $\{1,\dots,N\}$ into $M$ disjoint blocks $\mathcal{B}_1,\dots,\mathcal{B}_M$. With $m = (L+U)/2$, decompose $e_i(y_i) = c_i + r_i$ where $c_i = h_i^2 + 2 h_i(b_i - m)$ is known from frozen forecasts alone and $r_i = -2 h_i (y_i - m)$ satisfies $|r_i| \le (U-L)|h_i|$. In each block $\mathcal{B}_m$, draw one index $I_m \in \mathcal{B}_m$ independently with probabilities $\{p_i\}_{i \in \mathcal{B}_m}$ ($p_i > 0$ whenever $|h_i|>0$, $\sum_{i\in\mathcal{B}_m} p_i = 1$; if all $h_i = 0$ on $\mathcal{B}_m$, $r_i \equiv 0$ exactly). The Horvitz--Thompson block residual estimator $\widehat{R}_m = r_{I_m} / p_{I_m}$ satisfies $\mathbb{E}[\widehat{R}_m] = \sum_{i\in\mathcal{B}_m} p_i (r_i / p_i) = \sum_{i\in\mathcal{B}_m} r_i$, so $\widehat{E}_{\mathrm{PPS}} = \frac{1}{N}\bigl(\sum_{i=1}^N c_i + \sum_{m=1}^M \widehat{R}_m\bigr)$ is design-unbiased for $\bar{E}$. Moreover, $|\widehat{R}_m| \le (U-L)\max_{i\in\mathcal{B}_m}(|h_i|/p_i)$, which is minimized over the probability simplex on $\mathcal{B}_m$ by probability-proportional-to-size (PPS) sampling $p_i = |h_i| / H_m$ where $H_m = \sum_{l\in\mathcal{B}_m} |h_l|$, yielding $|\widehat{R}_m| \le (U-L) H_m$ and $\widehat{R}_m \in [-(U-L)H_m, +(U-L)H_m]$ of range width $2(U-L)H_m$. Applying Hoeffding's inequality across the $M$ independent block draws gives $\mathbb{P}\bigl(|\widehat{E}_{\mathrm{PPS}} - \bar{E}| > \varepsilon_{\mathrm{PPS}}\bigr) \le \alpha$ for $\varepsilon_{\mathrm{PPS}} = \frac{U-L}{N}\sqrt{2\log(2/\alpha)\sum_{m=1}^M H_m^2}$. This guarantee holds conditionally on the fixed finite trace via design randomization alone, without assuming i.i.d.\ process residuals.
+\end{proof}
+
+\section{Proofs for Stratified Population Partial Identification and Honest Sequential Certification}
+\label{app:proof_sequential}
+
+\begin{proof}[Proof of Proposition~\ref{prop:pop_sharp_bounds}]
+Using $h(W) = f(W) - b(X)$ and $c(W) = \frac{1}{2}(f(W)+b(X))$, algebraic expansion gives
+\begin{equation}
+  D = (Y - b(X))^2 - (Y - f(W))^2 = (f(W) - b(X))(2Y - b(X) - f(W)) = 2 h(W)(Y - c(W)).
+\end{equation}
+Conditioning on $W = w$ yields $\mathbb{E}_T[D \mid W=w] = 2 h(w)(\mu_T(w) - c(w))$. Under the physical support bound $a(w) \le Y \le b(w)$ and the conditional-mean shift restriction $|\mu_T(w) - \mu_S(w)| \le \eta(w)$ on the source-covered set $\mathcal{C}$ (with $\mathcal{P}_T^W|_{\mathcal{C}} \ll \mathcal{P}_S^W|_{\mathcal{C}}$), $\mu_T(w)$ must lie in $[A(w), B(w)]$ where $A(w) = \max\{a(w), \mu_S(w)-\eta(w)\}$ and $B(w) = \min\{b(w), \mu_S(w)+\eta(w)\}$ on $\mathcal{C}$, and $[A(w), B(w)] = [a(w), b(w)]$ off $\mathcal{C}$. Hence $q_-(w) \le \mathbb{E}_T[D \mid W=w] \le q_+(w)$ almost surely, where $q_-(w) = \min\{2h(w)(A(w)-c(w)), 2h(w)(B(w)-c(w))\}$ and $q_+(w) = \max\{2h(w)(A(w)-c(w)), 2h(w)(B(w)-c(w))\}$. Integrating against $\mathbb{P}_T^W$ gives $L_0 \le \Delta \le U_0$ and $U_0 - L_0 = \mathbb{E}_T[q_+(W) - q_-(W)] = 2\mathbb{E}_T[|h(W)|(B(W)-A(W))]$.
+
+To prove sharpness in the class of unrestricted conditional kernels with interval outcome support $[a(w), b(w)]$, define the measurable conditional laws placing degenerate mass (or two-point endpoint mixtures on $\{a(w), b(w)\}$ with mean $\mu_\pm(w) \in [A(w), B(w)]$) at $\mu_-(w) = A(w)\mathbf{1}\{h(w)\ge 0\} + B(w)\mathbf{1}\{h(w)<0\}$ and $\mu_+(w) = B(w)\mathbf{1}\{h(w)\ge 0\} + A(w)\mathbf{1}\{h(w)<0\}$. These conditional laws satisfy all support and conditional-mean shift restrictions and attain $\mathbb{E}_T[D] = L_0$ and $\mathbb{E}_T[D] = U_0$, respectively; for any $\lambda \in [0, 1]$, the mixture $(1-\lambda)\mu_-(w) + \lambda\mu_+(w) \in [A(w), B(w)]$ attains $(1-\lambda)L_0 + \lambda U_0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cost_threshold_upper}]
+Let $S \subseteq \{1,\dots,K\}$ be a nonempty sampled stratum subset, and assign deterministic sample counts $\{n_j\}_{j \in S}$ with total acquisition cost $C = \sum_{j \in S} c_j n_j$. Draw $n_j$ independent representative observations $D_{j,1},\dots,D_{j,n_j} \sim \mathbb{P}_T(D \mid W \in H_j)$ with sample mean $\bar{D}_j$, where each $D_{j,i} \in [d_j - r_j/2, d_j + r_j/2]$ has range width $r_j > 0$. Define the estimator
+\begin{equation}
+  \widehat{\Delta}(S) = \sum_{j \in S} \pi_j \bar{D}_j + \sum_{j \notin S} \pi_j m_j.
+\end{equation}
+Because $\mathbb{E}[\bar{D}_j] = \theta_j$ for $j \in S$ and $|\theta_j - m_j| \le s_j$ for $j \notin S$, its omission bias satisfies $|\mathbb{E}[\widehat{\Delta}(S)] - \Delta| \le \sum_{j \notin S} \pi_j s_j = B(S)$. Writing $\widehat{\Delta}(S) - \mathbb{E}[\widehat{\Delta}(S)] = \sum_{j \in S} \sum_{i=1}^{n_j} \frac{\pi_j}{n_j}(D_{j,i} - \theta_j)$, each independent summand has range width $\pi_j r_j / n_j = w_j / n_j$. By Hoeffding's inequality, for every $u > 0$,
+\begin{equation}
+  \mathbb{P}\bigl(|\widehat{\Delta}(S) - \mathbb{E}[\widehat{\Delta}(S)]| > u\bigr) \le 2 \exp\left(-\frac{2 u^2}{V}\right), \qquad V = \sum_{j \in S} \frac{w_j^2}{n_j},
+\end{equation}
+with one-sided tail probability bounded by $\exp(-2u^2/V)$. Consequently, the fixed-look interval $\bigl[\widehat{\Delta}(S) - B(S) - \sqrt{\frac{1}{2}V\log(2/\alpha)},\, \widehat{\Delta}(S) + B(S) + \sqrt{\frac{1}{2}V\log(2/\alpha)}\bigr]$ covers $\Delta$ with probability at least $1-\alpha$. Outputting $d=+1$ only when the lower endpoint exceeds $0$, $d=-1$ only when the upper endpoint is below $0$, and $d=0$ otherwise guarantees $\mathbb{P}(d=+1)\le \alpha/2 \le \alpha$ whenever $\Delta \le 0$, $\mathbb{P}(d=-1)\le \alpha/2 \le \alpha$ whenever $\Delta \ge 0$, and $\mathbb{P}(d\neq 0)\le \alpha$ at $\Delta = 0$.
+
+Under $\Delta \ge \gamma$, $\mathbb{E}[\widehat{\Delta}(S)] \ge \gamma - B(S)$. Provided $2B(S) < \gamma$, failure to certify $d=+1$ requires $\widehat{\Delta}(S) - \mathbb{E}[\widehat{\Delta}(S)] \le -(\gamma - 2B(S)) + \sqrt{\frac{1}{2}V\log(2/\alpha)}$, whose one-sided Hoeffding probability is at most $\beta$ whenever
+\begin{equation}
+  V \le \frac{2(\gamma - 2B(S))^2}{\bigl(\sqrt{\log(2/\alpha)} + \sqrt{\log(1/\beta)}\bigr)^2}.
+\end{equation}
+By Cauchy--Schwarz, $\bigl(\sum_{j\in S} c_j n_j\bigr)\bigl(\sum_{j\in S} w_j^2 / n_j\bigr) \ge \bigl(\sum_{j\in S} w_j\sqrt{c_j}\bigr)^2 = A_c(S)^2$, attained for continuous $n_j \propto w_j / \sqrt{c_j}$. Choosing $n_j = \bigl\lceil C_0(S) w_j / (A_c(S)\sqrt{c_j})\bigr\rceil$ with $C_0(S) = A_c(S)^2 \bigl(\sqrt{\log(2/\alpha)}+\sqrt{\log(1/\beta)}\bigr)^2 / [2(\gamma - 2B(S))^2]$ achieves the target variance proxy at total cost at most $C_0(S) + \sum_{j \in S} c_j$.
+
+To minimize $C_0(S)$ over subsets $\{S: 2B(S) < \gamma\}$, we maximize $(\gamma - 2B(S))/A_c(S)$. Define $F_c(t) = \sum_{j=1}^K w_j \min(z_j, t\sqrt{c_j})$. Because $F_c(0)=0$, $F_c$ is continuous and strictly increasing on $[0, \max_j(z_j/\sqrt{c_j})]$, and $\lim_{t\to\infty} F_c(t) = \sum_{j=1}^K w_j z_j = \sum_{j=1}^K \pi_j s_j = H > \gamma/2$, there exists a unique $t_c > 0$ solving $F_c(t_c) = \gamma/2$. For every subset $S$,
+\begin{equation}
+  \frac{\gamma}{2} = F_c(t_c)
+  = \sum_{j \in S} w_j \min(z_j, t_c\sqrt{c_j}) + \sum_{j \notin S} w_j \min(z_j, t_c\sqrt{c_j})
+  \le t_c \sum_{j \in S} w_j \sqrt{c_j} + \sum_{j \notin S} w_j z_j
+  = t_c A_c(S) + B(S),
+\end{equation}
+which rearranges to $(\gamma - 2B(S))/A_c(S) \le 2 t_c$. Equality holds at $S_c = \{j: z_j > t_c\sqrt{c_j}\}$ (with ties $z_j = t_c\sqrt{c_j}$ included or excluded arbitrarily), yielding $\min_{S:2B(S)<\gamma} C_0(S) = \bigl(\sqrt{\log(2/\alpha)}+\sqrt{\log(1/\beta)}\bigr)^2 / (8 t_c^2)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:lower_and_obstruction}]
+Assume the admissible class contains endpoint-supported observations $D \in \{d_j - r_j/2, d_j + r_j/2\}$ in each stratum $j$ whose Bernoulli probability $p_j = \frac{1}{2} + (\theta_j - d_j)/r_j$ lies in $[\epsilon, 1-\epsilon]$ ($0 < \epsilon \le 1/2$) for all admissible $\theta_j \in [a_j, b_j]$.
+
+\emph{Part (i): Fixed-subset necessity ($2B(S) < \gamma$).} Suppose a policy queries only strata in a fixed subset $S$ where $2B(S) \ge \gamma$. Because $\sum_{j \notin S} w_j z_j = B(S) \ge \gamma/2$, we may set $v_j = 0$ for all $j \in S$ and $v_j = \frac{\gamma/2}{B(S)} z_j \in [0, z_j]$ for $j \notin S$, so $\sum_{j=1}^K w_j v_j = \gamma/2$. Since $0$ and $\gamma$ both lie in $[M - H, M + H]$ where $M = \sum_j \pi_j m_j$ and $H = \sum_j \pi_j s_j$, we have $|\gamma/2 - M| \le H - \gamma/2 = \sum_{j=1}^K w_j(z_j - v_j)$. Choose $u_j = \frac{\gamma/2 - M}{H - \gamma/2}(z_j - v_j)$ (or $u_j=0$ if $H=\gamma/2$), satisfying $|u_j| \le z_j - v_j$ and $\sum_j w_j u_j = \gamma/2 - M$. Define two parameter vectors $\theta_j^+ = m_j + r_j(u_j + v_j)$ and $\theta_j^0 = m_j + r_j(u_j - v_j)$. Since $|u_j \pm v_j| \le |u_j| + v_j \le z_j$, both $\theta^+$ and $\theta^0$ lie in $\prod_{j=1}^K [a_j, b_j]$, with $\Delta(\theta^+) = \gamma$ and $\Delta(\theta^0) = 0$. However, for every $j \in S$, $v_j = 0$ implies $\theta_j^+ = \theta_j^0$, so the observation distributions on $S$ are identical under $\mathbb{P}^+$ and $\mathbb{P}^0$. Any $S$-only policy therefore satisfies $\mathbb{P}^+(d=+1) = \mathbb{P}^0(d=+1) \le \alpha < 1-\beta$, violating honest certification power.
+
+\emph{Part (ii): General sequential cost lower bound.} Now consider any adaptive sequential policy (permitted to query all strata) satisfying the honest error bounds. Set $v_j = \min(z_j, t_c\sqrt{c_j})$, so $\sum_{j=1}^K w_j v_j = F_c(t_c) = \gamma/2$, and construct $\theta^+$ ($\Delta=\gamma$) and $\theta^0$ ($\Delta=0$) via the same $u_j$ formula above. Realize each stratum by endpoint Bernoulli laws with probabilities $p_j^+ - p_j^0 = 2 v_j$ and $p_j^+, p_j^0 \in [\epsilon, 1-\epsilon]$. By the $\chi^2$ upper bound on Kullback--Leibler divergence,
+\begin{equation}
+  D_{\mathrm{KL}}\bigl(\mathbb{P}_j^+ \Vert \mathbb{P}_j^0\bigr)
+  \le \frac{(p_j^+ - p_j^0)^2}{p_j^0(1 - p_j^0)}
+  \le \frac{4 v_j^2}{\epsilon(1-\epsilon)}
+  \le \frac{4 t_c^2 c_j}{\epsilon(1-\epsilon)},
+\end{equation}
+and the reverse KL $D_{\mathrm{KL}}(\mathbb{P}_j^0 \Vert \mathbb{P}_j^+)$ satisfies the identical bound. Applying the stopped-experiment KL decomposition and binary data-processing inequality \citep{KaufmannCappeGarivier2016BAI} to the event $\{d = +1\}$ (which has probability $\ge 1-\beta$ under $\mathbb{P}^+$ and $\le \alpha$ under $\mathbb{P}^0$) yields
+\begin{equation}
+  \mathrm{kl}(1-\beta, \alpha)
+  \le \sum_{j=1}^K \mathbb{E}_{\mathbb{P}^+}[N_j(\tau)] D_{\mathrm{KL}}(\mathbb{P}_j^+ \Vert \mathbb{P}_j^0)
+  \le \frac{4 t_c^2}{\epsilon(1-\epsilon)} \mathbb{E}_{\mathbb{P}^+}\left[\sum_{j=1}^K c_j N_j(\tau)\right].
+\end{equation}
+Reversing the roles of $\mathbb{P}^0$ and $\mathbb{P}^+$ bounds $\mathbb{E}_{\mathbb{P}^0}[\sum_j c_j N_j(\tau)] \ge \epsilon(1-\epsilon)\mathrm{kl}(\alpha, 1-\beta)/(4 t_c^2)$. Taking the maximum over admissible worlds establishes the matching $\Omega\bigl((\log(1/\alpha)+\log(1/\beta))/t_c^2\bigr)$ cost order.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:anytime_supermartingale}]
+Under unit costs ($c_j \equiv 1$, $t_h = t_c$, $S_h = S_c$, $A = A(S_h)$, $B = B(S_h)$), draw stratum $J_i \in S_h$ i.i.d.\ with $q_j = w_j / A$ and observe $D_i \sim \mathbb{P}_T(D \mid H_{J_i})$. Define
+\begin{equation}
+  G_i = \sum_{j \notin S_h} \pi_j m_j + \sum_{j \in S_h} \pi_j d_j + A \frac{D_i - d_{J_i}}{r_{J_i}}.
+\end{equation}
+Then $G_i$ lies in an interval of known width $A$, and $|\mathbb{E}[G_i] - \Delta| \le B$. Set $\delta = \min(\alpha/2, \beta/2)$ and fix $\lambda = \sqrt{8\log(1/\delta)/N_{\max}}$ with $N_{\max} = \bigl\lceil\bigl(\sqrt{\log(1/\delta)} + \sqrt{\log(1/(\beta-\delta))}\bigr)^2 / (8 t_h^2)\bigr\rceil$. Define
+\begin{equation}
+  E_n^+ = \exp\left(\lambda \sum_{i=1}^n \frac{G_i - B}{A} - \frac{n \lambda^2}{8}\right), \qquad
+  E_n^- = \exp\left(\lambda \sum_{i=1}^n \frac{-G_i - B}{A} - \frac{n \lambda^2}{8}\right).
+\end{equation}
+Whenever $\Delta \le 0$, $\mathbb{E}[G_i] \le \Delta + B \le B$, so $(G_i - B)/A$ has nonpositive conditional expectation and range width $1$. By Hoeffding's lemma, $\mathbb{E}[\exp(\lambda(G_i - B)/A - \lambda^2/8) \mid \mathcal{F}_{i-1}] \le 1$, making $\{E_n^+\}_{n\ge 0}$ a nonnegative supermartingale with $E_0^+ = 1$. Ville's maximal inequality yields $\mathbb{P}(\exists n \ge 1 : E_n^+ \ge 1/\delta) \le \delta \le \alpha/2$. Symmetrically, whenever $\Delta \ge 0$, $\{E_n^-\}_{n\ge 0}$ is a nonnegative supermartingale and $\mathbb{P}(\exists n \ge 1 : E_n^- \ge 1/\delta) \le \delta \le \alpha/2$. At $\Delta = 0$, a union bound gives $\mathbb{P}(d \neq 0) \le 2\delta \le \alpha$. Note also that $\log E_n^+ + \log E_n^- = -2n\lambda B/A - n\lambda^2/4 < 0$, so both processes can never cross $\log(1/\delta) > 0$ simultaneously.
+
+For finite-cap power under $\Delta \ge \gamma$: at $n = N_{\max}$, $\log E_{N_{\max}}^+ \ge \log(1/\delta)$ holds if and only if $\frac{1}{N_{\max}}\sum_{i=1}^{N_{\max}} G_i \ge B + A\sqrt{\log(1/\delta)/(2 N_{\max})}$ by our choice of $\lambda$. Since $\mathbb{E}[G_i] \ge \gamma - B$ and $\gamma - 2B = 2 t_h A$, Hoeffding's inequality at fixed $N_{\max}$ shows that $\log E_{N_{\max}}^+ < \log(1/\delta)$ occurs with probability at most $\beta - \delta$. The only other way to fail to output $d = +1$ is if $E_n^-$ crossed $1/\delta$ at some $n < N_{\max}$ before $E_n^+$, which has probability at most $\delta$ under $\Delta \ge \gamma > 0$. By the union bound, $\mathbb{P}(d = +1) \ge 1 - (\beta - \delta) - \delta = 1 - \beta$. The negative case $\Delta \le -\gamma$ is symmetric.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:cluster_repair}]
+\emph{Part (i): Whole-heat cluster unit.} Suppose individual heats $h = 1, 2, \dots$ are drawn independently from a target heat population, each producing a correlated trajectory $\{(W_{h,t}, Y_{h,t})\}_{t=1}^{T_h}$ of length $T_h \ge 1$ with arbitrarily strong within-heat serial dependence. If each frame-level paired loss contrast lies in $[-M, M]$, then the equal-heat cluster mean $G_h := \frac{1}{T_h}\sum_{t=1}^{T_h} D_{h,t}$ is a single scalar random variable bounded in $[-M, M]$, independent across distinct heats $h$. Applying Theorems~\ref{thm:cost_threshold_upper}--\ref{thm:anytime_supermartingale} to the heat-level observations $\{G_h\}$ (stratified by pre-blow or heat-level covariate summaries observable prior to outcome verification) preserves exact finite-sample Hoeffding and Ville supermartingale validity for the equal-heat estimand $\Delta_{\mathrm{heat}} = \mathbb{E}_T[G_h]$. (Note that $\Delta_{\mathrm{heat}}$ differs from the frame-weighted ratio $\mathbb{E}_T[T_h G_h]/\mathbb{E}_T[T_h]$ unless heat durations $T_h$ are constant or boundedly weighted.)
+
+\emph{Part (ii): Structural misspecification sensitivity.} Let $e(w) := \mathrm{dist}\bigl(\mu_T(w), [A(w), B(w)]\bigr) = \max\{0, A(w)-\mu_T(w), \mu_T(w)-B(w)\}$ measure pointwise violation of the assumed conditional-mean box, and let $\tilde{\mu}_T(w) = \mathrm{clip}(\mu_T(w), A(w), B(w)) \in [A(w), B(w)]$ be its projection. Then $|\mu_T(w) - \tilde{\mu}_T(w)| = e(w)$, and because $\mathbb{E}_T[D \mid W=w] = 2h(w)(\mu_T(w)-c(w))$,
+\begin{equation}
+  \bigl|\Delta - \Delta(\tilde{\mu}_T)\bigr|
+  = \bigl|\mathbb{E}_T\bigl[2h(W)(\mu_T(W) - \tilde{\mu}_T(W))\bigr]\bigr|
+  \le 2\mathbb{E}_T\bigl[|h(W)|\,e(W)\bigr].
+\end{equation}
+Since $\Delta(\tilde{\mu}_T) \in [L_0, U_0]$, any valid bound $2\mathbb{E}_T[|h(W)|\,e(W)] \le \kappa_{\mathrm{viol}}$ enlarges the sharp population interval to $[L_0 - \kappa_{\mathrm{viol}}, U_0 + \kappa_{\mathrm{viol}}]$ and adds $\kappa_{\mathrm{viol}}/2$ to the omitted structural bias budget $B(S)$. Without an independently justified cap $\kappa_{\mathrm{viol}}$ or direct target labels in omitted strata, misspecification in unsampled strata can reverse the certified sign with probability approaching one, as demonstrated in the Stage~4 stress test.
+\end{proof}
+
+\section{Scope Boundary: Endogenous Structural Audits and Imperfect-Proxy Latent-Prevalence Models}
+\label{app:scope_boundary}
+
+During project exploration (Stages~9--26 of the research repository), two further theoretical directions were investigated to address settings where the conditional-mean shift envelope $|\mu_T(w)-\mu_S(w)| \le \eta(w)$ cannot be trusted a priori. We record their exact mathematical relationship to $\Delta = \mathbb{E}_T[D]$ and explain why they are excluded from the primary claims of this manuscript.
+
+\begin{proposition}[Unpaired Marginal Non-Identification of Violation-Conditioned Risk; Stage~9 \texttt{S9-T24}]
+\label{prop:unpaired_impossibility}
+Let $(C, V, D)$ be a target random triple where $V \in \{0, 1\}$ is a binary structural-violation indicator, $D \in \{-1, +1\}$ is a bounded paired loss contrast, and $C$ is a calibration reference satisfying $\mathbb{E}_T[C] = m_0$. Suppose an audit protocol observes $C$, $V$, and $D$ only in separate unpaired marginal subsamples. Then the conditional risk restriction $|\mathbb{E}_T[D \mid V=0] - m_0| \le \eta_0$ is not identified: there exist two joint laws $\mathbb{P}^{(1)}, \mathbb{P}^{(2)}$ with identical univariate marginals for $C$, $V$, and $D$ such that $\mathbb{P}^{(1)}$ satisfies the restriction while $\mathbb{P}^{(2)}$ violates it, yielding zero Kullback--Leibler divergence under every adaptive unpaired allocation policy.
+\end{proposition}
+
+\begin{proof}
+Match the Stage~9 repository construction by taking $C \equiv 0.50$ ($m_0 = 0.50$), $\mathbb{P}(V=1) = 0.50$, and $\tilde{D} = (D+1)/2 \sim \mathrm{Bernoulli}(0.50)$ under both worlds, with tolerance $\eta_0 = 0.10$ on $|\mathbb{E}[\tilde{D}\mid V=0] - m_0|$. Under $\mathbb{P}^{(1)}$, set $\mathbb{P}(\tilde{D}=1 \mid V=0) = 0.50$ and $\mathbb{P}(\tilde{D}=1 \mid V=1) = 0.50$, so $|\mathbb{E}[\tilde{D} \mid V=0] - m_0| = 0 \le \eta_0$. Under $\mathbb{P}^{(2)}$, set $\mathbb{P}(\tilde{D}=1 \mid V=0) = 0.90$ and $\mathbb{P}(\tilde{D}=1 \mid V=1) = 0.10$, preserving $\mathbb{P}(\tilde{D}=1) = 0.50(0.90)+0.50(0.10) = 0.50$ while violating the structural restriction ($|\mathbb{E}[\tilde{D}\mid V=0]-m_0| = 0.40 > \eta_0$). Because all three univariate marginals $(C, V, \tilde{D})$ coincide under $\mathbb{P}^{(1)}$ and $\mathbb{P}^{(2)}$, every unpaired action stream has $D_{\mathrm{KL}} = 0$, whereas paired $(V, \tilde{D})$ sampling yields positive KL divergence ($0.11199$ per draw in the Stage~9 benchmark).
+\end{proof}
+
+\emph{Consequence for BOF measurement architecture and Stages~19--26.} Proposition~\ref{prop:unpaired_impossibility} implies that endogenous structural auditing of $\Delta = \mathbb{E}_T[D]$ requires co-indexed paired $(V, D)$ observations and a validated same-scale calibration reference $C$. Direct inspection of the ten BOF workbooks (\texttt{docs/data/2026-12-06\_stage10\_bof\_measurement\_architecture\_audit.md}) confirms that neither a general structural-failure label $V$ nor a same-scale calibration reference $C$ exists in the plant files (only a narrow 16-bit ADC clipping indicator $V^{\mathrm{sat}}_{h,t} = \mathbf{1}\{\max_k S_{h,t,k} \ge 65{,}535\}$ across $92$ rows in $8$ heats). Subsequent theoretical work in Stages~19--26 studied certifying whether a binary latent prevalence $q = \mathbb{P}_T(V=1)$ satisfies $q < q_0$ using an imperfect binary proxy $G$ calibrated across two bounded-purity anchor cohorts ($\pi_- \in [0, \bar{\pi}_-]$, $\pi_+ \in [\underline{\pi}_+, 1]$) under optional paired $(V,G)$ anchor adjudication and bounded channel drift. Because certifying $q < q_0$ for a binary latent event does \emph{not} bound the continuous paired squared-loss contrast $\Delta = \mathbb{E}_T[D]$ without an identified conditional-risk link for $\mathbb{E}_T[D \mid V=v]$, Stages~19--26 address a distinct statistical estimand and are reserved for an independent methodological manuscript rather than conflated with $\Delta$ here.

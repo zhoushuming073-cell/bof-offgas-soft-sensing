@@ -1,0 +1,10 @@
+Suite,Data_Generating_Scenario,Certify_Harm_d_minus1,Abstain_d_0,Certify_Gain_d_plus1,False_Certificate_or_Power,Mean_Stopping_Queries
+"Stage 3 T11 (3,000 runs)","Valid boundary null (p1=0.555, omitted=-0.0055, Delta=0, i.i.d.)",0.00%,98.10%,1.90%,1.90%,"4,575.4"
+"Stage 3 T11 (3,000 runs)","Valid positive margin (p1=0.595, omitted=+0.0055, Delta=+0.015, i.i.d.)",0.00%,0.07%,99.93%,0.00% (99.93% power),"1,542.5"
+"Stage 3 T11 (3,000 runs)","Valid negative margin (p1=0.405, omitted=-0.0055, Delta=-0.015, i.i.d.)",99.90%,0.10%,0.00%,0.00% (99.90% power),"1,532.4"
+"Stage 3 T11 (3,000 runs)","Centered interior null (p1=0.500, omitted=0, Delta=0, i.i.d.)",0.00%,100.00%,0.00%,0.00%,"4,612.0"
+"Stage 4 Stress (10,000 runs)",i.i.d. Null (Delta=0),0.00%,98.67%,1.33%,1.33%,"4,587.0"
+"Stage 4 Stress (10,000 runs)","Block L=10 (Null, Dep.)",0.87%,46.24%,52.89%,53.76%,"2,844.7"
+"Stage 4 Stress (10,000 runs)","Block L=50 (Null, Dep.)",28.05%,6.38%,65.57%,93.62%,803.9
+"Stage 4 Stress (10,000 runs)",Invalid Box (Delta=-0.0105),0.00%,0.11%,99.89%,99.89%,"1,546.5"
+"Stage 4 Stress (10,000 runs)",Heat-Unit Repair (Null),0.00%,98.58%,1.42%,1.42%,"4,585.3"

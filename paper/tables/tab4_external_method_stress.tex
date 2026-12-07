@@ -1,0 +1,24 @@
+\begin{table*}[t]
+\centering
+\caption{External non-BOF methodological stress tests on Mendeley industrial-hall multi-sensor traces \citep{Pascal2024MendeleyFire} and Zenodo flame-chemiluminescence spectra \citep{Mueller2025FlameChemiluminescencePaper,Mueller2025FlameChemiluminescenceData}. These experiments test estimator failure modes and interval arithmetic, not BOF industrial generalization.}
+\label{tab:external_stress}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{p{2.5cm}p{2.5cm}p{2.4cm}p{2.9cm}p{3.0cm}p{2.3cm}}
+\toprule
+External dataset & Condition / target & Comparators & Primary outcome & Key diagnostic metrics & Methodological boundary \\
+\midrule
+Mendeley Hall ($9{,}088$ trials, 9 nodes) & Shared trend $\mathrm{SD}\in\{0,1\}$ & Raw CCF vs.\ AR(1) prewhitened & $\pm 10\,\mathrm{s}$ hit: $100.0\%/99.8\%$ vs.\ $100.0\%/100.0\%$ & Raw mean peak $r=0.9055 / 0.9431$ & Accurate recovery when slow confounder is weak \\
+\addlinespace[2pt]
+Mendeley Hall ($9{,}088$ trials, 9 nodes) & Shared trend $\mathrm{SD}\in\{5,10\}$ & Raw CCF vs.\ AR(1) prewhitened & $\pm 10\,\mathrm{s}$ hit: $81.0\%/53.5\%$ vs.\ $100.0\%/99.6\%$ & At $\mathrm{SD}=10$: raw peak $r=0.9968$ but lag $\mathrm{MAE}=30.32\,\mathrm{s}$ & High CCF peak cannot certify physical delay \\
+\midrule
+Zenodo Flame (\texttt{SET1}$\to$\texttt{SET2}, $303$ cond.) & $\mathrm{CH_4}$ blend ($[0,100]$) & Raw PLS-40 vs.\ SNV PLS-20 & Target $R^2$: $0.472\to \mathbf{0.933}$ ($\Delta\mathrm{MSE}=-333.58$) & $10\%$ disagr.\ width $-26.6\%$; $0\%$ cert.; oracle min $34.3\%$ & Sign certified at $50\%$ top-disagreement budget \\
+\addlinespace[2pt]
+Zenodo Flame (\texttt{SET1}$\to$\texttt{SET2}, $303$ cond.) & $\mathrm{CO_2}$ / inert ($[0,10]$) & Raw PLS-40 vs.\ SNV PLS-20 & Target $R^2$: $-1.144\to \mathbf{0.768}$ ($\Delta\mathrm{MSE}=-12.68$) & $10\%$ disagr.\ width $-17.9\%$; $0\%$ cert.; oracle min $24.8\%$ & Confirms acquisition-shift collapse \& SNV mitigation \\
+\addlinespace[2pt]
+Zenodo Flame (\texttt{SET1}$\to$\texttt{SET2}, $303$ cond.) & Equiv.\ ratio $\phi$ ($[0.77,1.25]$) & Raw PLS-40 vs.\ SNV PLS-20 & Target $R^2$: $0.801\to \mathbf{0.914}$ ($\Delta\mathrm{MSE}=-0.0032$) & $10\%$ disagr.\ width $-27.8\%$; $0\%$ cert.; oracle min $53.5\%$ & Small signal relative to box range prevents $50\%$ cert. \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}

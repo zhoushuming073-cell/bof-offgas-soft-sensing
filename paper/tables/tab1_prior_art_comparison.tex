@@ -1,0 +1,24 @@
+\begin{table*}[t]
+\centering
+\caption{Methodological and assumption-level comparison between closest prior art and the candidate framework in Manuscript V0.1.}
+\label{tab:prior_art}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{p{2.3cm}p{2.6cm}p{2.5cm}p{2.7cm}p{2.3cm}p{3.1cm}}
+\toprule
+Research stream & Representative works & Available data & Identifying assumptions & Statistical target & Boundary relative to present study \\
+\midrule
+BOF spectral soft sensing & \citet{Han2020IIoT,Wu2026FlueGas,An2026Decarburization} & Mouth spectra, $\mathrm{O_2}$ record, off-gas $\mathrm{CO/CO_2}$ & Empirical CCF lag alignment; within-converter regime stability & Point prediction ($R^2$, RMSE, MAE) & Apparent CCF lag does not identify pure $\tau_{\mathrm{tr}}$; potential provenance overlap across public BOF sets \\
+\addlinespace[2pt]
+Partial identification of risk contrasts & \citet{Manski2005MissingData,BenDavid2010Impossibility}; \citet{ChoiKimKim2026SurvivalBounds} (preprint) & Source data + unlabeled target features & Bounded outcome range or conditional shift envelope & Sharp offline identified interval $[L_0,U_0]$ & \citet{ChoiKimKim2026SurvivalBounds} treat offline survival Brier risk; no cost-threshold subset allocation or batch-cluster audit \\
+\addlinespace[2pt]
+Active \& prediction-powered evaluation & \citet{Kossen2021ActiveTesting,Angelopoulos2023PPI,Fisch2024StratifiedPPI,Zhang2026PPRM} & Unlabeled target stream + sparse true labels & Representative i.i.d.\ target label draws across full support & Variance reduction / sequential shift detection & Requires positive sampling coverage; does not characterize fixed-subset omission barrier $2B(S)<\gamma$ \\
+\addlinespace[2pt]
+Composite sequential testing & \citet{Howard2021ConfidenceSequences,Deshmukh2021CompositeControlledSensing,ChoGanKallus2024PEAK,KoningVanMeer2026AnytimeValid} & Multi-stream adaptive observations & Independent steps or controlled Markov streams & Anytime type-I control \& asymptotic KL rate & Threshold $F_c(t)=\gamma/2$ reduces to a weighted-box modulus \citep{Donoho1994OptimalRecovery}; naive frame-level use fails under $r_1\ge 0.994$ \\
+\addlinespace[2pt]
+Present study (V0.1, conditional) & Claims 1--3 audit + Stages 1--4 & Frozen $b(X)$ vs.\ $f(X,S)$ at causal horizon $d$; sparse verification & Shift box $|\mu_T-\mu_S|\le\eta$ or range $[L,U]$; whole-heat unit & Fixed-trace oracle floor + honest 3-way cluster test & Diagnostic \& conditional theory only; $H=10$ archival heats do not establish prospective plant validation \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
