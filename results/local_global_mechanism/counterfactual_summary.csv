@@ -1,0 +1,16 @@
+direction,valid,k,model,prep,gas,variant,eligible,positive,negative,components,global_switch,local_switch,separation
+CB,6C02059,3,pls,MSC,CO2,fixed_augmented,5,4,1,1,True,True,False
+CB,6C02059,3,pls,MSC,CO2,fixed_baseline,0,0,0,0,False,False,False
+CB,6C02059,3,pls,MSC,CO2,full_refit,2,1,1,2,True,False,True
+CB,6C02059,3,pls,MSC,CO2,residual_ridge_common_M,3,0,3,1,False,False,False
+CB,6C02059,3,pls,MSC,CO2,residual_ridge_group_M,3,0,3,1,False,False,False
+CB,6C02060,2,pls,SG,CO2,fixed_augmented,7,3,4,1,True,True,False
+CB,6C02060,2,pls,SG,CO2,fixed_baseline,0,0,0,0,False,False,False
+CB,6C02060,2,pls,SG,CO2,full_refit,3,1,2,2,True,False,True
+CB,6C02060,2,pls,SG,CO2,residual_ridge_common_M,4,4,0,1,False,False,False
+CB,6C02060,2,pls,SG,CO2,residual_ridge_group_M,4,0,4,1,False,False,False
+CB,6C02108,2,pls,raw,CO,fixed_augmented,6,2,4,1,True,True,False
+CB,6C02108,2,pls,raw,CO,fixed_baseline,2,0,2,1,False,False,False
+CB,6C02108,2,pls,raw,CO,full_refit,3,1,2,2,True,False,True
+CB,6C02108,2,pls,raw,CO,residual_ridge_common_M,5,2,3,1,True,True,False
+CB,6C02108,2,pls,raw,CO,residual_ridge_group_M,5,3,2,1,True,True,False

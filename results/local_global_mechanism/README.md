@@ -1,0 +1,2 @@
+# Local/global separation mechanism audit
+See [full mathematical and empirical report](../../docs/theory/2026-12-08_local_global_exchange_mechanism.md). All eight CSVs and report verified against local Git blob hashes prior to committing. Complete executed source and manifest in separately delivered BOF_Local_Global_Mechanism.zip, SHA256 6ff17580a24820d38a8ce7cc42a97b68308f81bcebd3b0ea13eae8c7b6661f0c. Source not yet copied to repository. No new independent industrial data. Prior cache reused. NO-GO submission.
