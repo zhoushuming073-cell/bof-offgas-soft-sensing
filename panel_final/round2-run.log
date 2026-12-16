@@ -1,0 +1,31 @@
+134 release files sha256-verified
+1508 empirical cells, 1088 bound cells, 336 actual <= oracle <= universal checks
+184 empirical tail comparisons; compact counterexamples verified
+reproduced 10 result files
+passed: dp_crosscheck
+passed: challenge
+passed: scope_checks
+passed: monotone_ceiling
+passed: atomic_bounds
+passed: conditional_counts
+passed: randomized_policy
+passed: marginal_crosscheck
+passed: tables_audit
+passed: empirical_check
+passed: offline_audit
+passed: marginal_price
+passed: recovery.py
+passed: hard_budget.py
+passed: band_lottery.py
+passed: revision_tables.py
+passed: qa/draw_checks.py
+passed: qa/fixed_vectors.py
+passed: qa/joint_bof.py
+passed: qa/zeta_audit.py
+23 overlay files and 5 pinned base inputs verified
+passed verify_quota.py
+passed verify_lottery.py
+passed verify_fixed_lottery.py
+10 designs, 648 performance rows, 1416 observed <= oracle <= universal checks
+Final check passed; originals unchanged.
+passed: uniform, quota, cost and independent audits

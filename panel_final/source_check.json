@@ -1,0 +1,165 @@
+{
+  "refit": {
+    "not_found": [],
+    "sha256": {
+      "ASE12.csv": "2b10da0b2c66707afc1378cd0c149923730ffc7da49a6f3ff3be348a48114767",
+      "ASE4.csv": "76d1fc176f0709f922846805b6a9d89184856fff4a1008e0d432ec605d07ea3a",
+      "air.zip": "d4a64013fb385288a8a48d9d193ca7079b2e1bbddf6f8d458feb8c08ab2b8a2a",
+      "mox.zip": "cb5ce4a6af1a51b933d1979952d7845f0e9baac54e15a81a1e3599e8b85905d4",
+      "node_3.csv": "70be1ec7140f3cd2c539214a4e4b8dfdf81751a9636e16cf5f6988fc44ce4d3f",
+      "node_5.csv": "86e8e0e94432f532e39aa10e5d69b99374016a64009e54d3d2ccd0760b00984f",
+      "node_TH2_MER.csv": "17206f9952d9006bca1ee8c8623e3def9fd768bd94d503ddaebf781eb2c59c27",
+      "node_TH7_KEMP.csv": "9519a5287f9cb420c2c07ff7987c0d464c4ddad474cddc9193b5d2c68c779754"
+    },
+    "source_checks": [
+      {
+        "largest_abs_difference": 9.853229343548264e-15,
+        "panel": "air_quality_CO",
+        "target": 3499,
+        "train": 3734,
+        "units": 24
+      },
+      {
+        "largest_abs_difference": 6.344293979054783e-10,
+        "panel": "rouen_ase4_SUD3_to_QDP_NO2",
+        "target": 2077,
+        "train": 511,
+        "units": 13
+      },
+      {
+        "largest_abs_difference": 4.850448931392748e-10,
+        "panel": "rouen_ase12_QDP_to_SUD3_NO2",
+        "target": 2148,
+        "train": 645,
+        "units": 13
+      },
+      {
+        "largest_abs_difference": 5.03490582559607e-11,
+        "panel": "mox_chamber_CO",
+        "target": 1200,
+        "train": 100,
+        "units": 12
+      },
+      {
+        "largest_abs_difference": 2.1032064978498966e-12,
+        "panel": "london_3to5_NO2",
+        "target": 859,
+        "train": 1080,
+        "units": 21
+      },
+      {
+        "largest_abs_difference": 1.7053025658242404e-13,
+        "panel": "london_3to5_NO2_converted",
+        "target": 859,
+        "train": 1080,
+        "units": 21
+      },
+      {
+        "largest_abs_difference": 9.094947017729282e-12,
+        "panel": "london_5to3_NO2",
+        "target": 778,
+        "train": 928,
+        "units": 19
+      },
+      {
+        "largest_abs_difference": 3.410605131648481e-13,
+        "panel": "london_5to3_NO2_converted",
+        "target": 778,
+        "train": 928,
+        "units": 19
+      }
+    ]
+  },
+  "replay": {
+    "discrete_disagreements": 0,
+    "largest_abs_numeric_deviation": {
+      "downside": 2.2009061240169103e-12,
+      "gain": 1.84456894203322e-11,
+      "mix": 1.8426015921391148e-16,
+      "worst": 3.83124643121846e-11
+    },
+    "opportunities": [
+      {
+        "adverse": 0,
+        "changes": 0,
+        "draws": 10626,
+        "enabled": 0,
+        "extra_breaches": 0,
+        "more_breaches": 0,
+        "n": 24,
+        "panel": "air_quality_CO"
+      },
+      {
+        "adverse": 2,
+        "changes": 0,
+        "draws": 5985,
+        "enabled": 0,
+        "extra_breaches": 0,
+        "more_breaches": 0,
+        "n": 21,
+        "panel": "london_3to5_NO2"
+      },
+      {
+        "adverse": 12,
+        "changes": 1816,
+        "draws": 5985,
+        "enabled": 1980,
+        "extra_breaches": 3742,
+        "more_breaches": 1287,
+        "n": 21,
+        "panel": "london_3to5_NO2_converted"
+      },
+      {
+        "adverse": 18,
+        "changes": 816,
+        "draws": 3876,
+        "enabled": 816,
+        "extra_breaches": 3060,
+        "more_breaches": 680,
+        "n": 19,
+        "panel": "london_5to3_NO2"
+      },
+      {
+        "adverse": 5,
+        "changes": 113,
+        "draws": 3876,
+        "enabled": 140,
+        "extra_breaches": 50,
+        "more_breaches": 40,
+        "n": 19,
+        "panel": "london_5to3_NO2_converted"
+      },
+      {
+        "adverse": 0,
+        "changes": 0,
+        "draws": 495,
+        "enabled": 0,
+        "extra_breaches": 0,
+        "more_breaches": 0,
+        "n": 12,
+        "panel": "mox_chamber_CO"
+      },
+      {
+        "adverse": 2,
+        "changes": 0,
+        "draws": 715,
+        "enabled": 0,
+        "extra_breaches": 0,
+        "more_breaches": 0,
+        "n": 13,
+        "panel": "rouen_ase12_QDP_to_SUD3_NO2"
+      },
+      {
+        "adverse": 0,
+        "changes": 0,
+        "draws": 715,
+        "enabled": 0,
+        "extra_breaches": 0,
+        "more_breaches": 0,
+        "n": 13,
+        "panel": "rouen_ase4_SUD3_to_QDP_NO2"
+      }
+    ],
+    "performance_rows": 2156
+  }
+}
