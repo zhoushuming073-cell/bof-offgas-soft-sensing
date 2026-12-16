@@ -45,3 +45,7 @@ Compared to the stored `draft1/paper.tex` and read the corresponding compiled te
 Reran the revised `paper_check.py` and `final_limit_check.py` against the frozen archive. Both passed. The exact check of Figure 5 gives active rows enabled/changed/more of (1,980, 1,816, 1,287), (816, 816, 680), and (140, 113, 40), in the order converted 3→5, raw 5→3, converted 5→3, with zero for all other rows. The same check validates the six-point obstruction and the 2+2 witness.
 
 **Final decision on these hashes: PASS; no remaining mathematical freeze blocker.** This decision covers a design-based fixed finite-panel methods manuscript, not prospective performance or industrial validation.
+
+### Final one-sentence clarification
+
+Compared the audited source `b14d231c…` to `paper.tex` **3b49c0dd8962041d65009188819b8e8ed8859bc58607677c26a062986f54a440** and verified it is a one-sentence change in the discussion. The compiled 18-page PDF **31e25083fbdbf5b670b69edd4c4a324af73d122029277f6ada04a15899c90ce8** contains the same clarification. “Between one and \(h-1\) breaches” correctly distinguishes a count below the protected tail threshold from smaller magnitudes, which the paper does not bound. This leaves all calculations and proofs unchanged. **Math freeze decision: PASS.**
