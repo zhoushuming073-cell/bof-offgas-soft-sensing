@@ -1,0 +1,15 @@
+{
+  "checks": {
+    "activation": 150,
+    "counts": 13572,
+    "metrics": 6032,
+    "off_and_distinct": 3016,
+    "summaries": 1508
+  },
+  "max_absolute_error": {
+    "downside": 2.2006666666666665e-12,
+    "gain": 1.8452469407277883e-11,
+    "mix": 1.8428583410802787e-16,
+    "worst": 3.833168603791376e-11
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "bounds": 400,
+  "dual_edges": 22644,
+  "witnesses": 400,
+  "candidate_word_replays": 400,
+  "nonoptimal_words": 400,
+  "first_rank_design": 24,
+  "invalid_rejected": 8
+}

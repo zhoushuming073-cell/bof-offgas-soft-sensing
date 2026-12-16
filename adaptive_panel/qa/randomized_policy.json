@@ -1,0 +1,27 @@
+{
+  "policies": 35,
+  "words": 112,
+  "selections": 1190112,
+  "mixture": {
+    "1111": "2687213/2934800",
+    "1112": "6353/127600",
+    "4444": "25367/733700"
+  },
+  "dual": {
+    "DDDDDDDDPDDDDPPPPPPPPPPP": "89/117392",
+    "DDDDDDDDPDDDDDPPPPPPPPPP": "1/1334"
+  },
+  "intercept": "147957/117392",
+  "objective": "2620587/586960",
+  "fixed_objective": "46958/10595",
+  "increment": "40530317/1243768240",
+  "budget_interval": [
+    "31055/180642",
+    "828595/1455762"
+  ],
+  "budget_interval_decimal": [
+    0.171914615648631,
+    0.5691830120582897
+  ],
+  "first_relaxation_probability": "67/280"
+}

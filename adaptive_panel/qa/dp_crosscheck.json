@@ -1,0 +1,11 @@
+{
+  "small": {
+    "tails": 31938,
+    "conditioned": 3258,
+    "means": 28758
+  },
+  "air": {
+    "air_certificates": 105,
+    "air_direct_replays": 105
+  }
+}

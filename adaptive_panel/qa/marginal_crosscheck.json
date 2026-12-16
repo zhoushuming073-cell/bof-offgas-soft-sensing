@@ -1,0 +1,7 @@
+{
+  "parameter_cells": 2380,
+  "exchange_states": 18564,
+  "direct_tail_comparisons": 420,
+  "dual_tail_comparisons": 900,
+  "candidate_checks": 2380
+}

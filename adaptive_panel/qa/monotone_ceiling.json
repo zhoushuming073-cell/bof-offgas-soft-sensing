@@ -1,0 +1,31 @@
+{
+  "checks": {
+    "positive": 4230,
+    "short_word_reduction": 4120,
+    "full_price": 5094,
+    "zero": 4230
+  },
+  "regime_example": [
+    3,
+    2,
+    [
+      0,
+      1
+    ],
+    1,
+    1
+  ],
+  "tail_example": [
+    5,
+    3,
+    [
+      1,
+      1,
+      2
+    ],
+    2,
+    6,
+    7,
+    3
+  ]
+}

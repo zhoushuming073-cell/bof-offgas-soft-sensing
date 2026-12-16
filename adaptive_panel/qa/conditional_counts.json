@@ -1,0 +1,20 @@
+{
+  "regime": {
+    "attained_tail_checks": 296,
+    "word_tail_checks": 69360
+  },
+  "counterexample": {
+    "17": [
+      "2/3",
+      "PPPDDDDDDDDDDDDDDDDD"
+    ],
+    "18": [
+      "25/36",
+      "DDDDDDDPPDDDDDDDDDDD"
+    ],
+    "19": [
+      "116/171",
+      "DDDDDDDDPDDDDDDDDDDD"
+    ]
+  }
+}

@@ -1,0 +1,162 @@
+{
+  "24": {
+    "role": "primary",
+    "k": 4,
+    "h": 8,
+    "denominator": 10626,
+    "prior_numerator": 2380,
+    "alpha": "1/5",
+    "feasible": 1,
+    "maps": 35,
+    "selected": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "fixed": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "first_price": {
+      "n": 24,
+      "k": 4,
+      "b": 1,
+      "h": 8,
+      "j": 9,
+      "prefix_D": 8,
+      "next_P": 1,
+      "suffix_D": 9,
+      "suffix_P": 6,
+      "fixed": 1820,
+      "increment": 1602,
+      "increment_lower": 104,
+      "relaxed": 3422,
+      "zero_tolerance": 1820,
+      "denominator": 10626,
+      "relaxed_probability": "1711/5313"
+    }
+  },
+  "12": {
+    "role": "supplementary",
+    "k": 4,
+    "h": 4,
+    "denominator": 495,
+    "prior_numerator": 126,
+    "alpha": "1/5",
+    "feasible": 1,
+    "maps": 35,
+    "selected": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "fixed": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "first_price": {
+      "n": 12,
+      "k": 4,
+      "b": 1,
+      "h": 4,
+      "j": 5,
+      "prefix_D": 4,
+      "next_P": 1,
+      "suffix_D": 5,
+      "suffix_P": 2,
+      "fixed": 70,
+      "increment": 75,
+      "increment_lower": 20,
+      "relaxed": 145,
+      "zero_tolerance": 70,
+      "denominator": 495,
+      "relaxed_probability": "29/99"
+    }
+  },
+  "21": {
+    "role": "supplementary",
+    "k": 4,
+    "h": 7,
+    "denominator": 5985,
+    "prior_numerator": 1365,
+    "alpha": "1/5",
+    "feasible": 1,
+    "maps": 35,
+    "selected": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "fixed": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "first_price": {
+      "n": 21,
+      "k": 4,
+      "b": 1,
+      "h": 7,
+      "j": 8,
+      "prefix_D": 7,
+      "next_P": 1,
+      "suffix_D": 8,
+      "suffix_P": 5,
+      "fixed": 1001,
+      "increment": 910,
+      "increment_lower": 77,
+      "relaxed": 1911,
+      "zero_tolerance": 1001,
+      "denominator": 5985,
+      "relaxed_probability": "91/285"
+    }
+  },
+  "19": {
+    "role": "supplementary",
+    "k": 4,
+    "h": 6,
+    "denominator": 3876,
+    "prior_numerator": 1001,
+    "alpha": "1/5",
+    "feasible": 1,
+    "maps": 35,
+    "selected": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "fixed": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "first_price": {
+      "n": 19,
+      "k": 4,
+      "b": 1,
+      "h": 6,
+      "j": 8,
+      "prefix_D": 6,
+      "next_P": 1,
+      "suffix_D": 8,
+      "suffix_P": 4,
+      "fixed": 715,
+      "increment": 602,
+      "increment_lower": 60,
+      "relaxed": 1317,
+      "zero_tolerance": 715,
+      "denominator": 3876,
+      "relaxed_probability": "439/1292"
+    }
+  }
+}

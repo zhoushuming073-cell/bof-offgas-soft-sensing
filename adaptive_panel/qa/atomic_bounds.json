@@ -1,0 +1,118 @@
+{
+  "24": {
+    "h": 8,
+    "denominator": 10626,
+    "all_binary_upper": 1820,
+    "atoms": [
+      {
+        "map": "2000",
+        "word": "PPPPPPPPPPPPPPPPPPPPPPPP",
+        "numerator": 5460
+      },
+      {
+        "map": "0200",
+        "word": "DDDDDDDDDPPPPPPPPPPPPPPP",
+        "numerator": 4095
+      },
+      {
+        "map": "0020",
+        "word": "PPPPPPPPPDDDDDDDDDPPPPPP",
+        "numerator": 2484
+      },
+      {
+        "map": "0002",
+        "word": "DDDDDDDDDDDDDDDDDDDDPPPP",
+        "numerator": 2640
+      }
+    ],
+    "possible": 625,
+    "feasible": 16
+  },
+  "21": {
+    "h": 7,
+    "denominator": 5985,
+    "all_binary_upper": 1001,
+    "atoms": [
+      {
+        "map": "2000",
+        "word": "PPPPPPPPPPPPPPPPPPPPP",
+        "numerator": 3003
+      },
+      {
+        "map": "0200",
+        "word": "DDDDDDDDPPPPPPPPPPPPP",
+        "numerator": 2288
+      },
+      {
+        "map": "0020",
+        "word": "PPPPPPPPDDDDDDDDPPPPP",
+        "numerator": 1400
+      },
+      {
+        "map": "0002",
+        "word": "DDDDDDDDDDDDDDDDDPPPP",
+        "numerator": 1488
+      }
+    ],
+    "possible": 625,
+    "feasible": 16
+  },
+  "19": {
+    "h": 6,
+    "denominator": 3876,
+    "all_binary_upper": 715,
+    "atoms": [
+      {
+        "map": "2000",
+        "word": "PPPPPPPPPPPPPPPPPPP",
+        "numerator": 2035
+      },
+      {
+        "map": "0200",
+        "word": "DDDDDDDPPPPPPPPPPPP",
+        "numerator": 1540
+      },
+      {
+        "map": "0020",
+        "word": "PPPPPPPDDDDDDDDPPPP",
+        "numerator": 952
+      },
+      {
+        "map": "0002",
+        "word": "DDDDDDDDDDDDDDDPPPP",
+        "numerator": 1008
+      }
+    ],
+    "possible": 625,
+    "feasible": 16
+  },
+  "12": {
+    "h": 4,
+    "denominator": 495,
+    "all_binary_upper": 70,
+    "atoms": [
+      {
+        "map": "2000",
+        "word": "PPPPPPPPPPPP",
+        "numerator": 210
+      },
+      {
+        "map": "0200",
+        "word": "DDDDDPPPPPPP",
+        "numerator": 175
+      },
+      {
+        "map": "0020",
+        "word": "PPPPPDDDDDPP",
+        "numerator": 110
+      },
+      {
+        "map": "0002",
+        "word": "DDDDDDDDDDPP",
+        "numerator": 120
+      }
+    ],
+    "possible": 625,
+    "feasible": 16
+  }
+}
