@@ -80,6 +80,31 @@ def run_qa():
         print("passed:",test,flush=True)
 
 
+
+def revision_checks(audit):
+    """Check certificate games and all round-two tables; no optimizer or downloads."""
+    env=dict(os.environ,PYTHONPATH=os.pathsep.join([str(HERE),str(HERE/'qa')]))
+    env.pop('PYTHONOPTIMIZE',None)
+    def check(program, expected=None):
+        actual=subprocess.check_output([sys.executable,'-B',program],cwd=HERE,env=env,text=True)
+        if expected:
+            gold=json.loads((HERE/expected).read_text(encoding='utf-8'))
+            ensure(json.loads(actual)==gold,'changed result: '+program)
+        print('passed:',program,flush=True)
+    check('recovery.py','recovery/summary.json')
+    check('hard_budget.py','recovery/hard_summary.json')
+    check('band_lottery.py','recovery/band.json')
+    check('revision_tables.py')
+    check('qa/draw_checks.py','qa/draw_checks.json')
+    if not audit:
+        return
+    check('qa/fixed_vectors.py','qa/fixed_vectors.json')
+    check('qa/joint_bof.py','qa/joint_bof.json')
+    check('qa/zeta_audit.py','qa/zeta_audit.json')
+    subprocess.run([sys.executable,'-B','stratified/verify_round2.py','--base',str(HERE)],
+                   cwd=HERE,env=env,check=True)
+    print('passed: uniform, quota, cost and independent audits',flush=True)
+
 def main():
     if not __debug__:
         raise SystemExit("Run without -O; assertions are required for the secondary audit.")
@@ -101,6 +126,7 @@ def main():
         print("reproduced",len(refs),"result files",flush=True)
     if options.audit:
         run_qa()
+    revision_checks(options.audit)
 
 
 if __name__=='__main__':

@@ -20,7 +20,7 @@
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\footnotesize\sffamily\color{tone}SENSOR CALIBRATION\quad/\quad FINITE-POPULATION METHODS}
 \fancyhead[R]{\footnotesize\sffamily\color{tone}RESEARCH DRAFT}
-\fancyfoot[L]{\footnotesize\sffamily\color{tone}SIGN-ADAPTIVE RANKS\quad\rule[-1pt]{.3pt}{7pt}\quad Estimates for fixed panels, not forecasts}
+\fancyfoot[L]{\footnotesize\sffamily\color{tone}SIGN-ADAPTIVE RANKS\quad\rule[-1pt]{.3pt}{7pt}\quad Fixed-panel risks, not forecasts}
 \fancyfoot[R]{\footnotesize\sffamily\color{tone}\thepage}
 \newcommand{\head}[1]{\par\vspace{2pt}{\Large\sffamily\bfseries\color{tone}#1}\par}
 \newcommand{\minor}[1]{\par\vspace{1pt}{\large\sffamily\bfseries\color{tone}#1}\par}
@@ -38,29 +38,32 @@
 \linespread{1.06}
 \raggedbottom
 \input{results/exhibits.tex}
+\input{recovery/exhibits.tex}
 \begin{document}
 \color{ink}
-{\fontsize{21}{24}\selectfont\sffamily\bfseries\color{tone}How many units can a shared sensor\\
-correction harm?\par}
-{\large\sffamily\color{ocean}Sharp finite-panel bounds for sign-adaptive calibration ranks\par}
+{\fontsize{21}{24}\selectfont\sffamily\bfseries\color{tone}How many weeks can a shared sensor\\
+correction make worse?\par}
+{\large\sffamily\color{ocean}Sharp finite-panel bounds for sign-adaptive ranks and reference recovery\par}
 \vspace{5pt}
-\lead{Abstract.} A sensor network may have reference labels for only a subset of its measurement periods. Suppose an analyst uses these labels to set one mixing fraction between a baseline and an augmented calibration. How many remaining periods can lose more than a given fraction of their baseline mean squared error? We study a rule that minimizes the maximum sampled regret, subject to a cap whose rank depends on how often the correction initially points away from the reference. The rank rule is fixed before a uniform draw without replacement. We give exact worst-case probabilities for the number of breaches by optimizing one ordering of the signs over the entire draw distribution. A constructive proof handles ties at zero tolerance separately. An exchange argument determines the least worst-case cost of relaxing a constant rank in a monotone class. At positive tolerance with four fully labeled weeks out of 24, the worst probability of eight or more breaches rises from 17.13\% to at least 32.20\% under any such positive-rank relaxation. A 20\% budget therefore selects the fixed first rank. On the urban CO panel just four weeks could breach, making the primary tail uninformative, yet 83.33\% of draws had at least one breach. In one London transfer direction every active four-week sample included the last eligible week. These are finite-panel statements, not future-week guarantees.
+\lead{Abstract.} An analyst can recover reference measurements for only part of a sensor archive. How should the analyst choose those weeks and use them to set one correction for all remaining weeks? We study a minimax-regret fit with a cap whose rank depends on the number of initially unfavorable corrections in the sample. We characterize the largest probability that at least \(h\) omitted units exceed a specified increase in mean squared error. One ordering attains the joint event over all samples, even with fixed prediction vectors and unknown real-valued references. This gives an exact recursion for uniform and quota-based sampling. In a design with four of 24 weeks labeled and positive tolerance, relaxing rank one to the least costly nonconstant positive nondecreasing rule raises the worst probability of eight or more breaches from 17.13\% to 32.20\%. Requiring two draws from each half raises the latter to 49.49\%. In urban CO data the eight-week event was impossible, yet 83.33\% of uniform draws left at least one breach. A certified near-optimal design at a 20\% batch-risk limit reduced expected label volume from 583.17 to 552.15 hourly records but \emph{increased} the frequency of any breach. The smallest feasible ceiling for every draw is 573 records. Imposing it adds about 2.43 records to the optimal mean. On a relocated French nitrogen dioxide sensor the four-week tail occurred in 115 of 715 draws. These probabilities describe recovery from fixed archives, not forecasting.
 
-{\small\lab{Keywords:} calibration transfer; sampling without replacement; minimax regret; rank constraints; gas sensors; finite populations.\par}
+{\small\lab{Keywords:} calibration transfer; sampling without replacement; minimax regret; order statistics; reference measurements.\par}
 \head{1\quad A decision shared by many units}
-Adding a sensor can reduce average error but worsen specific weeks. Complete reference measurements can be expensive to recover for an archived deployment. If labels can be acquired for four weeks of a 24-week panel, an analyst might choose those weeks at random, compare two frozen prediction streams and apply one correction to the remaining 20. A guarantee about average error would not tell the analyst how often a large block of weeks deteriorates.
+An extra sensor may lower mean error while worsening some weeks. With a fixed pair of prediction streams and only four weeks of reference measurements, a network operator faces two decisions: how to select the weeks and how strongly to mix the predictions. An error guarantee for a randomly chosen reading does not control the chance of harming many weeks at once.
 
-Two quantities are easy to confuse. A cap based on the smallest sampled tolerance limit controls how many omitted units could sit below that cap. The actual correction may stop sooner, particularly if the sample contains no initially helpful unit. Conversely, a procedure might allow more calibration exceptions when many sampled signs are unfavorable. The additional flexibility is not free simply because the corrective action then tends to be small.
+A sampled rank sets a ceiling, not the action. The fitted correction can stop below its ceiling. If many sampled corrections initially point away from their references, a few small limits can almost suppress the action. Allowing one more exception then might help the favorable units. But the fitted action and the relaxed cap depend on the \emph{same} sample. Counting their risks separately loses information.
 
-We derive the joint restriction imposed by the cap and the fitted action. The result applies even if unit outcomes are dependent or chronologically patterned, provided the target panel and predictions are fixed and the calibration subset is truly uniform. The theory does not turn a chronological split into that experiment. We use both designs to display the distinction, retain adverse findings, and separate a policy chosen from panel dimensions alone from later diagnostic comparisons.
+We characterize the event they can realize together, price the first relaxation and examine designs that enforce time coverage or economize on reference records. When two gases share a draw, we distinguish a loss for either gas from the number of distinct heats affected. The loss boundary is mathematical: a strict increase relative to baseline error. It is not a health or plant-safety threshold.
 
 \newpage
 \head{2\quad What the rank law does and does not solve}
 For a fixed cap rank \(b\), break ties deterministically and let \(J_b\) be its rank in the whole panel. The number of omitted positions before it is \(J_b-b\). Under simple random sampling this has a beta-binomial law with \(n-k\) trials and parameters \(b,k+1-b\), so its mean as a fraction of the omitted units is \(b/(k+1)\) \cite{oneill2025}. Ordered constraints and sampling with removal give a related expectation \cite{gartner2008,clarkson2020}. Neither the order law nor minimax regret is our contribution.
 
+G\"artner and Welzl \cite[Theorem 4.1]{gartner2001} give the full violator-count law for regular nondegenerate LP-type problems, including the \(b\)-smallest example. This also explains the dimension sum in Section 10.2: the two fixed-rank prefix lists, padded if necessary and compared lexicographically with smaller entries preferred, have a unique basis given by their union. Its size is at most \(b_1+b_2\); regularization bounds the count from above \cite[Lemma 3.4]{gartner2001}. We give a direct proof with attaining fitted actions. The signed breach map itself can fail LP-type locality (Appendix C.1).
+
 Design-based prediction and split-conformal batch coverage use related rank symmetries \cite{wieczorek2023,marques2025}. Lee et al.\ \cite{lee2026batch} use dynamic programming for structured functions of ordered scores. Hu et al.\ \cite{hu2026audit} give exact finite-population recursions over candidate defect totals for a fixed sequential policy. Here, even for a fixed total, different \emph{interleavings} of favorable and unfavorable signs change whether the fitted action can cross a cap. We optimize over that unobserved order, not merely over the total or a quantile of an ordered score function.
 
-Scenario risk \cite{campi2008,garatti2023}, expected loss control \cite{angelopoulos2024} and example-specific coverage policies \cite{gauthier26a} address distinct probability statements. Connections to heterogeneous-group regret \cite{mo2025} and heterogeneous harm \cite{suriyakumar23a} motivate our loss, but the event here counts baseline-relative failures of a single action, not shortfalls from a population optimum. In gas sensing, transfer and drift are well documented \cite{schauer2026,mercado2026field}; we ask how to constrain a transported correction, not whether those difficulties exist.
+Scenario risk \cite{campi2008,garatti2023} and sampling with discards \cite{romao2021} concern constraint violations. In particular, Romao et al.\ analyze a cascade of scenario programs; here the exception count can depend on signs in a single sample and risk counts omitted units in a fixed archive. Expected loss \cite{angelopoulos2024}, example-specific coverage \cite{gauthier26a}, group regret \cite{mo2025} and heterogeneous harm \cite{suriyakumar23a} are different targets. Drift and cross-site transfer motivate our application \cite{schauer2026,mercado2026field}.
 
 \minor{2.1\quad Moments, loss and safe interval}
 For each of \(n\) fixed units, let \(Y\) be its reference, \(b_0\) the baseline prediction, \(f\) the augmented prediction and \(\langle\cdot\rangle_i\) the average over the same records in unit \(i\). With \(e=Y-b_0\), \(u=f-b_0\), write
@@ -68,7 +71,7 @@ For each of \(n\) fixed units, let \(Y\) be its reference, \(b_0\) the baseline 
  B_i=\langle e^2\rangle_i,\qquad A_i=\langle eu\rangle_i,\qquad
  Q_i=\langle u^2\rangle_i>0,\qquad A_i^2\le B_iQ_i.
 \]
-These are fixed numbers; the analyst sees them only for labeled units. For a common \(x\in[0,1]\), the corrected prediction is \(b_0+xu\). Its improvement over baseline and unit-specific optimum are
+Assume the paired record mask and both predictions are known throughout. Then \(Q_i\) is observable without labels; \(A_i,B_i\) generally are not. For a common \(x\in[0,1]\), the corrected prediction is \(b_0+xu\). Its improvement over baseline and unit-specific optimum are
 \[
  g_i(x)=B_i-\langle(e-xu)^2\rangle_i=2A_ix-Q_ix^2,
  \qquad v_i=[A_i/Q_i]_0^1,
@@ -82,14 +85,14 @@ Equality is harmless. A zero baseline error implies \(A_i=0\) and \(s_i=0\); no 
 
 \newpage
 \head{3\quad A sharp envelope on an ordered panel}
-Let \(C\) be uniform over all \(N=\B nk\) subsets of size \(1\le k<n\), and \(a\) the number of \(\D\) units in \(C\). Choose a rank map \(r:\{0,\ldots,k\}\to\{0,\ldots,k\}\) \emph{before} observing \(C\). Set \(r(k)=0\). A zero rank switches off the correction. Otherwise let \(s^C_{(r(a))}\) denote the indicated smallest sampled cap. Define
+Let \(C\) be uniform over all \(N=\B nk\) subsets of size \(1\le k<n\), and \(a\) the number of \(\D\) units in \(C\). Choose a rank map \(r:\{0,\ldots,k\}\to\{0,\ldots,k\}\) \emph{before} observing \(C\). Set \(r(k)=0\). At rank zero set \(x_C=0\). Otherwise let \(s^C_{(r(a))}\) denote the indicated smallest sampled cap. Define
 \[
  m_C=\arg\min_{0\le x\le1}\max_{i\in C}\{g_i(v_i)-g_i(x)\},\qquad
  x_C=\min(m_C,s^C_{(r(a))}).
 \]
 For \(r(a)>0\), clipping solves the constrained problem: at most \(r(a)-1\) sampled units may strictly breach. The objective is strongly convex since each regret has curvature at least \(2\min_{i\in C}Q_i>0\). It decreases below \(\min_{i\in C}v_i\) and increases above \(\max_{i\in C}v_i\) within the domain, so \(m_C\) lies between them. An all-\(\D\) sample already gives zero.
 
-Define \(V(C)=\sum_{i\notin C}\I\{x_C>s_i\}\). We seek the largest possible \(\Pr\{V\ge h\}\) for \(1\le h\le n-k\), or \(\E[V/(n-k)]\). The supremum is over feasible paired moments, not restricted to the training mechanism of a particular fitted sensor. We may fix the total number \(d\) of \(\D\) signs or leave it unrestricted.
+Define \(V(C)=\sum_{i\notin C}\I\{x_C>s_i\}\). We seek the largest possible \(\Pr\{V\ge h\}\) for \(1\le h\le n-k\), or \(\E[V/(n-k)]\). The reference values range freely over the reals, with the paired record mask and both predictions held fixed. We may fix the total number \(d\) of \(\D\) signs or leave it unrestricted.
 
 \minor{3.1\quad The sign-order criterion}
 \lead{Theorem 1.} Sort units by nondecreasing cap with a fixed tie rule. For the resulting sign word \(w\), let \(U=h+t\) be the position of the \(h\)-th omitted unit, where \(t\) earlier positions were sampled. Define \(E_h(C,w)\) by the following joint conditions:
@@ -97,22 +100,36 @@ Define \(V(C)=\sum_{i\notin C}\I\{x_C>s_i\}\). We seek the largest possible \(\P
  t<r(a),\qquad \text{a sampled \(\PP\) lies strictly after \(U\)},\qquad
  c>0\ \text{or}\ a<r(a). \tag{1}
 \]
-For every feasible panel, \(\{V\ge h\}\) implies \(E_h\). For each fixed \(c>0\) and each word, a single feasible panel attains equality of the events for \emph{every} sample, map and \(h\). At \(c=0\) the same result holds for precisely the admissible words \(\D^d\PP^{n-d}\).
+For every feasible panel, \(\{V\ge h\}\) implies \(E_h\). For each fixed \(c>0\) and each word, a single feasible panel attains equality of the events for \emph{every} sample, map and \(h\). At \(c=0\) the same result holds for precisely the admissible words \(\D^d\PP^{n-d}\). This remains true conditional on \emph{any} fixed prediction pairs with \(Q_i>0\) if the unknown references may range over the reals.
 
 \lead{Necessity.} Breached omitted units form an initial segment of the omitted caps. Crossing \(s_U\) requires the sampled rank cap to exceed it, hence \(t<r(a)\). Also \(m_C\le\max_{i\in C}v_i\), \(v_i\le s_i\), and \(v_i=0\) on \(\D\). A favorable sampled unit with cap strictly above \(s_U\) is necessary. At zero tolerance all \(\D\) caps tie at zero and a rank inside the tie forces \(x_C=0\).
 
-\lead{Attainment for \(c>0\).} Take \(\gamma=1+\sqrt{1+c}\), \(\rho>2\gamma\), \(s_i=\rho^{i-n-1}\) and \(Q_i=1\). Set
-\[
- (A_i,B_i)=(s_i/\gamma,\ s_i^2/\gamma^2)\ \text{on }\PP,
- \qquad (A_i,B_i)=(0,\ s_i^2/c)\ \text{on }\D .
-\]
-Two records with \(u=1\) and errors \(A_i\pm\sqrt{B_i-A_i^2}\) realize these moments. Regrets are \((x-A_i)^2\), so \(m_C\) is the midpoint of the extreme sampled \(A_i\)'s. A later sampled \(\PP\) makes this midpoint exceed \(s_U\), as does the rank cap when \(t<r(a)\). The construction concerns feasible moments; it is not data augmentation.
+\lead{Why the two tests differ.} Suppose the first two omitted caps appear before the second sampled cap. A rank-two action could cross both, but if the only later sampled units are adverse then its fitted value cannot. Conversely, a favorable observation far to the right cannot lift a cap that has already bound. Both restrictions must hold for the same omitted position. The following construction makes these necessary restrictions sufficient on one panel, not on a different panel for each draw.
 
 \newpage
-\lead{Attainment at zero.} Put all \(\D\) first, with \(A_i=0\), \(B_i=1\), \(Q_i=1\). On \(\PP\) use \(Q_i=1,\ A_i=\rho^{i-n-1},\ B_i=A_i^2\) with \(\rho>4\). The positive caps are \(2A_i<1\). A sampled \(\PP\) after \(U\) makes the midpoint exceed \(s_U\); both rank tests in (1) ensure that the sampled cap exceeds it too, even inside the zero tie. This proves Theorem 1.\qed
+\minor{3.2\quad Sharpness with the predictions held fixed}
+\lead{Construction for \(c>0\).} Fix the actual vectors \(u_i\) of prediction differences, even if they contain just one record. Put \(q_-=\min_iQ_i>0,\ q_+=\max_iQ_i\),
+\(\gamma=1+\sqrt{1+c}\) and \(\beta=\sqrt{1+c}-1\). Assign the desired signs to the named units in the desired increasing cap order. Choose \(s_n=1/2\) and work backwards with
+\[
+ 0<s_i<\frac{q_-s_{i+1}^2}{4\gamma^2 q_+(1+2/\beta)},\qquad
+ \theta_i=\begin{cases}s_i/\gamma&\text{on }\PP,\\-s_i/\beta&\text{on }\D.\end{cases}
+\]
+Set \(Y_i=b_{0i}+\theta_i u_i\) record by record. Then \(A_i=Q_i\theta_i\) and \(B_i=Q_i\theta_i^2\); substitution gives exactly the cap \(s_i\). Every adverse unit here has a \emph{strictly} negative initial slope. The regret is
+\[
+ R_i(x)=Q_i\{(x-\theta_i)^2-(v_i-\theta_i)^2\},\qquad
+ v_i=\max(0,\theta_i).
+\]
+At \(x=s_U\) every term with nonnegative slope has \(\theta_i\le x\). Its regret is at most \(q_+x(1+2/\beta)\): a favorable term is bounded by \(q_+x^2\), and an adverse term has \(|\theta_i|\le1/\beta\). A later sampled favorable unit has \(\theta_i\ge s_{U+1}/\gamma>2x\), hence regret at least \(q_-s_{U+1}^2/(4\gamma^2)\), strictly larger. All terms active in the maximum therefore have negative slope. Its right derivative is negative, so \(m_C>s_U\). The rank condition gives a sampled cap strictly above \(s_U\) too.
 
-\lead{Lower endpoints.} For \(c>0\) take each \(B_i\) sufficiently large at fixed signs and \(Q_i=1\) to make all caps one. At \(c=0\) the unavoidable count is \((d-a)\I\{r(a)>a\}\): when the rank clears the tie there is a favorable unit, and every regret attaining the maximum at zero has strictly negative right derivative. Thus the chosen action is positive. Taking \(A=0\) on \(\D\), \(A=1\) on \(\PP\), and all \(B=Q=1\) makes only the unavoidable units breach.
+\lead{Construction for \(c=0\).} Place all \(\D\)'s first with \(\theta_i=-1\), yielding a tie at zero. On the \(\PP\) block use the preceding recursion with \(\gamma=2,\ \beta=1\), and \(\theta_i=s_i/2\). For positive \(s_U\) the same derivative argument applies. At a zero pivot, a sampled favorable unit has positive regret at zero while every adverse unit has zero regret. Again the right derivative is negative. The two rank tests in (1) clear the tie, proving simultaneous attainment.\qed
 
+\lead{What this proves.} The witness can require extremely separated caps. It proves an exact supremum over unrestricted responses, not plausibility of these values for a particular analyzer. In fact any support containing a neighborhood of the baseline still suffices: shrink \(s_n\) and, at zero, take \(\theta_i=-\delta\) on \(\D\), \(0<\delta\le1\) arbitrarily small. This need not cover quantized labels or a baseline on the support boundary.
+
+The construction is not an isolated equality. The signs are strict, the positive caps are distinct and the adverse tie at zero persists when \(c=0\). The unique minimizer is continuous in the labels. Finitely many strict crossings therefore persist in an open neighborhood, while necessity forbids any new ones. This need not give a useful noise margin.
+
+\lead{Lower endpoints with unrestricted labels.} For \(c>0\) take large positive or negative multiples of \(u_i\) as residuals to make every cap one. At \(c=0\) the unavoidable count is \((d-a)\I\{r(a)>a\}\). A rank clearing the zero tie entails a sampled favorable unit and a negative right derivative at zero. Taking \(\theta_i=-1\) on \(\D\), \(+1\) on \(\PP\), leaves only the unavoidable breaches.
+
+\newpage
 \head{4\quad One ordering for all sample compositions}
 \lead{Theorem 2.} For fixed \(d\), the exact worst-case numerator for \(\Pr(V\ge h)\) is the maximum additive score along a path from \((0,0)\) to \((n,d)\). At position \(i\), a letter \(u\in\{0,1\}\) (\(1=\D\)) increases the prefix \(\D\) count from \(x\) to \(z=x+u\). Write \(L=i-1,\ R=n-i,\ y=d-z,\ t=i-h\). At this omitted pivot define
 \[
@@ -129,6 +146,12 @@ At zero tolerance use just the prescribed \(\D\)-first path. Divide \(F_n(d)\) b
 \lead{Proof.} Choose \(p\) adverse and \(t-p\) favorable positions before the pivot, \(q\) adverse and \(k-t-q\) favorable after it. Requiring \(q<k-t\) retains the later favorable unit in (1). Every sample has exactly one \(h\)-th omission. For the mean, every breached omission contributes once. These local counts add on the \emph{same word}. Every retained state has a completion; its continuation depends only on the two counts, not the earlier order. Equation (3) therefore maximizes the score. Theorem 1 attains the result on the maximizing word.\qed
 
 \lead{Cost.} A direct implementation across all totals uses \(O(n^3k^2)\) arithmetic operations per tail or \(O(n^3k^3)\) for the mean, treating binomials as primitives. These are loose upper bounds; integer bit costs are additional. A returned word certifies attainment; the separate backward inequalities in the supplement verify the upper bound.
+
+
+\minor{4.1\quad Computing a certificate}
+For a requested tail, each path edge stores an integer number of draws. Backtracking one maximizing path supplies the ordering; a second computation bounds the value from above by potentials on the states. Equality of the two certificates proves the optimum for the requested input. For a mean, combine edge weights before optimizing: a single panel must realize all thresholds simultaneously. The same rule applies when a design randomizes among quotas.
+
+As a small example take \(n=4,k=2,h=1,\ c>0\), two favorable units and two adverse ones. In the order \(\D\D\PP\PP\), rank one can cross the first omitted cap in exactly the three draws avoiding position one. In the order \(\PP\PP\D\D\), one of those three draws contains only adverse units. Its fitted action is zero. An order-statistic calculation alone assigns the same three draws to both words.
 
 \newpage
 \head{5\quad Consequences for calibration design}
@@ -153,9 +176,9 @@ Every such map dominates \(r_*(a)=b+\I\{a=k-1\}\). For this smallest map the add
 
 \newpage
 \head{6\quad A design decision before observing outcomes}
-The primary design fixed four calibration weeks out of 24, a 1\% allowance relative to each week's baseline MSE, and an illustrative tail probability budget of \(1/5\). The threshold is the smallest \(h\) with \(\B{24-h}{4}/\B{24}{4}\le1/5\). The numerators are 2,380 at seven and 1,820 at eight, out of 10,626. Thus the budget concerns \emph{at least eight of 20 omitted weeks}, not any one of them. It is not a process specification.
+The primary design fixed four calibration weeks out of 24, a 1\% allowance relative to each week's baseline MSE, and an illustrative tail probability budget of \(1/5\). The threshold was chosen for feasibility: the smallest \(h\) with \(\B{24-h}{4}/\B{24}{4}\le1/5\). The numerators are 2,380 at seven and 1,820 at eight, out of 10,626. Thus the budget concerns \emph{at least eight of 20 omitted weeks}, not any one of them. It is not a process specification.
 
-The locked class consists of 35 nondecreasing maps with ranks \(1,\ldots,4\). The string \rmap{1112} denotes ranks \(1,1,1,2\) for \(a=0,1,2,3\); \(a=4\) always switches off. Maximize the sum of the four permitted ranks subject to the worst-case budget, taking the lexicographically largest map on a tie. This score measures relaxation, not predictive benefit. The fixed comparator is the largest feasible constant rank. Keep the chosen map at \(c=0\) and \(0.05\).
+The locked class consists of 35 nondecreasing maps with ranks \(1,\ldots,4\). The string \rmap{1112} denotes ranks \(1,1,1,2\) for \(a=0,1,2,3\); \(a=4\) always switches off. Maximize the sum of the four permitted ranks subject to the worst-case budget, taking the lexicographically largest map on a tie. This score gives every sign count equal weight, regardless of its probability. It is not utility. The fixed comparator is the largest feasible constant rank. Keep the chosen map at \(c=0\) and \(0.05\).
 
 \begin{center}
 {\small\sffamily\color{tone}\makebox[425pt]{Map\hspace{26pt}Minimum budget for this preferred map\hfill Sum}}\par
@@ -170,20 +193,92 @@ The locked class consists of 35 nondecreasing maps with ranks \(1,\ldots,4\). Th
 \lead{Randomizing ex ante (post hoc).} Mixing over the 35 positive nondecreasing maps changes the problem. Averaging risk over an independent seed and the subset permits an expected rank sum of 4.465 versus 4.432 for mixtures of constants. This small mathematical gain is not an error reduction or a guarantee for each seed. Supplement R gives the exact primal and dual certificates. We did not substitute this mixture for the locked rule.
 
 \newpage
-\head{7\quad Sensor panels and evaluation}
-\lead{Sequence of decisions.} The primary policy and the schema for A were recorded within the project before its model fit. This was not public preregistration. The present implementation and manuscript were prepared after the outcomes were visible. B and C are supplementary; C was added after seeing A and B. We specified each raw-data construction before its corresponding fit. Device conversion, unrestricted tables, the \rmap{1112} replay, randomization and prefix-length sweeps are retrospective. No panel was substituted for A.
+\minor{6.1\quad Which weeks should be labeled?}
+The previous calculation fixes the draw law. A network operator may choose that law using recorded costs, dates or the fixed predictions themselves. Write \(p_C\) for any precommitted probability on the \(k\)-subsets. The rule \(r\) is unchanged; neither the draw nor the table uses unrecovered reference values. Let \(\mathcal R_h(p,r)\) be the largest tail probability over the references in Theorem 1. We impose no restrictions linking signs, costs and ranks.
 
-\lead{Model pair.} Fit baseline and augmented ridge regressions separately using source-training means and population standard deviations. Minimize mean squared loss plus \(0.3\) times squared slope norm, with unpenalized intercept. Freeze both regressions. Pair predictions on identical records; average within each target unit and then equally across units. No refitting, threshold search or destination standardization is used. The response and features refer to the same measurement period. The question is calibration, not forecasting.
+\lead{Theorem 4 (design).} Uniform sampling minimizes \(\mathcal R_h(p,r)\) for every fixed table. For a constant rank \(b\) with the all-adverse exception, at either tolerance regime,
+\[
+ \mathcal R_h(p,b)=\max_{|J|=h+b-1}\;\sum_{C:\,|C\cap J|<b}p_C. \tag{5}
+\]
+For \(b=1\) the uniform minimizer is unique exactly when \(h\ge k\) or \(h=n-k\). It is also unique for the positive-tolerance table \rmap{1112} at \(n=24,k=4,h=8\).
+
+\lead{Proof.} Take a worst sign order for uniform sampling. Assign the ordered positions to unit names by a uniform permutation, using the fixed-vector construction for each assignment, not by moving actual measurements across sites. At zero tolerance, permuting the tied adverse units has no effect: a rank clearing the tie crosses the whole adverse block and any lower rank is off. For any named sample the average event probability over permutations is the uniform optimum. Summing against \(p_C\) preserves this average; some assignment does at least as badly. This is a symmetrization argument, familiar from finite-population estimation \cite{malinovsky2011}.
+
+For constant \(b\), the \(h\)-th omission must precede the \(b\)-th selection. Equivalently the first \(h+b-1\) positions contain fewer than \(b\) selections. Conversely, place \(J\) first and use all favorable signs. Theorem 1 realizes all such events simultaneously. Appendix C proves the uniqueness statements.\qed
+
+\lead{Implications.} No design with the same fixed table can rescue \rmap{1112} at the 20\% budget. A deterministic prefix can fare much worse. For \(c>0\), whenever some \(a<k\) has \(r(a)>0\), place all omissions first and use \(a\) sampled adverse signs. Every omission then breaches. For \(c=0\) the same worst risk of one holds if any \(r(a)>a\), by making every omission adverse. Otherwise the rule is off. These adversarial assignments do not predict actual prefix performance.
+
+\lead{Fix the event first.} Inverting (5) after the original analysis gives a different planning question. With \(n=24\), rank one and budget \(1/5\), the least \(k\) satisfying \(\B{24-h}k/\B{24}k\le1/5\) is \(20,13,8,4\) for \(h=1,2,4,8\), respectively. Thus controlling \emph{any} breach at this level requires labels for 20 weeks, leaving four to evaluate. Changing \(k\) also changes the denominator of a breach fraction.
+
+\newpage
+\minor{6.2\quad Representing both periods changes the price}
+Partition \(n\) units into known groups of sizes \(n_g\). Choose quota vector \(q=(q_g)\) with probability \(\pi_q\), \(\sum_g q_g=k\), then sample uniformly and independently within each group. Each compatible draw has mass \(\pi_q/Z_q\), \(Z_q=\prod_g\B{n_g}{q_g}\). The policy still uses the overall sampled adverse count. Fixed quotas are the single-vector special case.
+
+\lead{Proposition 5.} The exact worst tail is a longest-path score on prefixes of \((\text{group},\text{sign})\) words. Fix the adverse total within each group. A state records the number of each letter used. For a candidate omitted pivot at \(i\), let \(D_g^-,P_g^-\) and \(D_g^+,P_g^+\) be the numbers of each sign strictly before and after it. For each \(q\) sum
+\[
+ \frac{\pi_q}{Z_q}
+ \prod_g\B{D_g^-}{u_g}\B{P_g^-}{v_g}\B{D_g^+}{w_g}\B{P_g^+}{z_g}
+ \tag{6}
+\]
+over nonnegative counts with \(u_g+v_g+w_g+z_g=q_g\). Retain exactly the terms satisfying
+\[
+ \textstyle\sum_g(u_g+v_g)=i-h<r(a),\quad
+ a=\sum_g(u_g+w_g),\quad\sum_g z_g>0,\quad c>0\ \text{or}\ a<r(a).
+\]
+Add across quotas on the edge, then maximize along one word and over totals. Require all adverse letters first at zero tolerance.
+
+\lead{Proof.} The product counts ways of drawing the four classes in each group independently. Every qualifying draw has one pivot. The remaining counts and all subsequent edge weights are fixed by the prefix counts, as in (3). A single cap construction attains the marked events for every quota. Optimizing separately and then mixing could choose incompatible orderings. For the mean, drop the equality to \(i-h\), retaining the strict rank test, and divide by \(n-k\). For \(G\) groups and fixed totals there are at most \((n+1)^{2G}\) states, before pruning. This method is suited to few strata.\qed
+
+\lead{Why the interaction matters.} Split 24 weeks into two groups of 12 and draw two from each. This removes the \(2\B{12}4=990\) draws of 10,626 that miss one half. At \(h=8\), rank-one risk rises from 17.13\% to \(784/4,356=18.00\%\), while \rmap{1112} jumps from 32.20\% to \(2,156/4,356=49.49\%\). One attaining order has eight early-group adverse units, one late-group favorable unit, eleven late-group adverse units, then four early-group favorable units. This is cap order, not calendar order.
+
+Unlike stratified tests that combine group \(p\)-values over allocations \cite{ottoboni2018}, (6) counts events for one shared action. Appendix D gives the cost of a lottery over quotas and a direct check without dynamic programming.
+
+\minor{6.3\quad A case where the tail maxima can be added}
+With fixed quotas and rank one, a group avoids its first \(x_g\le n_g-q_g\) positions with probability
+\[
+ \frac{\B{n_g-x_g}{q_g}}{\B{n_g}{q_g}}
+ =\prod_{j=0}^{x_g-1}\left(1-\frac{q_g}{n_g-j}\right).
+\]
+Factors decrease weakly within groups. Merge the lists in decreasing order, preserving order at ties. Each prefix of length \(h\) uses feasible group prefixes and maximizes the product in (5). Append the remaining units. This all-favorable order attains every tail. Summing the first \(n-k\) prefix products and dividing by \(n-k\) gives the sharp mean fraction, \(17,809/87,120\) in the example. This argument does not extend directly to quota lotteries or higher ranks.
+
+\newpage
+\head{7\quad Sensor panels and evaluation}
+\lead{Sequence of decisions.} The primary policy and the schema for A were recorded within the project before its model fit. This was not public preregistration. The present implementation and manuscript were prepared after the outcomes were visible. B, C and R are supplementary; C followed A and B, R followed C. We specified each raw-data construction before its corresponding fit. Device conversion, unrestricted tables, the \rmap{1112} replay, randomization and prefix-length sweeps are retrospective. No panel was substituted for A.
+
+\lead{Model pair.} Fit baseline and augmented ridge regressions separately using source-training means and population standard deviations. Minimize mean squared loss plus \(0.3\) times squared slope norm, with unpenalized intercept. Freeze both regressions. Pair predictions on identical records; average within each target unit and then equally across units. No target refitting, threshold search or destination standardization is used. The response and features refer to the same measurement period. The question is calibration, not forecasting.
 
 \lead{A. Urban CO, Italy.} The Air Quality archive \cite{airuci,devito2008} supplies 9,357 hourly timestamps. We dropped 117 partial-week hours and 2,007 incomplete full-week records, including missing-value codes. Use the first 31 full weeks from 15 March 2004 for training (3,734 hours) and the next 24 from 18 October 2004 for evaluation (3,499 hours, at least 48 per week). The nominal CO channel PT08.S1, temperature and relative humidity form the baseline. Add channels S2--S5. CO is in \(\mathrm{mg/m^3}\); the original benzene study is not our target.
 
 \lead{B. Chamber CO.} For 13 temperature-modulated runs \cite{moxuci,burgues2018lod,burgues2018mox}, form 100 exposure summaries per run. Average log resistances separately by heater state over seconds 300--780 within each post-purge 900-second slot, excluding the right endpoint. Use seven Figaro channels and environmental covariates; add seven FIS channels. Train on run one, evaluate runs 2--13 (1,200 exposures). The label is recorded chamber CO in ppm, not a second flue-gas analyzer. All runs share the array and chamber.
 
-\lead{C. London \(\mathrm{NO_2}\).} The network archive \cite{londondata,mercado2026field} pairs nodes 3 and 5 with TH2 (Mile End Road) and TH7 (King Edward Memorial Park). Use a GM-102B channel, temperature and relative humidity; add Alphasense B43F working and auxiliary voltage channels. Average complete sensor records into UTC quarter-hours with at least ten readings and match reference times exactly. Require 12 of 16 matched quarters per four-hour block and 32 of 42 blocks per target week. Four-hour averaging attenuates but does not resolve a reported clock offset of up to 23 minutes.
+\lead{C. London \(\mathrm{NO_2}\).} The network archive \cite{londondata,mercado2026field} pairs nodes 3 and 5 with TH2 (Mile End Road) and TH7 (King Edward Memorial Park). Use a GM-102B channel, temperature and relative humidity; add Alphasense B43F working and auxiliary voltage channels. Average complete sensor records into UTC quarter-hours with at least ten readings and match reference times exactly. Require 12 of 16 matched quarters per four-hour block and 32 of 42 blocks per target week. Averaging addresses possible timing error. The archive reports up to 23 minutes of displacement in node 3's PM$_{2.5}$ series, not a measured NO$_2$ lag.
 
 Train on one site from 21 April 2025. On 20 October 2025 switch to the other site for evaluation through 7 June 2026 inclusive. Of 33 target weeks, 21 and 19 were eligible in the \(3\to5\) and \(5\to3\) directions. The respective training/target block counts were 1,080/859 and 928/778. Use the June data snapshot; reference labels can be revised. The two directions share a network. Neither isolates a hardware effect from site, season or selection by data availability.
 
-\lead{Scoring.} For each panel enumerate all four-unit samples and separately use the earliest four eligible units. On B and C choose \(h\) by the same size-only formula as on A. Chronological splits receive no such certificate. Four units need not cost the same: in A they include 351--664 retained hourly pairs (565 for the prefix). We assume known eligibility; choosing cheaper weeks would change the sampling law.
+\lead{Scoring.} For each panel enumerate all four-unit samples and separately use the earliest four eligible units. On B, C and R choose \(h\) by the same size-only formula as on A. Chronological splits receive no such certificate. Four units need not cost the same: in A they include 351--664 retained hourly pairs (565 for the prefix). Here eligibility is known; the alternative draw laws are analyzed separately.
+
+\newpage
+\minor{7.1\quad A same-device transfer and a second draw design}
+\lead{R. Rouen \(\mathrm{NO_2}\).} To separate a change of device from a change of setting, we added an archive in which the \emph{same} instrument was moved between sites. The two comparisons use version 2 of the ATMO Normandie data \cite{rouendata,thulliez2023}. Device ASE4 moved from SUD3 to QDP (R1, the designated primary external case); ASE12 moved in the opposite direction (R2). These movements do not isolate site from time or from the effects of relocation. The two devices share the network, stations and season.
+
+The designated devices, windows and filters were recorded after the earlier panels had been analyzed, but before retrieving the two data files for fitting. Use reported UTC hours from 1--28 November 2021 for source training and 13 Monday-to-Sunday weeks from 20 December 2021 through 20 March 2022 for the destination. Keep the matching station's reference and six finite sensor fields on the correct site. Baseline features are the sensor's \(\mathrm{NO_2}\) signal, temperature and relative humidity; add NO, CO and oxidant signals. Preserve finite negative readings. Require at least 336 training hours and 96 per test week. Both devices retain all 13 weeks, with 511/2,077 and 645/2,148 training/test hours. A reference is an hourly mean in \(\mathrm{\mu g/m^3}\).
+
+\lead{Design comparison.} For A, B, both variants of C and R, retain the original size-based \(h\). Split the eligible units into the first \(\lceil n/2\rceil\) and the rest. Compare uniform sampling with a two-plus-two quota and a single chronological prefix, all at the same \(k=4\). No sign or score selects a split. Quota sampling enforces representation of both halves, not equal probability of selection for each unit when the halves differ in size.
+
+\begin{center}\small
+\setlength{\tabcolsep}{7pt}
+\begin{tabular}{@{}lrrrcrr@{}}
+\toprule
+&&\multicolumn{2}{c}{Rank one}&&\multicolumn{2}{c}{\rmap{1112}}\\
+\cmidrule(lr){3-4}\cmidrule(l){6-7}
+Panel size & \(h\) & Uniform & Quota && Uniform & Quota\\
+\midrule
+\quotaDesignRows
+\bottomrule
+\end{tabular}\end{center}
+\captiontext{Table 1}{Sharp probabilities (\%) of at least \(h\) breaches at positive tolerance, unrestricted signs. Entries are extrema over all reference values, not observed rates. The 20\% limit allows only rank one among the 35 positive nondecreasing maps in every row under either draw law.}
+
+A second, post hoc study uses the first panel's record counts to assign unequal probabilities to the four-week draws. Its optimization uses only the counts, not the fitted gains, but both had been seen. No rank or draw design is presented as selected by a fresh test panel.
 
 \newpage
 \head{8\quad A zero batch tail can hide frequent losses}
@@ -199,7 +294,7 @@ Rule & Mean \(x\)& Breaches & Any & Gain & Downside & Worst regret\\
 \bottomrule
 \end{tabular}
 \end{center}
-\captiontext{Table 1}{A, uniform samples, \(c=0.01\). Breaches count 212,520 omitted positions with repetition; Any counts draws with at least one breach. Gain and downside average \(g_i(x_C)\) and \(\max(0,-g_i(x_C))\); worst regret averages the within-draw maximum of \(g_i(v_i)-g_i(x_C)\) over omitted units. Loss quantities are in \((\mathrm{mg/m^3})^2\). All eight batch-tail counts are zero.}
+\captiontext{Table 2}{A, uniform samples, \(c=0.01\). Breaches count 212,520 omitted positions with repetition; Any counts draws with at least one breach. Gain and downside average \(g_i(x_C)\) and \(\max(0,-g_i(x_C))\); worst regret averages the within-draw maximum of \(g_i(v_i)-g_i(x_C)\) over omitted units. Loss quantities are in \((\mathrm{mg/m^3})^2\). All eight batch-tail counts are zero.}
 
 Baseline, half and full use \(x=0,1/2,1\). Mean takes \([\sum_{i\in C} A_i/\sum_{i\in C} Q_i]_0^1\). Cap alone takes the smallest sampled cap even if all signs are adverse. The capped rules clip their optima there.
 
@@ -214,6 +309,31 @@ Capping minimax lowered the count from 33,999 to 26,922 but reduced gain from 0.
 \captiontext{Figure 2}{Percent of draws with at least \(h\) breaches by count threshold \(h\) (horizontal), capped minimax, rank one, \(c=0.01\). Nested bars share a baseline; equal heights are intentional. In A the first two empirical tails attain their upper bounds but every tail above four vanishes. In London \(5\to3\), all 15 empirical tails meet the much tighter bound using the true population adverse count. This count would not generally be known.}
 
 For A, 8,855 of 10,626 draws have at least one breach (83.33\%). The first-four prefix instead gives \(x=0.9986\) and four breaches among 20 later weeks. With the same rank at \(c=0\) and \(0.05\), the uniform counts are 26,950 and 26,706; the respective gains are 0.1578 and 0.1815. Changing \(c\) changes both the event and the action.
+
+\newpage
+\minor{8.1\quad What is the price of cheaper reference recovery?}
+For A, take a week's known number of paired records as a workload proxy \(w_i\). The draw cost is \(W_C=\sum_{i\in C}w_i\). This assumes equal effort per record and known availability; if locating a missing record itself costs time, the proxy can fail. With \(n=24,k=4,h=8\), keep the rank-one rule and 20\% risk limit. We distinguish minimizing mean burden from limiting the largest possible draw.
+
+\lead{Hard ceilings.} Drawing uniformly among \(W_C\le576\) (six days per week on average) leaves 4,407 possible subsets. Of these, 1,301 miss the eight highest-cost units. Equation (5) and the exchange argument below give a worst risk of 29.52\%. Among designs uniform over all draws at or below a ceiling, the smallest feasible limit is 646 records: 1,798 of 9,024 draws can fail. Other sampling laws need not obey this floor.
+
+\lead{Weighting by total workload.} Let per-draw masses be nonincreasing in \(W_C\). In (5) a maximizing \(J\) consists of the most expensive units. Swap out a cheaper member for a costlier nonmember. The only changing pairs of draws select one of the two and have \(b-1\) other hits. The cheaper draw now enters the event and its costlier partner leaves, so the probability cannot fall. Repeating proves the claim, including ties.
+
+Such a design mixes uniform draws under different ceilings. If a named draw at distinct cost \(t_j\) has probability \(g_j\), the mass on ceiling \(t_j\) is \(N_j(g_j-g_{j+1})\), where \(N_j\) counts affordable draws, levels increase and we take the next mass to be zero beyond the last level. Telescoping recovers the masses. A common worst set makes risk linear in the mixture. Among all 253 ceilings the optimal mixture puts \(342587/784325\) on 597, the remainder on 664. Appendix D gives a certificate and the less restrictive problem.
+
+\begin{center}\small
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Draw design & Mean rows & Max rows & Worst (\%) & Any (\%) & Gain\\
+\midrule
+\costDesignRows
+\bottomrule
+\end{tabular}\end{center}
+\captiontext{Table 3}{Rank one. Worst is the sharp probability of at least eight breaches, rounded. Any and Gain are measured on A at \(c=0.01\); all measured eight-breach probabilities are zero. The uniform 576-row design violates the risk budget.}
+
+\lead{An exact hard budget.} With arbitrary probabilities, 573 rows suffice and 572 do not. Appendix D proves this with two finite lotteries. The displayed minimum-cap witness also nearly minimizes worst risk at 573. Minimizing mean burden under that cap instead costs 554.58 rows, about 2.43 above the 552.15 obtained without a hard cap. These last two means have certified gaps below 0.000002 rows.
+
+Without the hard cap one draw can still require 664 rows. The near-minimum-mean design saves 31.02 rows on average versus uniform sampling, but its measured chance of any breach rises and its gain falls. Cheaper recovery changes \emph{which} weeks remain to score. These are policy-specific held-out averages, not paired effects on a common fixed test set.
 
 \newpage
 \head{9\quad When all active samples use the last week}
@@ -232,13 +352,36 @@ Panel & \(n\)& \(d\) & At risk & Gain at \(x=1\)& \(h\) & Tail / draws & Off\\
 \bottomrule
 \end{tabular}
 \end{center}
-\captiontext{Table 2}{At risk counts units with \(s_i<1\) at \(c=0.01\). Tail and Off are counts under rank-one capped minimax, with Off indicating \(x_C=0\). Gains have squared response units: urban \(\mathrm{mg/m^3}\), chamber ppm and London \(\mathrm{\mu g/m^3}\), each squared. Do not pool across scales.}
+\captiontext{Table 4}{At risk counts units with \(s_i<1\) at \(c=0.01\). Tail and Off are counts under rank-one capped minimax, with Off indicating \(x_C=0\). Gains have squared response units: urban \(\mathrm{mg/m^3}\), chamber ppm and London \(\mathrm{\mu g/m^3}\), each squared. Do not pool across scales.}
 
 \lead{B.} Every chamber run improves under the full action. The weak constraint is never tested there. B is informative about the two fitted predictors, not the benefit of count adaptation.
 
 \lead{C, raw.} The full action degrades mean accuracy in both directions. In \(3\to5\), only two of 21 weeks are adverse yet 15 would breach at full correction. Rank-one capping with four calibration weeks gives mean gain 16.353 over the uniform subsets. In \(5\to3\), the only favorable unit is the last of 19 eligible weeks. Every proper chronological prefix, not just the first four weeks, therefore switches off. Of the uniform samples, \(\B{18}3=816\) include the last week and activate. Every such action is tested entirely on earlier weeks. Treating those results as performance on the future would reverse time.
 
 \lead{A stress test, not a permitted policy.} On these 816 active draws the adverse count is always three, so \rmap{1112} acts like fixed rank two. It raises the number of breaches from 3,060 to 6,120 among 58,140 omitted positions and the count of \(V\ge6\) from 220 to 550 of 3,876 draws. The corresponding mean fractions are \(1/19\) and \(2/19\), and both maps attain every known-\(d\) tail bound. Nonetheless the unconstrained minimax action is below the second cap on four active draws. Attaining a count bound does not imply that every action hits its cap. The raw \(3\to5\) panel cannot enter the rank-two branch at all.
+
+\newpage
+\minor{9.1\quad When the batch tail is nonzero}
+\lead{A selector check on London.} The \(5\to3\) raw transfer is a counterexample to choosing capped minimax by default. The capped mean-gain rule switches off on \emph{all} 3,876 draws. It gives zero gain and no breaches, compared with \(-0.153\) gain and 3,060 breached positions under capped minimax. It even has lower average maximum omitted regret, 3.060 versus 3.438. Minimizing the largest regret in the labeled subset need not minimize it elsewhere.
+
+In \(3\to5\) the capped mean has 935 of 5,985 draws with \(V\ge7\), versus 966 for capped minimax. Its gain is slightly larger (16.383 versus 16.353), but average maximum regret is also larger (166.791 versus 166.630). These comparisons were examined after the transfer failures were known. No single selector dominates on all objectives.
+
+\lead{Rouen.} At full correction the two devices achieve positive mean gains of 68.978 and 14.893. Only one of 13 weeks can exceed the loss allowance on R1. On R2 four can, exactly enough for the size-based event \(V\ge4\). The measured probability need not equal either the other device's result or the theoretical maximum.
+
+\begin{center}\small
+\setlength{\tabcolsep}{5.5pt}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Device & Draw & Any & \(V\ge4\) & Sharp upper & Gain & Max regret\\
+\midrule
+\rouenRows
+\bottomrule
+\end{tabular}\end{center}
+\captiontext{Table 5}{Same-device transfers, rank-one capped minimax at \(c=0.01\). Any and \(V\ge4\) count draws. Upper entries use no sign information. A prefix is one split and receives no randomization bound. Gain and mean maximum regret are in \((\mathrm{\mu g/m^3})^2\).}
+
+On R2 the quota design raises the observed probability from 16.08\% to 17.14\%, below its own upper limit of 19.05\%. The prefix has no breach but gains only 2.285. The capped mean gives 121 and 58 batch events under the uniform and quota designs, more than capped minimax's 115 and 54. This reverses the comparison on raw London data.
+
+R1 has no adverse units and R2 has two, at weeks 3 and 9. Neither can activate the three-adverse branch of \rmap{1112}. Rouen therefore supplies a nonzero batch endpoint for the fixed rule, not empirical evidence of a benefit from sign adaptation. The two moves are not independent replications of a sensor mechanism.
 
 \newpage
 \head{10\quad How representation and history change the picture}
@@ -254,7 +397,7 @@ Panel & Gain & Breaches & Gain & Breaches & Changed & Gain\\
 \bottomrule
 \end{tabular}
 \end{center}
-\captiontext{Table 3}{Capped minimax, \(c=0.01\). Breaches use omitted positions as the denominator. Changed counts samples with a different action under the diagnostic \rmap{1112}. The locked budget does not allow this map. Only the uniform columns average over draws.}
+\captiontext{Table 6}{Capped minimax, \(c=0.01\). Breaches use omitted positions as the denominator. Changed counts samples with a different action under the diagnostic \rmap{1112}. The locked budget does not allow this map. Only the uniform columns average over draws.}
 
 \lead{Device conversion, post hoc.} Raw auxiliary voltage fell outside the source training range in 833 of 859 and 737 of 778 target blocks. Following the published device conversion convention \cite{londoncode,mercado2026field}, replace both voltages with a single temperature-corrected concentration estimate using each device's electrode offsets and sensitivity magnitude. Retain negative estimates. The converted feature is outside its own training range in 0 and 28 blocks. The source fit is recomputed; the baseline, retained records and split do not change.
 
@@ -273,24 +416,76 @@ Transfer & \(n\)& \(d\)& Positions & \(c=0\)& \(10^{-8}\)& \(0.01\)& \(0.05\)& G
 \bottomrule
 \end{tabular}
 \end{center}
-\captiontext{Table 4}{Historical BOF replay. The four tolerance columns count strict breaches for rank-one capped minimax. Gains use archived squared response scales; gas units are unresolved. The same heats recur across comparisons.}
+\captiontext{Table 7}{Historical BOF replay. The four tolerance columns count strict breaches for rank-one capped minimax. Gains use archived squared response scales; gas units are unresolved. The same heats recur across comparisons.}
 
 At \(c=0\) a sampled adverse unit forces the first-rank action to zero. Even \(10^{-8}\) can release the tie: the \(6\mathrm B\to6\mathrm C\) CO$_2$ count rises from four to 16 and the \(6\mathrm C\to6\mathrm B\) CO count from zero to three. A larger allowance need not reduce actual breaches when the decision also changes.
 
 \newpage
-\minor{10.2\quad Two additional historical stress tests}
+\minor{10.2\quad Two gases from the same heat}
+A furnace draw reveals both CO and CO$_2$. Fit the two actions separately using the \emph{same} \(k\)-subset. Let \(F_j\) be the set of omitted heats breaching the tolerance for gas \(j\). Two questions differ:
+\[
+ U=\max(|F_1|,|F_2|),\qquad H=|F_1\cup F_2|.
+\]
+A breach for one gas on each of two different heats can have \(U=1\) but \(H=2\). No independence across gases is assumed. We allow arbitrary real references for each output, without joint chemical constraints, and keep fixed predictions with \(Q_i>0\) for each.
+
+\lead{Proposition 6.} Under uniform sampling with fixed ranks \(b_1,b_2\), the sharp number of draws with \(H\ge h\) equals \(T_{b_1+b_2}(n,k,h)\) if \(b_1+b_2\le k\), and \(N\) otherwise. For rank one on both gases the sharp counts for the two questions are
+\[
+ \begin{aligned}
+ U\ge h:\quad &2\B{n-h}k-\B{\max(0,n-2h)}k,\\
+ H\ge h:\quad &\B{n-h}k+h\B{n-h-1}{k-1}.
+ \end{aligned}\tag{7}
+\]
+Reversing one cap order relative to the other and using favorable witnesses attains these bounds for every \(h\). Uniform sampling is minimax by the joint permutation of unit names, as in Theorem 4.
+
+\lead{Proof.} For \(U\) at rank one, each gas requires missing its first \(h\) positions. Inclusion--exclusion is maximized when these two sets cover as many heats as possible. Reversal does this.
+
+For \(H\), condition on position \(i\) of the \(b_1\)-th selection in the first order. At most \(i-b_1\) omitted heats precede it. Any further affected heats lie in the suffix after \(i\). In the second order restricted to that suffix, at most the omissions before its \(b_2\)-th selection can breach, or all omissions if there are fewer selections. The remaining \(k-b_1\) selections are uniform in the suffix. Thus this conditional upper law does not depend on its internal order. Reversal puts the suffix first, so Theorem 1 realizes the whole bound in both streams.
+
+Under reversal, the affected positions occupy the first \(b_1\) and last \(b_2\) gaps between selections, including exterior gaps. The \(k+1\) gaps form a uniform weak composition of \(n-k\): inserting the selections recovers exactly one sample. Their lengths are exchangeable, so their sum over those gaps has the order-statistic law at rank \(b_1+b_2\) from Section 5.2, or covers every omission if the gap sets exhaust the list.\qed
+
+\begin{center}\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Target & \(h\)& CO & CO$_2$ & \(U\) observed & \(U\) upper & \(H\) observed & \(H\) upper\\
+\midrule
+\jointRows
+\bottomrule
+\end{tabular}\end{center}
+\captiontext{Table 8}{Paired historical replay, \(k=2,\ c=0.01\), rank one. Entries count draws with the specified count at least \(h\). The denominator is 15 for 6C and six for 6B. Upper counts do not use omitted labels.}
+\newpage
+\minor{10.3\quad What the two-output calculation changes}
+With six target heats and \(h=3\), each gas separately has a worst probability \(3/15\). The observed counts are three for CO and two for CO$_2$, on disjoint draws. The chance that \emph{either} reaches three is \(5/15\), above the 20\% single-output limit and below its own \(6/15\) bound. Counting distinct affected heats has an even larger worst probability, \(9/15\). With four target heats and \(h=2\), the observed answers actually differ: \(1/6\) versus \(2/6\).
+
+Knowing both adverse totals need not rescue the individual limit. At positive tolerance and rank one, if \(d_j\le h+k-1\), put as many adverse signs as possible in that gas's first \(h\) positions. Fewer than \(k\) remain, so every avoiding sample includes a later favorable unit. Thus the first line of (7) stays sharp at the observed totals in both examples. This sufficient condition is not necessary. Enumerating sign assignments and relative orders at the observed totals recovers both upper columns of Table 8 in every row. This check uses positive tolerance; at zero the adverse tie changes the event.
+
+For six target heats we can certify \(\Pr(U\ge4)\le0.20\), not \(\Pr(U\ge3)\le0.20\). Neither historical target can certify any nonvacuous threshold for \(H\) under the unrestricted bound. For an illustrative panel of ten new heats the worst chance of any breach for either gas is \(1-\B{k}{2}/\B{10}{2}\); the same limit would require \(k=9\), leaving just one to score. This is a consequence of the chosen event and policy, not a sample-size recommendation. No such new panel was acquired.
+
+\minor{10.4\quad Two additional historical stress tests}
 \lead{Sensor drift.} In UCI 270 \cite{driftuci,vergara2012,rodriguez2014}, the 13,910 measurements contain 128 indexed features. Compare the first 64 with all 128 for concentration prediction. For each gas code 1--5, train on each pair of batches from 1--3 and retain batches 4--5 as source holdouts. Code 6 lacks batches 3--5. With batches 6--10 as the target, use two calibration batches, \(c=0.01\) and first-rank capped minimax. Ten of 15 settings have positive uniform mean gain; 11 have at least one breached position. Six display both. With the first two target batches as the prefix, these counts become 11, nine and six. The 15 settings share data and are not independent replicates.
 
 \lead{Gas turbine.} For UCI 551 \cite{turbineuci}, fit models on 2011--12 using ambient temperature, pressure, humidity and energy yield; add five operating variables. Use 2013 for calibration and 2014--15 for ordered testing. First-rank capped minimax at \(c=0.01\) keeps the full CO correction (mean gain 0.803) and switches the nitrogen-oxide correction off. With 2014 also used for calibration, nitrogen-oxide gain is 0.525 on 2015 alone. This sensitivity consumes a test year. One or two held years cannot establish future performance.
 
-\head{11\quad Interpretation and reproducibility}
-A rank rule can be chosen before measurement from a finite-population risk budget. It cannot resolve whether the auxiliary channel is useful or well calibrated. The distinction matters here: the locked policy coincides with a fixed comparator, its main batch event was impossible on the observed panel, and capping sometimes increased regret. The London sign pattern shows exactly how a chronologically unavailable sample can account for every nonzero action. A useful follow-up would fix a meaningful harm threshold and event size \emph{with} a measurement operator, then randomize reference recovery on a separate archived panel. Forward validation would require a distinct design.
 
-No outside archive with matched BOF flame spectra, CO, CO$_2$, oxygen histories and independent heat identities was verified. Related furnace studies \cite{gao2026,an2026} do not supply such validation here. The contest workbook timing ambiguity, unresolved gas scale and prior use of all ten heats remain limitations. A shared spectral grid cannot establish either duplication or independence. The non-BOF archives support the calculation only, not an assertion of industrial transfer, transport delay or plant safety.
+\minor{10.5\quad Boundary of the furnace evidence}
+No outside archive with matched BOF flame spectra, CO, CO$_2$, oxygen histories and independent heat identities was verified. Related furnace studies \cite{gao2026,an2026} do not supply such validation here. The contest workbook timing ambiguity, unresolved gas scale and prior use of all ten heats remain limitations. A shared spectral grid cannot establish either duplication or independence. The non-BOF archives test the calculation only, not industrial transfer, transport delay or plant safety.
 
-\lead{Verification.} The code reports integer extremal counts and attaining words separately from floating-point sensor replay. A second solver checked 840 map and 1,088 panel certificates using 635,759 edge inequalities. Independent high-precision replay agreed on all 184 empirical tails and breach counts in all 1,508 performance rows. Separate small-grid enumeration and geometric loss checks test the implementation, not the truth of the theorem. Source hashes, inclusion logs, ordered moments, every comparator and the analysis chronology are in the accompanying archive.
+\newpage
+\head{11\quad What the bound protects}
+The event \(V\ge h\) concerns a number of omitted weeks, not the cost of their losses. In the urban archive, the original choice \(h=8\) was determined by what four recovered weeks could certify under a 20\% limit. It was not determined by what an operator could tolerate. With only four vulnerable weeks, the target was too coarse to distinguish the fitted rules. Recovering more units for a fixed \(h\) and assigning a higher acceptable risk are different decisions.
 
-{\small\lead{Data credit.} Government reference data from stations TH2 and TH7 were obtained from the Environmental Research Group of Imperial College London using data from the London Air Quality Network, under the Open Government Licence v2.0. The node archive uses CC BY 4.0. The UCI data records and use restrictions are identified in the supplement. The package contains derived scores, not raw sensor streams.\par}
+\lead{Why fewer breaches can accompany more affected draws.} In A, week 19 (165 hours) has the smallest cap, followed by week 11 (69 hours). At \(c=0.01\), the first two observed tails under uniform sampling equal their rank-one upper counts. The necessary avoidance events contain the breach events for each draw; because every draw has positive mass, equality of counts forces equality draw by draw. Consequently, for \emph{any} reweighting \(p\),
+\[
+ \Pr_p(V\ge1)=1-\Pr_p(19\in C),\qquad
+ \Pr_p(V\ge2)=\Pr_p(19,11\notin C).
+\]
+The unrestricted low-burden design reduces inclusion of week 19 from 16.67\% to 14.37\% while raising inclusion of week 11 to 41.15\%. The probability of any breach rises, yet the expected breach count falls from 2.534 to 2.174. This interpretation uses labels after design; the cheap weeks are not assumed to be more or less vulnerable.
+
+\lead{What a deployment study would need.} Fix the unit, allowance, loss scale, tolerable count and available draw law before recovering references. Audit eligibility without inspecting outcomes. If reference availability is itself unknown until acquisition, a complete-case panel selected afterwards need not follow that law. Test a forward claim on a later untouched interval. Neither a quota nor a prefix makes retrospective recovery a forecast.
+
+\lead{Verification and provenance.} Integer certificates are distinct from numerical sensor replay. Separate implementations checked the original 840 map and 1,088 panel certificates, all 1,508 original performance summaries, and 1,416 observed and extremal cells under uniform and quota designs. On the new archive a separate least-squares refit and explicit regret intersections reproduced the Rouen comparisons. These computational checks are not an independent field study. The offline package replays derived moments. Rebuilding public moments needs separate source files; the BOF replay does not reconstruct spectra.
+
+{\small\lead{Data credit.} Government reference data from stations TH2 and TH7 were obtained from the Environmental Research Group of Imperial College London using data from the London Air Quality Network, under the Open Government Licence v2.0. The London node archive and Rouen data from ATMO Normandie use CC BY 4.0. UCI records and use conditions are documented in the supplement. No raw measurement streams are redistributed.\par}
 
 \newpage
 \head{Appendix A\quad Accounting for one extra allowed breach}
@@ -342,16 +537,103 @@ Let \(G(j)\) be the expression in braces in (4). For \(j\ge\ell\) the normalized
 Each ratio in the sum is nondecreasing and that at \(s=b-1\) is \((j-\ell)/(\ell+1)\). This difference decreases strictly. Its first nonpositive value locates the smallest maximizing index; \(G(\ell)>0\) and \(G(L)\le0\). Binary search takes \(O(b\log(L-\ell+2))\) binomial operations. For \(c=0\) do not use (4) for \(r_*\). When \(b\le k-2\) the extra rank still lies in the zero tie and changes nothing. For \(b=k-1\) the choice \(d=h+k-1\) with all adverse positions first attains \(T_k\): at every pivot \(h+t,\ t<k\), the sample has \(t\le a\le k-1\) and a later sampled favorable unit.
 
 \head{Appendix B\quad What depends on the optimizer?}
-The positive-tolerance upper argument only needs the fitted action before capping to be no larger than the largest sampled optimum, and to be zero on all-adverse draws. This range property alone does \emph{not} establish sharpness: an always-off selector satisfies it. The geometric construction supplies the missing lower witness for minimax regret.
+The upper argument needs a fitted action no larger than the largest sampled optimum, zero on all-adverse draws. That alone does not ensure attainment: an always-off selector satisfies it. The pooled mean-gain selector \([\sum A_i/\sum Q_i]_0^1\) also satisfies the upper condition.
 
-For the sample mean-gain selector, the unconstrained clipped ratio \([\sum A_i/\sum Q_i]_0^1\) is similarly bounded above. On the constructed \(Q_i=1\) panels it is the mean of the sampled \(A_i\)'s. Taking \(\rho>k(1+\sqrt{1+c})\) at positive tolerance, and \(\rho>2k\) at zero, makes even a single later favorable term divided by \(k\) exceed the omitted cap. Thus the same sharp \emph{upper} counts apply after capping the pooled selector. The unavoidable lower count at zero need not: a sufficiently negative \(A_i\) can make the pooled action zero despite a sampled favorable unit. The cap alone need not switch off on an all-adverse sample and is not covered by this extension.
+For unrestricted paired moments the pooled selector attains the upper counts. Set \(Q_i=1\), use \(A_i=s_i/\gamma,\ B_i=A_i^2\) on \(\PP\) and \(A_i=0,\ B_i=s_i^2/c\) on \(\D\) for \(c>0\). Take geometric caps with ratio \(>k\gamma\) and maximum below one. Two records with \(u=1\) and errors \(A_i\pm\sqrt{B_i-A_i^2}\) realize these choices. At zero put adverse caps first with \(A_i=0,B_i=1\) and use \(\gamma=2\) for positive caps. One later favorable term divided by \(k\) suffices. With fixed \(u_i\) and at least two records per unit, scale \(A_i,B_i\) by \(Q_i\); choose residuals parallel to \(u_i\) on \(\PP\) and orthogonal on \(\D\). A ratio \(>k\gamma q_+/q_-\) suffices.
 
-{\small\lead{Supplement key.} D: independent backward certificates and lower endpoints. M: when the ordinary maximal-rank price is attained. C: sign-count conditioning. R: post-lock randomized frontier. The software archive identifies the proof files and the corresponding verification commands.\par}
+The one-record minimax result does not transfer word by word. Let every \(u_i=1\), \(c>0\), signs \(\PP\PP\D\PP\), \(k=b=2,h=1\). Attainment for \(C=\{1,4\}\) requires \(s_2<1\). Then \(A_2=s_2/\gamma\) and \(A_3\le-s_3/\beta\). Since \(s_3\ge s_2>0,\ \beta<\gamma\), the pooled action for \(C=\{2,3\}\) is zero although (1) holds. Nor is the minimax lower count automatic: at zero a negative \(A_i\) can suppress an otherwise positive pooled action.
+
+\newpage
+\head{Appendix C\quad When sampling must be uniform}
+\lead{An inclusion lemma.} On a set of \(m\) elements suppose a function \(f\) on \(s\)-subsets sums to zero over the \(s\)-subsets of each \(l\)-set. If \(s\le l\le m-s\), then \(f=0\). This is a special case of the inclusion-matrix rank theorem \cite{gottlieb1966}. For a short proof, start at \(s=0\). Fix two elements \(x,y\). Compare the equations for the two extensions by \(x,y\) of every \((l-1)\)-set disjoint from them. Induction with parameters \((m-2,s-1,l-1)\) gives \(f(T+x)=f(T+y)\) for every eligible \((s-1)\)-set \(T\). Single swaps connect all \(s\)-sets. Their common value must vanish.
+
+\lead{Rank one.} At any minimizer all \(h\)-sets in (5) must have the same avoidance probability, since their average equals the optimum. Subtract uniform masses and apply the lemma with \((m,s,l)=(n,k,n-h)\) if \(h\ge k\). If \(h=n-k\), each complement consists of one draw. Otherwise \(h<\min(k,n-k)\), giving fewer equations than masses. A nonzero null vector sums to zero by adding the equations. A small perturbation of uniform masses along it preserves nonnegativity and all avoidance probabilities. For example at \(n=4,k=2,h=1\) a uniform draw from the four edges of a cycle also minimizes risk.
+
+\lead{The first relaxation.} Let \(c>0\) and \(r_*\) be as in Theorem 3. A sufficient condition for uniqueness is a maximizing \(j\) in (4) with
+\[
+ j\le\min(n-h-2b-1,\ n-k-1). \tag{C1}
+\]
+Fix an extremal order \(\D^H\PP\D^j\PP^{L-j}\). At a minimizer every assignment of unit names to these positions must have the same event mass, by the permutation-average proof. Let \(I\) be the first \(H\) names and \(J\) the \(j\) suffix adverse names. Swap names \(x,y\) of the pivot and a later favorable unit. The event at rank \(b\) is unchanged: both positions are after every baseline pivot and have identical signs. For the extra event (A2), only draws selecting exactly one of \(x,y\) can change. Thus
+\[
+ \sum_{\substack{S\subset I\\|S|=b}}\ \sum_{\substack{T\subset J\\|T|=\ell}}
+ \big[p_{S\cup T\cup\{x\}}-p_{S\cup T\cup\{y\}}\big]=0 .
+\]
+Fix \(J,x,y\) and vary \(I\). By (C1) the inclusion lemma applies with \((n-j-2,b,H)\). Each inner sum vanishes. Now fix \(S,x,y\) and vary \(J\); the lemma applies with \((n-b-2,\ell,j)\). Each summand vanishes. This compares all one-name swaps since \(b+\ell=k-1\), so the law is uniform. Here \(n=24,h=8,k=4,b=1,j=9\) satisfies (C1).\qed
+
+\minor{C.1\quad A signed breach map need not satisfy locality}
+Suppose the breached omissions on all four-subsets could be the violators of one LP-type problem on the same units \cite[Definition 3.1]{gartner2001}. Take one record per unit with \(b_0=50,\ u=100,\ c=0.01\), residuals \((-1,-2,-3,-4,-5,10,20)\) in cap order, and map \rmap{1112}. Consider
+\[
+ C=\{2,4,6,7\},\qquad C'=\{2,4,5,7\},\qquad B=\{4,5,6,7\}.
+\]
+At \(x=0.04\) the adverse regrets are at most 56 and unit 6 has regret 36. Unit 7 has regret 256 and negative slope, so all three unconstrained minimizers exceed 0.04. The adverse caps \(i(\sqrt{1.01}-1)/100\) are smaller. Clipping gives \(s_2,s_4,s_4\), respectively, and the breached sets are \(\{1\},\{1,3\},\{1,2,3\}\).
+
+Now \(C\cup C'=B\cup\{2\}\) has nonbottom value since 2 violates \(B\). Neither adding 5 to \(C\) nor adding 6 to \(C'\) changes the value, so both draws have that same nonbottom value. Locality through their union would make their violators identical, a contradiction. This excludes direct representation on the original ground set, not auxiliary constructions.
+
+\newpage
+\head{Appendix D\quad Checking the recovery costs}
+\minor{D.1\quad Rank one and inspection games}
+For rank one the cost problem is
+\[
+ \min_{p\ge0}\sum_C W_Cp_C\quad\text{s.t.}\quad
+ \sum_Cp_C=1,\qquad \sum_{C:\,C\cap J=\varnothing}p_C\le\alpha
+ \quad (|J|=h).
+\]
+This is the optimal auditing LP of Aslam et al.\ \cite{aslam2008}, Section 12, with unit error capacities, threshold \(h\), and sampling restricted to exactly \(k\) units. Every larger bad set contains an \(h\)-set. We do not claim the LP as new: (5) shows why its avoidance constraints are sharp for a fitted sensor correction, not just sufficient to inspect a fixed bad set.
+
+\lead{Ceiling mixture.} Let \(c_j,r_j\) be mean rows and sharp risk of the \(j\)-th affordable-set law. For all 253 ceilings the exact inequalities
+\[
+ c_j+\frac{85715641}{156865}(r_j-1/5)
+ \ \ge\ \frac{890165143}{1568650}
+\]
+hold, with equality for 597 and 664. The feasible mixture of Section 8.1 attains the right side. Because the multiplier is positive, averaging proves optimality over nonincreasing functions of total cost. This restriction is substantive.
+
+\lead{All designs.} Group units with equal \(w_i\), of sizes \(n_g\). Permuting labels within cost groups preserves cost and maps constraints to constraints, so averaging these permutations allows a uniform law conditional on the group counts \(s\) of the draw. For a bad set with counts \(t\), put
+\[
+ D_s=\prod_g\B{n_g}{s_g},\qquad M_{ts}=\prod_g\B{n_g-t_g}{s_g}.
+\]
+Thus \(M_{ts}/D_s\) is the avoidance probability conditional on \(s\). Here 1,428 draw types face 23,037 bad-set types. Let \(W_s\) be the cost of type \(s\). For any \(y_t\ge0\), averaging the minimum below under a feasible law proves
+\[
+ \min_s\left(W_s+\sum_t y_t M_{ts}/D_s\right)-\alpha\sum_t y_t
+ \ \le\ \mathrm{OPT}\ \le\ \sum_s D_s W_s a_s/Z,
+ \qquad Z=\sum_s D_s a_s .
+\]
+The upper bound uses nonnegative integer per-draw weights \(a_s\) checked by \(5\sum_s M_{ts}a_s\le Z\) for every \(t\). The archive supplies the weights and rational multipliers. A separate subset-sum transform checks every one of the 735,471 named \(J\)'s and 10,626 named draws. The resulting outward-rounded interval is \([552.14966655,552.14966794]\). Restricting the draw types in both bounds to \(W_s\le573\) yields \([554.57949648,554.57949651]\).
+
+\lead{Smallest guaranteed capacity.} For a ceiling \(L\), let \(S_L=\{s:W_s\le L\}\). A probability vector \(b_t\) over bad-set types gives a lower bound on minimax risk: average over \(t\), uniformly within each type, then minimize over allowed draws. Any per-draw weights on \(S_L\) give an upper bound. Thus
+\[
+ \min_{s\in S_L}\sum_t b_t M_{ts}/D_s
+ \ \le\ \min_{p:\,\Pr_p(W_C\le L)=1}\mathcal R_8(p,1)
+ \ \le\ \max_t \sum_{s\in S_L} M_{ts}a_s/Z.
+\]
+At 572 the archive's left bound is \(1200815671415/5999999999994>1/5\); at 573 its right bound is \(1658399051/8333333333<1/5\). The classes are nested. The latter witness assigns positive mass to 2,122 named draws; the separate mean-cost solution at 573 uses 2,415.
+
+\newpage
+\minor{D.2\quad A sign-adaptive example with an exact optimum}
+For positive tolerance, consider the first relaxation of rank one, \(r(a)=1+\I\{a=k-1\}\) for \(a<k\), \(k\ge2\). The first \(h\) positions may be made adverse: the baseline event samples none and the extra event needs one adverse hit there. The next position may be made favorable: this helps the baseline and it is omitted in the extra event. Write \(H_g\) for the group counts in the first \(h\) positions, \(p\) for the next position's group, \(L_g=n_g-H_g-\I\{p=g\}\), and \(d_g\) for suffix adverse counts. Put \(M(v,q)=\prod_g\B{v_g}{q_g}\), and let \(e_i\) denote the \(i\)-th unit vector. The attainable count at this allocation for quota \(q\) is
+\[
+ m_q=M(n-H,q)-M(d,q)
+   +\sum_{i,j}H_i(L_j-d_j) M(d,q-e_i-e_j). \tag{D1}
+\]
+Here \(n\) in \(M\) is the group-size vector. The first difference excludes draws missing all later favorable units. The extra term selects a prefix adverse unit, a later favorable unit and \(k-2\) suffix adverse units, omitting the pivot. Maximizing the weighted sum over allocations gives a shortcut to (6), with no restrictions on the quota lottery.
+
+\lead{Two workload bands, post hoc.} The original 20\% budget precludes \rmap{1112}. To study cost where it is feasible use \(\alpha=1/3\), not a substitute primary policy. Split A into seven weeks with at most 144 records and 17 others. Let \(j\) count sampled weeks in the first band and set \(Z_j=\B7j\B{17}{4-j}\). Require uniform sampling conditional on \(j\). Minimizing expected rows is equivalent to maximizing \(\E j\).
+
+For \(j=0,\ldots,4\), assign each named draw probability proportional to
+\[
+ (89484115,\ 94822645,\ 105566815,\ 107855593,\ 183490207)
+\]
+with normalizer \(1{,}036{,}423{,}042{,}620\). All 744 allocation inequalities hold, and the sharp risk is \(1/3\). Maximizing separately for each quota would give 65.00\%. For four binding rows \(\nu\) there are multipliers \(y_\nu\ge0\) and intercept \(\eta\) with
+\(j=\eta+\sum_\nu y_\nu m_{\nu j}/Z_j\)
+for every \(j\). Thus \(\E j\le\eta+\alpha\sum_\nu y_\nu\), attained at \(36358979999/29612086932\). The archive verifies these rational equalities and the dynamic program independently.
+
+The optimum costs 579.66 rows. At the same \(1/3\) limit rank one needs only 520.47 rows within this two-band class, choosing \(j=2,3\) with probabilities \(20/27,7/27\). At \(1/5\) it needs 561.65 rows (\(j=1,2\) with probabilities \(11/24,13/24\)). The relaxation costs 59.19 expected rows at the matched budget. This compares costs, not dominance on every metric. On A the signs are all favorable: the rank change never alters an action for a given draw. The different drawing laws still change what is left to evaluate.
 
 \newpage
 \begingroup
-\small
-\setlength{\parskip}{2pt}
+\linespread{1.00}\small
+\setlength{\parskip}{1pt}
+\let\startbib\thebibliography
+\renewcommand{\thebibliography}[1]{\startbib{#1}\setlength{\itemsep}{2pt}}
 \raggedright
 \bibliographystyle{amsplain}
 \bibliography{references}

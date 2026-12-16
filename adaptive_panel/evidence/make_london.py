@@ -1,5 +1,5 @@
 """Reproduce LONDON_PROTOCOL.md. Keep make_air.py and the protocol alongside.
-Python >=3.10, pandas 2.2.3, NumPy 2.3.5. No raw records written to outputs.
+Python >=3.11, pandas 2.2.3, NumPy 2.3.5. No raw records written to outputs.
 Usage: python make_london.py --out reproducible  # ~345 MiB download in memory
        python make_london.py --input /path/to/nodefiles --out reproducible
 """

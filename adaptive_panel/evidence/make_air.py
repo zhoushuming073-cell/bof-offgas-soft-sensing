@@ -1,4 +1,4 @@
-"""Reproduce the fixed air-quality panel in AIR_PROTOCOL.md. Python 3.10+, NumPy.
+"""Reproduce the fixed air-quality panel in AIR_PROTOCOL.md. Python 3.11+, NumPy.
 Usage: python make_air.py --out reproducible  # public download in memory
        python make_air.py --input air+quality.zip --out reproducible
 """

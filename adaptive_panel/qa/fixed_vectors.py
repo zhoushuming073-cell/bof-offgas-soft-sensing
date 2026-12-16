@@ -55,6 +55,29 @@ def fixed_prediction_check():
     return dict(checks)
 
 
+def locality():
+    """An exact fixed-vector counterexample to LP-type locality (Appendix C.1)."""
+    err={i:z for i,z in enumerate([-1,-2,-3,-4,-5,10,20],start=1)}
+    C,D,B=map(set,[(2,4,6,7),(2,4,5,7),(4,5,6,7)])
+    assert C | {5} == D | {6} == B | {2}
+    out=[]
+    # At x=.04 the correction 100*x equals 4. An adverse cap
+    # i*(sqrt(1.01)-1)/100 lies below .04 since sqrt(1.01)<1.01.
+    assert 5*F(1,100)/100<F(4,100)
+    for draw in (C,D,B):
+        R={j:(err[j]-4)**2-min(err[j],0)**2 for j in draw}
+        assert max(R.values())==R[7]==256 and err[7]>4
+        assert all(v<=56 for j,v in R.items() if j!=7)
+        a=sum(err[j]<0 for j in draw)
+        rank=[1,1,1,2,0][a]
+        i=sorted(draw)[rank-1]
+        assert i<=5
+        out.append(sorted(j for j in err if j not in draw and j<i))
+    assert out==[[1],[1,3],[1,2,3]]
+    assert 5 not in out[0] and 6 not in out[1] and 2 in out[2]
+    return out
+
+
 def cost_checks():
     """Compare the expensive-set shortcut against all subsets, including ties."""
     tested=0
@@ -87,4 +110,5 @@ if __name__=='__main__':
     if not __debug__: raise SystemExit('Run without -O')
     out=fixed_prediction_check()
     out['ceilings']=cost_checks()
+    out['locality']=locality()
     print(json.dumps(out,indent=2))
