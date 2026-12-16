@@ -106,12 +106,14 @@ def support_vector(pairs, n):
     return z
 
 
-def unrestricted(costs, cert):
+def unrestricted(costs, cert, ceiling=None):
     """Exact primal/dual check. Sparse integer weights, not solver tolerances."""
     levels,sizes,C,T,D,price = structure(costs)
     ensure(list(levels)==cert['levels'] and list(sizes)==cert['sizes'], 'wrong groups')
     a = support_vector(cert['per_subset'], len(C))
     b = support_vector(cert['dual'], len(T))
+    if ceiling is not None:
+        ensure(all(w<=ceiling or not x for x,w in zip(a,price)), 'hard cap violated')
     S = cert['dual_divisor']
     ensure(type(S) is int and S>0 and sum(a)>0, 'invalid normalization')
     # All entries nonnegative, M[t,s] <= D[s] <= max(D). Bound total products.
@@ -127,7 +129,7 @@ def unrestricted(costs, cert):
     risk = F(max(hits),Z)
     ensure(risk<=ALPHA, 'unrestricted design is infeasible')
     upper = F(sum(x*d*t for x,d,t in zip(a,D,price)),Z)
-    mu = min(t+F(int(y),S*d) for t,y,d in zip(price,dual,D))
+    mu = min(t+F(int(y),S*d) for t,y,d in zip(price,dual,D) if ceiling is None or t<=ceiling)
     lower = mu-ALPHA*F(sum(b),S)
     ensure(0 <= upper-lower < F(1,10000), 'unrestricted gap exceeds certificate threshold')
     result = dict(k_types=len(C), h_types=len(T), h_sets=comb(len(costs),H), total_weight=Z,
@@ -165,11 +167,22 @@ def empirical(distributions, cost):
     v = strict_breaches(x[:,None],s[held]).sum(axis=1)
     g = (x[:,None]*(2*A[held]-Q[held]*x[:,None])).mean(axis=1)
     ensure(len(cal)==len(cost), 'sample ordering')
+    idx=np.argsort(s)
+    ensure((idx[:2]==[18,10]).all() and s[idx[1]]<s[idx[2]], 'risk ordering')
+    missing_19=np.all(cal!=18,axis=1)
+    missing_11=np.all(cal!=10,axis=1)
+    ensure(np.array_equal(v>=1,missing_19) and np.array_equal(v>=2,missing_19&missing_11),
+           'measured event identity')
     result = {}
     for name, p in distributions.items():
         ensure(len(p)==len(cost) and min(p)>=0 and sum(p)==1, 'invalid masses')
         result[name] = dict(cost=sum(x*t for x,t in zip(p,cost)),
                             any=sum(x for x,w in zip(p,v) if w),
+                            expected_count=sum(x*int(w) for x,w in zip(p,v)),
+                            inclusion_19=sum(x for x,w in zip(p,missing_19) if not w),
+                            inclusion_11=sum(x for x,w in zip(p,missing_11) if not w),
+                            above_576=sum((x for x,t in zip(p,cost) if t>576),F(0)),
+                            above_646=sum((x for x,t in zip(p,cost) if t>646),F(0)),
                             batch=sum((x for x,w in zip(p,v) if w>=H),F(0)),
                             gain=round(sum(float(x)*y for x,y in zip(p,g)),10),
                             max_rows=max(t for x,t in zip(p,cost) if x>0))
@@ -184,6 +197,8 @@ def compute():
     support,best,lam = monotone(rows,ALPHA)
     cert = json.loads((PAPER/'primal_dual.json').read_text(encoding='utf8'))
     lp,weight = unrestricted(costs,cert)
+    capped=json.loads((PAPER/'limited_primal_dual.json').read_text(encoding='utf8'))
+    limited,weight573 = unrestricted(costs,capped,ceiling=573)
     cal = list(combinations(range(len(costs)),K))
     cost = [sum(costs[i] for i in C) for C in cal]
     def mix(weights):
@@ -191,18 +206,22 @@ def compute():
     dist = {name:mix([(t,F(1))]) for name,t in [('uniform',max(cost)),('576',576),('hard',hard)]}
     dist['monotone'] = mix(support)
     dist['all'] = [weight(sub) for sub in cal]
+    dist['limited'] = [weight573(sub) for sub in cal]
     obs = empirical(dist,cost)
     for name,t in [('uniform',max(cost)),('576',576),('hard',hard)]:
         ensure(obs[name]['cost']==ix[t]['cost'],'ceiling mismatch')
         obs[name]['risk']=ix[t]['risk']
     obs['monotone']['risk']=sum(p*ix[t]['risk'] for t,p in support)
     obs['all']['risk']=lp['risk']
+    obs['limited']['risk']=limited['risk']
+    ensure(obs['limited']['max_rows']==573 and obs['limited']['cost']==limited['upper']
+           and lp['upper']<limited['lower']<limited['upper']<best, 'hard-cap comparison')
     ensure(obs['monotone']['cost']==best and obs['monotone']['risk']==ALPHA,
            'invalid restricted optimum')
     ensure(obs['all']['cost']==lp['upper']<best and hard==646,'design contrast')
     results = dict(inverse={str(h):inverse(len(costs),h,ALPHA) for h in [1,2,4,8]},
                    ceilings=len(rows), first_hard=hard, monotone=support,
-                   monotone_multiplier=lam, all_designs=lp, replay=obs)
+                   monotone_multiplier=lam, all_designs=lp, capped_designs=limited, replay=obs)
     return rows, results
 
 

@@ -1,0 +1,23 @@
+{
+  "min-mean": {
+    "law": "min-mean",
+    "total_tickets": 1000000043870,
+    "support": 10626,
+    "max_rows": 664,
+    "expected_rows": "552149692152179/1000000043870"
+  },
+  "min-max": {
+    "law": "min-max",
+    "total_tickets": 999999999960,
+    "support": 2122,
+    "max_rows": 573,
+    "expected_rows": "556591437326293/999999999960"
+  },
+  "max-then-mean": {
+    "law": "max-then-mean",
+    "total_tickets": 10000000099999254,
+    "support": 2415,
+    "max_rows": 573,
+    "expected_rows": "5545795020506189039/10000000099999254"
+  }
+}

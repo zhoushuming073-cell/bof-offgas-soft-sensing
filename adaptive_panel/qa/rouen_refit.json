@@ -1,0 +1,38 @@
+[
+  {
+    "archive": "ASE4.csv",
+    "training": 511,
+    "test": 2077,
+    "max_moment_error": 6.350546755129471e-10,
+    "pooled": {
+      "draws": 715,
+      "tail": 0
+    },
+    "quota": {
+      "draws": 315,
+      "tail": 0
+    },
+    "prefix": {
+      "draws": 1,
+      "tail": 0
+    }
+  },
+  {
+    "archive": "ASE12.csv",
+    "training": 645,
+    "test": 2148,
+    "max_moment_error": 4.854712187807309e-10,
+    "pooled": {
+      "draws": 715,
+      "tail": 115
+    },
+    "quota": {
+      "draws": 315,
+      "tail": 54
+    },
+    "prefix": {
+      "draws": 1,
+      "tail": 0
+    }
+  }
+]
