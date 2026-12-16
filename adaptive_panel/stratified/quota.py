@@ -314,6 +314,31 @@ def first_relaxation(n,k,h):
     return first_relaxation_mixture(n,{tuple(k):1},h)
 
 
+
+def rank1_profile(n,k):
+    """Fast all-P profile and one simultaneous attainer, unknown signs only.
+
+    Sort all per-stratum positive avoidance factors by existing numerical value
+    (each stratum contributes a nonincreasing sequence). Largest h can always
+    be selected as stratum prefixes. This exception lets us sum the sharp tails.
+    """
+    n,k,M,K,Z=design(n,k)
+    factors=[(Fraction(m-s-j,m-j),g,j) for g,(m,s) in enumerate(zip(n,k))
+             for j in range(m-s)]
+    factors.sort(key=lambda it:(-it[0],it[1],it[2]))
+    p=Fraction(1)
+    tail=[]
+    for x,g,j in factors:
+        p*=x
+        c=p*Z
+        if c.denominator!=1:
+            raise ArithmeticError("nonintegral count")
+        tail.append(c.numerator)
+    w=tuple((g,0) for x,g,j in factors)+tuple(
+        (g,0) for g,q in enumerate(k) for _ in range(q))
+    return tuple(tail),Z,w
+
+
 def min_tail(n,k,b=1,alpha=Fraction(1,5)):
     """Smallest h certified for a constant rank; None if no such tail."""
     return next((h for h in range(1,sum(n)-sum(k)+1)

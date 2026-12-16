@@ -1,0 +1,51 @@
+{
+  "mixtures": {
+    "mixture_tails_and_means": 42,
+    "weighted_draw_replays": 292040,
+    "weighted_first_relaxation_shortcut": 16
+  },
+  "primary": {
+    "positive_mean_1111": [
+      17809,
+      87120
+    ],
+    "positive_mean_1112": [
+      30032,
+      87120
+    ],
+    "positive_tail_1111": [
+      784,
+      4356
+    ],
+    "positive_tail_1112": [
+      2156,
+      4356
+    ],
+    "zero_mean_1111": [
+      17809,
+      87120
+    ],
+    "zero_mean_1112": [
+      17809,
+      87120
+    ],
+    "zero_tail_1111": [
+      784,
+      4356
+    ],
+    "zero_tail_1112": [
+      784,
+      4356
+    ]
+  },
+  "small": {
+    "attainers": 3196,
+    "constant_shortcut": 142,
+    "direct_geometric_loss_decisions": 484440,
+    "fixed_compositions": 9088,
+    "rank1_mean_profiles": 8,
+    "sharp_mean": 840,
+    "sharp_tail": 2356,
+    "single_word_rank1_tails": 96
+  }
+}

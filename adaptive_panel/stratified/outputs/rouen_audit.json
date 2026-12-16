@@ -1,0 +1,362 @@
+{
+  "protocol_sha256": "4e2b69efbf942f6efb43e2da10e89c34dfa05f98b2a32a18b7d695610283f99e",
+  "dataset": "https://doi.org/10.17632/82dnstrd93.2",
+  "citation": "Bobbia, Michel and Thulliez, Emma (2024), Mendeley Data V2. ATMO Normandie.",
+  "right": "CC BY 4.0, source raw measurements not redistributed",
+  "response_unit": "micrograms per cubic meter",
+  "method": "hourly complete cases, ridge 0.3",
+  "baseline": [
+    "ASE_NO2",
+    "ASE_T",
+    "ASE_HR"
+  ],
+  "added": [
+    "ASE_NO",
+    "ASE_CO",
+    "ASE_Ox"
+  ],
+  "devices": [
+    {
+      "file": "ASE4.csv",
+      "url": "https://data.mendeley.com/public-files/datasets/82dnstrd93/files/baa43a8a-4593-4c41-a5fb-7b529afd479a/file_downloaded",
+      "source_sha256": "76d1fc176f0709f922846805b6a9d89184856fff4a1008e0d432ec605d07ea3a",
+      "bytes": 459491,
+      "archive_rows": 3719,
+      "full_archive_location_counts": {
+        "SUD3": 983,
+        "NA": 291,
+        "QDP": 2445
+      },
+      "source_site": "SUD3",
+      "target_site": "QDP",
+      "start": "2021-10-21T09:00:00+00:00",
+      "end": "2022-03-25T07:00:00+00:00",
+      "outside_time_windows": 863,
+      "inclusion": {
+        "train": {
+          "timestamp_rows": 672,
+          "complete_unfiltered": 511,
+          "negative_reference_unfiltered": 0,
+          "incomplete": 161
+        },
+        "test": {
+          "timestamp_rows": 2184,
+          "complete_unfiltered": 2077,
+          "negative_reference_unfiltered": 0,
+          "incomplete": 107
+        }
+      },
+      "calendar": [
+        {
+          "calendar_week": 1,
+          "start": "2021-12-20T00:00:00+00:00",
+          "exclusive_stop": "2021-12-27T00:00:00+00:00",
+          "recorded": 168,
+          "matching_site": 168,
+          "incomplete": 0,
+          "complete": 168,
+          "eligible_unit": 1
+        },
+        {
+          "calendar_week": 2,
+          "start": "2021-12-27T00:00:00+00:00",
+          "exclusive_stop": "2022-01-03T00:00:00+00:00",
+          "recorded": 168,
+          "matching_site": 168,
+          "incomplete": 4,
+          "complete": 164,
+          "eligible_unit": 2
+        },
+        {
+          "calendar_week": 3,
+          "start": "2022-01-03T00:00:00+00:00",
+          "exclusive_stop": "2022-01-10T00:00:00+00:00",
+          "recorded": 168,
+          "matching_site": 168,
+          "incomplete": 0,
+          "complete": 168,
+          "eligible_unit": 3
+        },
+        {
+          "calendar_week": 4,
+          "start": "2022-01-10T00:00:00+00:00",
+          "exclusive_stop": "2022-01-17T00:00:00+00:00",
+          "recorded": 168,
+          "matching_site": 168,
+          "incomplete": 0,
+          "complete": 168,
+          "eligible_unit": 4
+        },
+        {
+          "calendar_week": 5,
+          "start": "2022-01-17T00:00:00+00:00",
+          "exclusive_stop": "2022-01-24T00:00:00+00:00",
+          "recorded": 168,
+          "matching_site": 168,
+          "incomplete": 0,
+          "complete": 168,
+          "eligible_unit": 5
+        },
+        {
+          "calendar_week": 6,
+          "start": "2022-01-24T00:00:00+00:00",
+          "exclusive_stop": "2022-01-31T00:00:00+00:00",
+          "recorded": 168,
+          "matching_site": 168,
+          "incomplete": 25,
+          "complete": 143,
+          "eligible_unit": 6
+        },
+        {
+          "calendar_week": 7,
+          "start": "2022-01-31T00:00:00+00:00",
+          "exclusive_stop": "2022-02-07T00:00:00+00:00",
+          "recorded": 168,
+          "matching_site": 168,
+          "incomplete": 0,
+          "complete": 168,
+          "eligible_unit": 7
+        },
+        {
+          "calendar_week": 8,
+          "start": "2022-02-07T00:00:00+00:00",
+          "exclusive_stop": "2022-02-14T00:00:00+00:00",
+          "recorded": 168,
+          "matching_site": 168,
+          "incomplete": 0,
+          "complete": 168,
+          "eligible_unit": 8
+        },
+        {
+          "calendar_week": 9,
+          "start": "2022-02-14T00:00:00+00:00",
+          "exclusive_stop": "2022-02-21T00:00:00+00:00",
+          "recorded": 168,
+          "matching_site": 168,
+          "incomplete": 0,
+          "complete": 168,
+          "eligible_unit": 9
+        },
+        {
+          "calendar_week": 10,
+          "start": "2022-02-21T00:00:00+00:00",
+          "exclusive_stop": "2022-02-28T00:00:00+00:00",
+          "recorded": 168,
+          "matching_site": 168,
+          "incomplete": 19,
+          "complete": 149,
+          "eligible_unit": 10
+        },
+        {
+          "calendar_week": 11,
+          "start": "2022-02-28T00:00:00+00:00",
+          "exclusive_stop": "2022-03-07T00:00:00+00:00",
+          "recorded": 168,
+          "matching_site": 168,
+          "incomplete": 34,
+          "complete": 134,
+          "eligible_unit": 11
+        },
+        {
+          "calendar_week": 12,
+          "start": "2022-03-07T00:00:00+00:00",
+          "exclusive_stop": "2022-03-14T00:00:00+00:00",
+          "recorded": 168,
+          "matching_site": 168,
+          "incomplete": 0,
+          "complete": 168,
+          "eligible_unit": 12
+        },
+        {
+          "calendar_week": 13,
+          "start": "2022-03-14T00:00:00+00:00",
+          "exclusive_stop": "2022-03-21T00:00:00+00:00",
+          "recorded": 168,
+          "matching_site": 168,
+          "incomplete": 25,
+          "complete": 143,
+          "eligible_unit": 13
+        }
+      ],
+      "panel": "rouen_ase4_SUD3_to_QDP_NO2",
+      "train_rows": 511,
+      "target_rows": 2077,
+      "target_units": 13,
+      "negative_reference_rows": {
+        "train": 0,
+        "target": 0
+      }
+    },
+    {
+      "file": "ASE12.csv",
+      "url": "https://data.mendeley.com/public-files/datasets/82dnstrd93/files/44f1e090-71ec-4164-9259-a57758eddd30/file_downloaded",
+      "source_sha256": "2b10da0b2c66707afc1378cd0c149923730ffc7da49a6f3ff3be348a48114767",
+      "bytes": 446568,
+      "archive_rows": 3619,
+      "full_archive_location_counts": {
+        "QDP": 883,
+        "NA": 289,
+        "SUD3": 2447
+      },
+      "source_site": "QDP",
+      "target_site": "SUD3",
+      "start": "2021-10-25T14:00:00+00:00",
+      "end": "2022-03-25T08:00:00+00:00",
+      "outside_time_windows": 763,
+      "inclusion": {
+        "train": {
+          "timestamp_rows": 672,
+          "complete_unfiltered": 645,
+          "negative_reference_unfiltered": 0,
+          "incomplete": 27
+        },
+        "test": {
+          "timestamp_rows": 2184,
+          "complete_unfiltered": 2148,
+          "negative_reference_unfiltered": 0,
+          "incomplete": 36
+        }
+      },
+      "calendar": [
+        {
+          "calendar_week": 1,
+          "start": "2021-12-20T00:00:00+00:00",
+          "exclusive_stop": "2021-12-27T00:00:00+00:00",
+          "recorded": 168,
+          "matching_site": 168,
+          "incomplete": 0,
+          "complete": 168,
+          "eligible_unit": 1
+        },
+        {
+          "calendar_week": 2,
+          "start": "2021-12-27T00:00:00+00:00",
+          "exclusive_stop": "2022-01-03T00:00:00+00:00",
+          "recorded": 168,
+          "matching_site": 168,
+          "incomplete": 2,
+          "complete": 166,
+          "eligible_unit": 2
+        },
+        {
+          "calendar_week": 3,
+          "start": "2022-01-03T00:00:00+00:00",
+          "exclusive_stop": "2022-01-10T00:00:00+00:00",
+          "recorded": 168,
+          "matching_site": 168,
+          "incomplete": 0,
+          "complete": 168,
+          "eligible_unit": 3
+        },
+        {
+          "calendar_week": 4,
+          "start": "2022-01-10T00:00:00+00:00",
+          "exclusive_stop": "2022-01-17T00:00:00+00:00",
+          "recorded": 168,
+          "matching_site": 168,
+          "incomplete": 0,
+          "complete": 168,
+          "eligible_unit": 4
+        },
+        {
+          "calendar_week": 5,
+          "start": "2022-01-17T00:00:00+00:00",
+          "exclusive_stop": "2022-01-24T00:00:00+00:00",
+          "recorded": 168,
+          "matching_site": 168,
+          "incomplete": 2,
+          "complete": 166,
+          "eligible_unit": 5
+        },
+        {
+          "calendar_week": 6,
+          "start": "2022-01-24T00:00:00+00:00",
+          "exclusive_stop": "2022-01-31T00:00:00+00:00",
+          "recorded": 168,
+          "matching_site": 168,
+          "incomplete": 1,
+          "complete": 167,
+          "eligible_unit": 6
+        },
+        {
+          "calendar_week": 7,
+          "start": "2022-01-31T00:00:00+00:00",
+          "exclusive_stop": "2022-02-07T00:00:00+00:00",
+          "recorded": 168,
+          "matching_site": 168,
+          "incomplete": 1,
+          "complete": 167,
+          "eligible_unit": 7
+        },
+        {
+          "calendar_week": 8,
+          "start": "2022-02-07T00:00:00+00:00",
+          "exclusive_stop": "2022-02-14T00:00:00+00:00",
+          "recorded": 168,
+          "matching_site": 168,
+          "incomplete": 0,
+          "complete": 168,
+          "eligible_unit": 8
+        },
+        {
+          "calendar_week": 9,
+          "start": "2022-02-14T00:00:00+00:00",
+          "exclusive_stop": "2022-02-21T00:00:00+00:00",
+          "recorded": 168,
+          "matching_site": 168,
+          "incomplete": 2,
+          "complete": 166,
+          "eligible_unit": 9
+        },
+        {
+          "calendar_week": 10,
+          "start": "2022-02-21T00:00:00+00:00",
+          "exclusive_stop": "2022-02-28T00:00:00+00:00",
+          "recorded": 168,
+          "matching_site": 168,
+          "incomplete": 0,
+          "complete": 168,
+          "eligible_unit": 10
+        },
+        {
+          "calendar_week": 11,
+          "start": "2022-02-28T00:00:00+00:00",
+          "exclusive_stop": "2022-03-07T00:00:00+00:00",
+          "recorded": 168,
+          "matching_site": 168,
+          "incomplete": 2,
+          "complete": 166,
+          "eligible_unit": 11
+        },
+        {
+          "calendar_week": 12,
+          "start": "2022-03-07T00:00:00+00:00",
+          "exclusive_stop": "2022-03-14T00:00:00+00:00",
+          "recorded": 168,
+          "matching_site": 168,
+          "incomplete": 9,
+          "complete": 159,
+          "eligible_unit": 12
+        },
+        {
+          "calendar_week": 13,
+          "start": "2022-03-14T00:00:00+00:00",
+          "exclusive_stop": "2022-03-21T00:00:00+00:00",
+          "recorded": 168,
+          "matching_site": 168,
+          "incomplete": 17,
+          "complete": 151,
+          "eligible_unit": 13
+        }
+      ],
+      "panel": "rouen_ase12_QDP_to_SUD3_NO2",
+      "train_rows": 645,
+      "target_rows": 2148,
+      "target_units": 13,
+      "negative_reference_rows": {
+        "train": 0,
+        "target": 0
+      }
+    }
+  ]
+}

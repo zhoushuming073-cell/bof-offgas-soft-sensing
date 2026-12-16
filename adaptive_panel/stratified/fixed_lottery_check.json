@@ -1,0 +1,62 @@
+{
+  "all_high_risk": [
+    "9/170",
+    "21/170",
+    "9/34",
+    "9/17",
+    "1"
+  ],
+  "allocations": 8,
+  "comparators": {
+    "1/3": {
+      "any_unrepresented_band": "0",
+      "dual_all_high": "34/9",
+      "dual_normalization": "1",
+      "expected_hour_pairs": "1672259/3213",
+      "expected_hour_pairs_decimal": 520.4665421724245,
+      "expected_low_count": "61/27",
+      "quota_probabilities": [
+        "0",
+        "0",
+        "20/27",
+        "7/27",
+        "0"
+      ],
+      "worst_case": "1/3"
+    },
+    "1/5": {
+      "any_unrepresented_band": "0",
+      "dual_all_high": "85/12",
+      "dual_normalization": "1/8",
+      "expected_hour_pairs": "1604063/2856",
+      "expected_hour_pairs_decimal": 561.6467086834734,
+      "expected_low_count": "37/24",
+      "quota_probabilities": [
+        "0",
+        "11/24",
+        "13/24",
+        "0",
+        "0"
+      ],
+      "worst_case": "1/5"
+    },
+    "1711/5313": {
+      "any_unrepresented_band": "0",
+      "dual_all_high": "34/9",
+      "dual_normalization": "1",
+      "expected_hour_pairs": "2975501849/5690223",
+      "expected_hour_pairs_decimal": 522.9148047449107,
+      "expected_low_count": "105991/47817",
+      "quota_probabilities": [
+        "0",
+        "0",
+        "37460/47817",
+        "10357/47817",
+        "0"
+      ],
+      "worst_case": "1711/5313"
+    }
+  },
+  "high_band_hours": "2763/17",
+  "low_band_hours": "736/7"
+}
