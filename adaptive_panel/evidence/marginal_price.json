@@ -1,0 +1,25 @@
+{
+  "first_price": {
+    "n": 24,
+    "k": 4,
+    "b": 1,
+    "h": 8,
+    "j": 9,
+    "prefix_D": 8,
+    "next_P": 1,
+    "suffix_D": 9,
+    "suffix_P": 6,
+    "fixed": 1820,
+    "increment": 1602,
+    "increment_lower": 104,
+    "relaxed": 3422,
+    "zero_tolerance": 1820,
+    "denominator": 10626,
+    "relaxed_probability": "1711/5313"
+  },
+  "verification": {
+    "oracle_decisions": 1187384,
+    "exact_tail_checks": 420,
+    "two_variable_checks": 12650
+  }
+}

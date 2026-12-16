@@ -1,0 +1,441 @@
+{
+  "protocol_sha256": "f23c147d36a8a1e1b3d7495664806c2e25243021db12ddde0dcb754a237db6a0",
+  "source_snapshot": "2efb7b335ee3266cc724772b8c8b04e3ff361bbe",
+  "folder_url": "https://media.githubusercontent.com/media/AndresMercad0/qm-airquality-network-data/2efb7b335ee3266cc724772b8c8b04e3ff361bbe/data/",
+  "sha256": {
+    "node_3.csv": "70be1ec7140f3cd2c539214a4e4b8dfdf81751a9636e16cf5f6988fc44ce4d3f",
+    "node_5.csv": "86e8e0e94432f532e39aa10e5d69b99374016a64009e54d3d2ccd0760b00984f",
+    "reference/node_TH2_MER.csv": "17206f9952d9006bca1ee8c8623e3def9fd768bd94d503ddaebf781eb2c59c27",
+    "reference/node_TH7_KEMP.csv": "9519a5287f9cb420c2c07ff7987c0d464c4ddad474cddc9193b5d2c68c779754"
+  },
+  "base": [
+    "no2_low_mgsv2_raw",
+    "temperature_low_sht45_celsius",
+    "humidity_low_sht45_percentage"
+  ],
+  "added": [
+    "no2_mid_alphasense_op1_voltage",
+    "no2_mid_alphasense_op2_voltage"
+  ],
+  "reference": "no2_high_met_one_ug_m3",
+  "directions": [
+    {
+      "panel": "london_3to5_NO2",
+      "train_node": 3,
+      "test_node": 5,
+      "train_blocks": 1080,
+      "test_blocks_before_week_filter": 927,
+      "test_blocks": 859,
+      "eligible_weeks": 21,
+      "weeks": [
+        {
+          "start": "2025-10-20",
+          "end_exclusive": "2025-10-27",
+          "n": 0,
+          "unit": null
+        },
+        {
+          "start": "2025-10-27",
+          "end_exclusive": "2025-11-03",
+          "n": 0,
+          "unit": null
+        },
+        {
+          "start": "2025-11-03",
+          "end_exclusive": "2025-11-10",
+          "n": 32,
+          "unit": 1
+        },
+        {
+          "start": "2025-11-10",
+          "end_exclusive": "2025-11-17",
+          "n": 42,
+          "unit": 2
+        },
+        {
+          "start": "2025-11-17",
+          "end_exclusive": "2025-11-24",
+          "n": 39,
+          "unit": 3
+        },
+        {
+          "start": "2025-11-24",
+          "end_exclusive": "2025-12-01",
+          "n": 42,
+          "unit": 4
+        },
+        {
+          "start": "2025-12-01",
+          "end_exclusive": "2025-12-08",
+          "n": 7,
+          "unit": null
+        },
+        {
+          "start": "2025-12-08",
+          "end_exclusive": "2025-12-15",
+          "n": 0,
+          "unit": null
+        },
+        {
+          "start": "2025-12-15",
+          "end_exclusive": "2025-12-22",
+          "n": 27,
+          "unit": null
+        },
+        {
+          "start": "2025-12-22",
+          "end_exclusive": "2025-12-29",
+          "n": 42,
+          "unit": 5
+        },
+        {
+          "start": "2025-12-29",
+          "end_exclusive": "2026-01-05",
+          "n": 42,
+          "unit": 6
+        },
+        {
+          "start": "2026-01-05",
+          "end_exclusive": "2026-01-12",
+          "n": 42,
+          "unit": 7
+        },
+        {
+          "start": "2026-01-12",
+          "end_exclusive": "2026-01-19",
+          "n": 42,
+          "unit": 8
+        },
+        {
+          "start": "2026-01-19",
+          "end_exclusive": "2026-01-26",
+          "n": 42,
+          "unit": 9
+        },
+        {
+          "start": "2026-01-26",
+          "end_exclusive": "2026-02-02",
+          "n": 42,
+          "unit": 10
+        },
+        {
+          "start": "2026-02-02",
+          "end_exclusive": "2026-02-09",
+          "n": 42,
+          "unit": 11
+        },
+        {
+          "start": "2026-02-09",
+          "end_exclusive": "2026-02-16",
+          "n": 20,
+          "unit": null
+        },
+        {
+          "start": "2026-02-16",
+          "end_exclusive": "2026-02-23",
+          "n": 39,
+          "unit": 12
+        },
+        {
+          "start": "2026-02-23",
+          "end_exclusive": "2026-03-02",
+          "n": 42,
+          "unit": 13
+        },
+        {
+          "start": "2026-03-02",
+          "end_exclusive": "2026-03-09",
+          "n": 42,
+          "unit": 14
+        },
+        {
+          "start": "2026-03-09",
+          "end_exclusive": "2026-03-16",
+          "n": 42,
+          "unit": 15
+        },
+        {
+          "start": "2026-03-16",
+          "end_exclusive": "2026-03-23",
+          "n": 42,
+          "unit": 16
+        },
+        {
+          "start": "2026-03-23",
+          "end_exclusive": "2026-03-30",
+          "n": 42,
+          "unit": 17
+        },
+        {
+          "start": "2026-03-30",
+          "end_exclusive": "2026-04-06",
+          "n": 42,
+          "unit": 18
+        },
+        {
+          "start": "2026-04-06",
+          "end_exclusive": "2026-04-13",
+          "n": 38,
+          "unit": 19
+        },
+        {
+          "start": "2026-04-13",
+          "end_exclusive": "2026-04-20",
+          "n": 42,
+          "unit": 20
+        },
+        {
+          "start": "2026-04-20",
+          "end_exclusive": "2026-04-27",
+          "n": 39,
+          "unit": 21
+        },
+        {
+          "start": "2026-04-27",
+          "end_exclusive": "2026-05-04",
+          "n": 14,
+          "unit": null
+        },
+        {
+          "start": "2026-05-04",
+          "end_exclusive": "2026-05-11",
+          "n": 0,
+          "unit": null
+        },
+        {
+          "start": "2026-05-11",
+          "end_exclusive": "2026-05-18",
+          "n": 0,
+          "unit": null
+        },
+        {
+          "start": "2026-05-18",
+          "end_exclusive": "2026-05-25",
+          "n": 0,
+          "unit": null
+        },
+        {
+          "start": "2026-05-25",
+          "end_exclusive": "2026-06-01",
+          "n": 0,
+          "unit": null
+        },
+        {
+          "start": "2026-06-01",
+          "end_exclusive": "2026-06-08",
+          "n": 0,
+          "unit": null
+        }
+      ]
+    },
+    {
+      "panel": "london_5to3_NO2",
+      "train_node": 5,
+      "test_node": 3,
+      "train_blocks": 928,
+      "test_blocks_before_week_filter": 856,
+      "test_blocks": 778,
+      "eligible_weeks": 19,
+      "weeks": [
+        {
+          "start": "2025-10-20",
+          "end_exclusive": "2025-10-27",
+          "n": 42,
+          "unit": 1
+        },
+        {
+          "start": "2025-10-27",
+          "end_exclusive": "2025-11-03",
+          "n": 41,
+          "unit": 2
+        },
+        {
+          "start": "2025-11-03",
+          "end_exclusive": "2025-11-10",
+          "n": 37,
+          "unit": 3
+        },
+        {
+          "start": "2025-11-10",
+          "end_exclusive": "2025-11-17",
+          "n": 9,
+          "unit": null
+        },
+        {
+          "start": "2025-11-17",
+          "end_exclusive": "2025-11-24",
+          "n": 0,
+          "unit": null
+        },
+        {
+          "start": "2025-11-24",
+          "end_exclusive": "2025-12-01",
+          "n": 16,
+          "unit": null
+        },
+        {
+          "start": "2025-12-01",
+          "end_exclusive": "2025-12-08",
+          "n": 0,
+          "unit": null
+        },
+        {
+          "start": "2025-12-08",
+          "end_exclusive": "2025-12-15",
+          "n": 0,
+          "unit": null
+        },
+        {
+          "start": "2025-12-15",
+          "end_exclusive": "2025-12-22",
+          "n": 0,
+          "unit": null
+        },
+        {
+          "start": "2025-12-22",
+          "end_exclusive": "2025-12-29",
+          "n": 40,
+          "unit": 4
+        },
+        {
+          "start": "2025-12-29",
+          "end_exclusive": "2026-01-05",
+          "n": 42,
+          "unit": 5
+        },
+        {
+          "start": "2026-01-05",
+          "end_exclusive": "2026-01-12",
+          "n": 42,
+          "unit": 6
+        },
+        {
+          "start": "2026-01-12",
+          "end_exclusive": "2026-01-19",
+          "n": 42,
+          "unit": 7
+        },
+        {
+          "start": "2026-01-19",
+          "end_exclusive": "2026-01-26",
+          "n": 23,
+          "unit": null
+        },
+        {
+          "start": "2026-01-26",
+          "end_exclusive": "2026-02-02",
+          "n": 0,
+          "unit": null
+        },
+        {
+          "start": "2026-02-02",
+          "end_exclusive": "2026-02-09",
+          "n": 38,
+          "unit": 8
+        },
+        {
+          "start": "2026-02-09",
+          "end_exclusive": "2026-02-16",
+          "n": 15,
+          "unit": null
+        },
+        {
+          "start": "2026-02-16",
+          "end_exclusive": "2026-02-23",
+          "n": 37,
+          "unit": 9
+        },
+        {
+          "start": "2026-02-23",
+          "end_exclusive": "2026-03-02",
+          "n": 42,
+          "unit": 10
+        },
+        {
+          "start": "2026-03-02",
+          "end_exclusive": "2026-03-09",
+          "n": 42,
+          "unit": 11
+        },
+        {
+          "start": "2026-03-09",
+          "end_exclusive": "2026-03-16",
+          "n": 15,
+          "unit": null
+        },
+        {
+          "start": "2026-03-16",
+          "end_exclusive": "2026-03-23",
+          "n": 0,
+          "unit": null
+        },
+        {
+          "start": "2026-03-23",
+          "end_exclusive": "2026-03-30",
+          "n": 0,
+          "unit": null
+        },
+        {
+          "start": "2026-03-30",
+          "end_exclusive": "2026-04-06",
+          "n": 0,
+          "unit": null
+        },
+        {
+          "start": "2026-04-06",
+          "end_exclusive": "2026-04-13",
+          "n": 0,
+          "unit": null
+        },
+        {
+          "start": "2026-04-13",
+          "end_exclusive": "2026-04-20",
+          "n": 39,
+          "unit": 12
+        },
+        {
+          "start": "2026-04-20",
+          "end_exclusive": "2026-04-27",
+          "n": 42,
+          "unit": 13
+        },
+        {
+          "start": "2026-04-27",
+          "end_exclusive": "2026-05-04",
+          "n": 42,
+          "unit": 14
+        },
+        {
+          "start": "2026-05-04",
+          "end_exclusive": "2026-05-11",
+          "n": 42,
+          "unit": 15
+        },
+        {
+          "start": "2026-05-11",
+          "end_exclusive": "2026-05-18",
+          "n": 42,
+          "unit": 16
+        },
+        {
+          "start": "2026-05-18",
+          "end_exclusive": "2026-05-25",
+          "n": 42,
+          "unit": 17
+        },
+        {
+          "start": "2026-05-25",
+          "end_exclusive": "2026-06-01",
+          "n": 42,
+          "unit": 18
+        },
+        {
+          "start": "2026-06-01",
+          "end_exclusive": "2026-06-08",
+          "n": 42,
+          "unit": 19
+        }
+      ]
+    }
+  ]
+}

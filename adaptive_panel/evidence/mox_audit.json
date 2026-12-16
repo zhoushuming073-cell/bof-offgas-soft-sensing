@@ -1,0 +1,180 @@
+{
+  "panel": "mox_chamber_CO",
+  "protocol_sha256": "8dd5d680ab9bad465eae456d25cd4f4a2004eb29b7d49c6dc752abe3a8bece4d",
+  "url": "https://archive.ics.uci.edu/static/public/487/gas+sensor+array+temperature+modulation.zip",
+  "sha256": "cb5ce4a6af1a51b933d1979952d7845f0e9baac54e15a81a1e3599e8b85905d4",
+  "nested_sha256": "4a6b4e3609aeff297dcbed084e7c85f1c88a8c5219417afebe99281c369dcd11",
+  "train_exposures": 100,
+  "test_exposures": 1200,
+  "runs": [
+    {
+      "file": "20160930_203718.csv",
+      "elapsed_seconds": 90909.778,
+      "raw_rows": 295719,
+      "selected_rows": 156148,
+      "backward_steps": 0,
+      "minimum_rows_low_high": [
+        1210,
+        337
+      ],
+      "slots": 100,
+      "unit": "train"
+    },
+    {
+      "file": "20161001_231809.csv",
+      "elapsed_seconds": 90909.585,
+      "raw_rows": 295516,
+      "selected_rows": 156093,
+      "backward_steps": 0,
+      "minimum_rows_low_high": [
+        1211,
+        337
+      ],
+      "slots": 100,
+      "unit": 1
+    },
+    {
+      "file": "20161003_085624.csv",
+      "elapsed_seconds": 90901.726,
+      "raw_rows": 295700,
+      "selected_rows": 156154,
+      "backward_steps": 1,
+      "minimum_rows_low_high": [
+        1206,
+        339
+      ],
+      "slots": 100,
+      "unit": 2
+    },
+    {
+      "file": "20161004_104124.csv",
+      "elapsed_seconds": 90909.727,
+      "raw_rows": 295653,
+      "selected_rows": 156137,
+      "backward_steps": 0,
+      "minimum_rows_low_high": [
+        1208,
+        339
+      ],
+      "slots": 100,
+      "unit": 3
+    },
+    {
+      "file": "20161005_140846.csv",
+      "elapsed_seconds": 90909.697,
+      "raw_rows": 295534,
+      "selected_rows": 156057,
+      "backward_steps": 0,
+      "minimum_rows_low_high": [
+        1168,
+        325
+      ],
+      "slots": 100,
+      "unit": 4
+    },
+    {
+      "file": "20161006_182224.csv",
+      "elapsed_seconds": 90909.668,
+      "raw_rows": 295499,
+      "selected_rows": 156051,
+      "backward_steps": 0,
+      "minimum_rows_low_high": [
+        1195,
+        352
+      ],
+      "slots": 100,
+      "unit": 5
+    },
+    {
+      "file": "20161007_210049.csv",
+      "elapsed_seconds": 90909.553,
+      "raw_rows": 295700,
+      "selected_rows": 156163,
+      "backward_steps": 0,
+      "minimum_rows_low_high": [
+        1213,
+        336
+      ],
+      "slots": 100,
+      "unit": 6
+    },
+    {
+      "file": "20161008_234508.csv",
+      "elapsed_seconds": 90909.588,
+      "raw_rows": 295524,
+      "selected_rows": 155994,
+      "backward_steps": 0,
+      "minimum_rows_low_high": [
+        1112,
+        308
+      ],
+      "slots": 100,
+      "unit": 7
+    },
+    {
+      "file": "20161010_095046.csv",
+      "elapsed_seconds": 90909.582,
+      "raw_rows": 295747,
+      "selected_rows": 156089,
+      "backward_steps": 0,
+      "minimum_rows_low_high": [
+        1212,
+        337
+      ],
+      "slots": 100,
+      "unit": 8
+    },
+    {
+      "file": "20161011_113032.csv",
+      "elapsed_seconds": 90909.729,
+      "raw_rows": 295391,
+      "selected_rows": 156035,
+      "backward_steps": 0,
+      "minimum_rows_low_high": [
+        1191,
+        337
+      ],
+      "slots": 100,
+      "unit": 9
+    },
+    {
+      "file": "20161013_143355.csv",
+      "elapsed_seconds": 90907.614,
+      "raw_rows": 295679,
+      "selected_rows": 156101,
+      "backward_steps": 0,
+      "minimum_rows_low_high": [
+        1211,
+        337
+      ],
+      "slots": 100,
+      "unit": 10
+    },
+    {
+      "file": "20161014_184659.csv",
+      "elapsed_seconds": 90910.13,
+      "raw_rows": 295881,
+      "selected_rows": 156212,
+      "backward_steps": 0,
+      "minimum_rows_low_high": [
+        1198,
+        348
+      ],
+      "slots": 100,
+      "unit": 11
+    },
+    {
+      "file": "20161016_053656.csv",
+      "elapsed_seconds": 90909.77,
+      "raw_rows": 295617,
+      "selected_rows": 156102,
+      "backward_steps": 0,
+      "minimum_rows_low_high": [
+        1211,
+        336
+      ],
+      "slots": 100,
+      "unit": 12
+    }
+  ]
+}

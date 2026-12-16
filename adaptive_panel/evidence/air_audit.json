@@ -1,0 +1,195 @@
+{
+  "n_timestamps": 9357,
+  "n_blank_rows": 114,
+  "n_excluded_partial_weeks": 117,
+  "n_incomplete_in_full_weeks": 2007,
+  "csv_sha256": "13277ae5d8581e80b7be09d47c7d3d06fe9b8e957078f2cf6e859f955e62f996",
+  "panel": "air_quality_CO",
+  "protocol_sha256": "ffb34131226f002074ce9b0790b4af5ae3110d412d83e968f37634274410c589",
+  "url": "https://archive.ics.uci.edu/static/public/360/air+quality.zip",
+  "sha256": "d4a64013fb385288a8a48d9d193ca7079b2e1bbddf6f8d458feb8c08ab2b8a2a",
+  "response": "CO(GT)",
+  "base": [
+    "PT08.S1(CO)",
+    "T",
+    "RH"
+  ],
+  "added": [
+    "PT08.S2(NMHC)",
+    "PT08.S3(NOx)",
+    "PT08.S4(NO2)",
+    "PT08.S5(O3)"
+  ],
+  "training_rows": 3734,
+  "test_rows": 3499,
+  "target_weeks": [
+    {
+      "unit": 1,
+      "start": "2004-10-18",
+      "exclusive_stop": "2004-10-25",
+      "paired": 100,
+      "missing": 68
+    },
+    {
+      "unit": 2,
+      "start": "2004-10-25",
+      "exclusive_stop": "2004-11-01",
+      "paired": 161,
+      "missing": 7
+    },
+    {
+      "unit": 3,
+      "start": "2004-11-01",
+      "exclusive_stop": "2004-11-08",
+      "paired": 156,
+      "missing": 12
+    },
+    {
+      "unit": 4,
+      "start": "2004-11-08",
+      "exclusive_stop": "2004-11-15",
+      "paired": 148,
+      "missing": 20
+    },
+    {
+      "unit": 5,
+      "start": "2004-11-15",
+      "exclusive_stop": "2004-11-22",
+      "paired": 164,
+      "missing": 4
+    },
+    {
+      "unit": 6,
+      "start": "2004-11-22",
+      "exclusive_stop": "2004-11-29",
+      "paired": 163,
+      "missing": 5
+    },
+    {
+      "unit": 7,
+      "start": "2004-11-29",
+      "exclusive_stop": "2004-12-06",
+      "paired": 166,
+      "missing": 2
+    },
+    {
+      "unit": 8,
+      "start": "2004-12-06",
+      "exclusive_stop": "2004-12-13",
+      "paired": 166,
+      "missing": 2
+    },
+    {
+      "unit": 9,
+      "start": "2004-12-13",
+      "exclusive_stop": "2004-12-20",
+      "paired": 91,
+      "missing": 77
+    },
+    {
+      "unit": 10,
+      "start": "2004-12-20",
+      "exclusive_stop": "2004-12-27",
+      "paired": 161,
+      "missing": 7
+    },
+    {
+      "unit": 11,
+      "start": "2004-12-27",
+      "exclusive_stop": "2005-01-03",
+      "paired": 69,
+      "missing": 99
+    },
+    {
+      "unit": 12,
+      "start": "2005-01-03",
+      "exclusive_stop": "2005-01-10",
+      "paired": 117,
+      "missing": 51
+    },
+    {
+      "unit": 13,
+      "start": "2005-01-10",
+      "exclusive_stop": "2005-01-17",
+      "paired": 164,
+      "missing": 4
+    },
+    {
+      "unit": 14,
+      "start": "2005-01-17",
+      "exclusive_stop": "2005-01-24",
+      "paired": 135,
+      "missing": 33
+    },
+    {
+      "unit": 15,
+      "start": "2005-01-24",
+      "exclusive_stop": "2005-01-31",
+      "paired": 133,
+      "missing": 35
+    },
+    {
+      "unit": 16,
+      "start": "2005-01-31",
+      "exclusive_stop": "2005-02-07",
+      "paired": 165,
+      "missing": 3
+    },
+    {
+      "unit": 17,
+      "start": "2005-02-07",
+      "exclusive_stop": "2005-02-14",
+      "paired": 91,
+      "missing": 77
+    },
+    {
+      "unit": 18,
+      "start": "2005-02-14",
+      "exclusive_stop": "2005-02-21",
+      "paired": 166,
+      "missing": 2
+    },
+    {
+      "unit": 19,
+      "start": "2005-02-21",
+      "exclusive_stop": "2005-02-28",
+      "paired": 165,
+      "missing": 3
+    },
+    {
+      "unit": 20,
+      "start": "2005-02-28",
+      "exclusive_stop": "2005-03-07",
+      "paired": 166,
+      "missing": 2
+    },
+    {
+      "unit": 21,
+      "start": "2005-03-07",
+      "exclusive_stop": "2005-03-14",
+      "paired": 155,
+      "missing": 13
+    },
+    {
+      "unit": 22,
+      "start": "2005-03-14",
+      "exclusive_stop": "2005-03-21",
+      "paired": 165,
+      "missing": 3
+    },
+    {
+      "unit": 23,
+      "start": "2005-03-21",
+      "exclusive_stop": "2005-03-28",
+      "paired": 166,
+      "missing": 2
+    },
+    {
+      "unit": 24,
+      "start": "2005-03-28",
+      "exclusive_stop": "2005-04-04",
+      "paired": 166,
+      "missing": 2
+    }
+  ]
+}
