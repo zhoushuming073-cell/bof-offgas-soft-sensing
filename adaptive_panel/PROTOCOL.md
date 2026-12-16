@@ -1,0 +1,21 @@
+# Sign-adaptive calibration: pre-analysis lock
+
+Scope: new methods study on a private research branch based on 32b97ff317a12f6554a0dae1f28082055dd57148. This is an internal timestamped analysis lock, **not** public preregistration. The BOF, UCI gas-array and turbine findings were already inspected in the earlier draft and remain retrospective. A separate analyst fixed the new UCI Air Quality sensor panel schema and split in AIR_PROTOCOL.md (SHA-256 ffb34131226f002074ce9b0790b4af5ae3110d412d83e968f37634274410c589). This lock specifies my calibration analysis before seeing its fitted moments. Do not characterize a downstream analysis as blind if labels were inspected by other analysts.
+
+## Questions
+
+1. Can a calibration rank depend on the number of nonpositive residual–correction inner products **in the labeled sample**, without knowing that count in the whole target panel? Derive the exact worst-case tail over all orders and counts, with a single label-using sample; allow rank zero (off), handle zero thresholds and strict ties. Seek sharpness by feasible geometric threshold construction and a combinatorial optimization over binary words, and independently test against exhaustive assignments. Recover fixed-rank results as special cases. No presumed universal novelty or superiority.
+2. What does any nontrivial flexibility cost? Compare a fixed rank, sign-adaptive ranks, minimax regret without a cap, the constrained mean-error rule, a rank cap alone and fixed fractions 0, 1/2, 1. Compare strict violation frequency, probability of any violation, a batch-tail event, mean squared-error gain, mean downside and worst held-out regret. Primary tolerance c=0.01 relative to each unit's baseline MSE; c=0 and 0.05 are sensitivities. Equality is not a breach.
+3. Keep the finite-panel uniform calibration-subset design separate from a chronological prefix test. No causality, physical safety claim, future-unit guarantee, diagnostic-only all-panel rank selection or independent-replication count from overlapping settings.
+
+## Locked decision for the unseen 24-week panel
+
+Use the four-week calibration budget (k=4), score all 10,626 subsets equally; also report the single first-four vs remaining-twenty ordered split. The design tail budget is 1/5, illustrative rather than a plant specification. Choose the smallest integer h≥1 for which the ordinary first-rank cap gives a worst-case bound ≤1/5 for at least h breaches, i.e., choose(n−h,k)/choose(n,k)≤1/5. Fit the **decision map**, not the predictors, by enumerating all nondecreasing rank vectors (r(0),…,r(k−1)) in 1,…,k. All-adverse samples always switch off. Preselect the vector maximizing the sum of these k ranks subject to the exact worst-case bound ≤1/5 at that h, breaking ties lexicographically largest. This criterion measures allowed relaxation, not predictive utility. The fixed comparator takes the largest constant admissible rank. Maximize over every population sign count d, not an estimate using target labels. Apply the positive-tolerance choice unchanged at zero and 5%, and report exact certificates separately. Report a no-improvement outcome as such. Also expose the risk–flexibility frontier; it is not a license to optimize on held-out gains. If the prespecified archive cannot be used, report the failure, not a target substitution.
+
+## Established-panel replication
+
+Use all four complete fixed-half SNV ridge transfer panels in the pinned archive, whole-heat stage only (not refitting the BOF predictors). Use k=2 first-rank constrained decision to replicate the earlier known comparison and zero-limit case. Where available reproduce UCI gas-array batches and turbine years directly from cited public inputs. Additional datasets or choices not named here must be labeled separately. No new performance gate on the ten BOF heats; no tuning across gases or transfer directions.
+
+## Reproducibility boundary
+
+Derive all new numerical text from regenerated tables and tests; archive implementation, exact certificates, sign-order witnesses, data provenance and independent verification. No raw restricted data redistribution or external contact. Keep invalidated historical claims and caveats visible. Record any deviations in a separate file rather than changing this lock.
