@@ -33,7 +33,7 @@ def schematic(out):
     fig=plt.figure(figsize=(7.18,2.23))
     ax=fig.add_axes([.01,.02,.98,.96]); ax.axis('off')
     ax.set(xlim=(-1.7,14.8),ylim=(-.86,3.55))
-    ax.text(-1.65,3.18,'A single draw, three possible sign orders',weight='bold',fontsize=10.8)
+    ax.text(-1.65,3.18,'The same sampled positions, three sign sequences',weight='bold',fontsize=10.8)
     ax.text(-1.65,2.54,'Panel',color=muted,weight='bold',fontsize=8.7)
     for i in range(1,9):
         ax.text(i,2.54,str(i),ha='center',weight='bold',color=orange if i==3 else muted,fontsize=8.7)
@@ -121,7 +121,7 @@ def tails(root,out):
         ax.set_axisbelow(True);ax.grid(axis='y',color=grid,lw=.75)
         ax.axvline(h,c=orange,ls=':',lw=1.2)
         ax.text(h+.35,91,'h = '+str(h),color=orange,fontsize=8)
-        for key,co,style,lw,t,name in [('universal',blue,'-',1.35,3,'Sharp, unknown signs'),
+        for key,co,style,lw,t,name in [('universal',blue,'-',1.35,3,'Sharp, unrestricted signs'),
                                        ('oracle',ink,'--',1.25,2,'Sharp, true adverse total'),
                                        ('observed',teal,'',0,1,'Observed')]:
             f=100*np.array([int(r[key])/int(r['denom']) for r in sub])

@@ -1,0 +1,9 @@
+{
+  "ordered_panel_multisets": 63536,
+  "exact_checks": 515416,
+  "panels_with_cap_clipping": 58927,
+  "checks_with_cap_clipping": 481958,
+  "checks_R_1": 5000,
+  "exact_breakpoint_constructive_checks": 280,
+  "coinciding_plateaus_formula_checks": 5456
+}

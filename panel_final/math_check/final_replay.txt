@@ -1,0 +1,126 @@
+Selected-pivot maxima results/certificates.csv 840
+Selected-pivot maxima results/tails.csv 1088
+Selected-pivot maxima results/rank_two_atoms.csv 16
+625 tables, 16 and only 16 binary feasible
+Exact rational minimax checks 33480
+First-relaxation complete brute force 3<=n<=10 330
+Paired H, all orders, ranks, tails through n=7 1069958
+10 pooled/quota designs: both fixed and signed hazards confirmed
+744 two-band allocations; exact primal-dual signed lottery confirmed
+mean 664 LB,UB 8282244998360887/15000000000000 552149692152179/1000000043870 decimals 552.1496665573925 552.1496679293731 risk 100000004239/500000021935 support 10626
+mean 573 LB,UB 1663738489454051/3000000000000 5545795020506189039/10000000099999254 decimals 554.5794964846837 554.5794965048653 risk 1000000009951837/5000000049999627 support 2415
+game 572 LB,UB 1200815671415/5999999999994 200135945266/1000000000009 decimals 0.20013594523603348 0.20013594526419878 risk 200135945266/1000000000009 support 2097
+game 573 LB,UB 199007886100/1000000000003 1658399051/8333333333 decimals 0.19900788609940298 0.1990078861279603 risk 1658399051/8333333333 support 2122
+all ceilings OK
+PASS
+regression: binary64 cap == 0.5 but true excess 1/72057594037927936 >0
+exact replay counts results/performance.csv 1508
+exact replay counts stratified/outputs/quota_performance.csv 648
+exact empirical tails/means results/empirical_tails.csv 184
+exact empirical tails/means stratified/outputs/quota_bounds.csv 1416
+exact chronological splits 110
+paired U,H BC [(10, 10), (8, 8), (5, 5), (1, 1)]
+paired U,H CB [(4, 4), (1, 2)]
+exact check PASS
+24/4/8 c=.01 one actual R= 1 count= 1820
+24/4/8 c=.01 middle actual R= 11/10 count= 3338
+24/4/8 c=.01 near actual R= 1617 count= 3338
+24/4/8 c=.01 top actual R= 1617 count= 3422
+branch 0 best, runner-up (3422, 9) (3410, 10)
+branch 1 best, runner-up (3338, 9) (3290, 10)
+Rational regimes, constructive exact counts: 1960 {'two': 441, 'base': 595, 'mid': 525, 'top': 175, 'off': 224}
+Finite grids, signed multisets / (n,k,h,word) checks: 39710 322135
+{
+  "positive_tolerance_only": true,
+  "uncompressed_all_word_comparisons_unknown_d_monotone_n2_9_k1_4": 1710,
+  "uncompressed_all_word_comparisons_known_d_arbitrary_n2_7_k1_3": 5646,
+  "single_step_vs_polynomial_n3_36_k2_8": 13062,
+  "random_polynomials": 1100,
+  "projectivity_counterexample_omitted_violators": {
+    "1234": [],
+    "1456": [],
+    "1345": [
+      2
+    ]
+  },
+  "n24_k4_h8": {
+    "1111": [
+      1820,
+      [
+        7,
+        [
+          1
+        ],
+        0
+      ]
+    ],
+    "1112": [
+      3422,
+      [
+        7,
+        [
+          1,
+          0
+        ],
+        9
+      ]
+    ],
+    "1122": [
+      4697,
+      [
+        7,
+        [
+          1,
+          0
+        ],
+        7
+      ]
+    ],
+    "1222": [
+      5460,
+      [
+        7,
+        [
+          1,
+          0
+        ],
+        0
+      ]
+    ],
+    "2222": [
+      5460,
+      [
+        7,
+        [
+          1,
+          0
+        ],
+        0
+      ]
+    ],
+    "1234": [
+      10296,
+      [
+        7,
+        [
+          1,
+          1,
+          1,
+          0
+        ],
+        0
+      ]
+    ]
+  },
+  "trillion_demo_n1e12_k4_h333333333333": [
+    14281106057165487433074580310618293976499790680,
+    [
+      333333333332,
+      [
+        1,
+        0
+      ],
+      392969448600
+    ]
+  ]
+}

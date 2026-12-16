@@ -1,0 +1,94 @@
+{
+  "positive_tolerance_only": true,
+  "uncompressed_all_word_comparisons_unknown_d_monotone_n2_9_k1_4": 1710,
+  "uncompressed_all_word_comparisons_known_d_arbitrary_n2_7_k1_3": 5646,
+  "single_step_vs_polynomial_n3_36_k2_8": 13062,
+  "random_polynomials": 1100,
+  "projectivity_counterexample_omitted_violators": {
+    "1234": [],
+    "1456": [],
+    "1345": [
+      2
+    ]
+  },
+  "n24_k4_h8": {
+    "1111": [
+      1820,
+      [
+        7,
+        [
+          1
+        ],
+        0
+      ]
+    ],
+    "1112": [
+      3422,
+      [
+        7,
+        [
+          1,
+          0
+        ],
+        9
+      ]
+    ],
+    "1122": [
+      4697,
+      [
+        7,
+        [
+          1,
+          0
+        ],
+        7
+      ]
+    ],
+    "1222": [
+      5460,
+      [
+        7,
+        [
+          1,
+          0
+        ],
+        0
+      ]
+    ],
+    "2222": [
+      5460,
+      [
+        7,
+        [
+          1,
+          0
+        ],
+        0
+      ]
+    ],
+    "1234": [
+      10296,
+      [
+        7,
+        [
+          1,
+          1,
+          1,
+          0
+        ],
+        0
+      ]
+    ]
+  },
+  "trillion_demo_n1e12_k4_h333333333333": [
+    14281106057165487433074580310618293976499790680,
+    [
+      333333333332,
+      [
+        1,
+        0
+      ],
+      392969448600
+    ]
+  ]
+}
