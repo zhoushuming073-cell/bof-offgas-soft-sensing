@@ -1,0 +1,677 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage{booktabs,array,multirow}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{microtype}
+\usepackage{setspace}
+\usepackage[round,authoryear]{natbib}
+\usepackage{hyperref}
+
+% Suppress build-environment metadata for reproducible double-anonymized PDFs
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+
+\definecolor{asaNavy}{HTML}{1B365D}
+\definecolor{asaTeal}{HTML}{006A70}
+\definecolor{asaSlate}{HTML}{4A5C6E}
+
+\hypersetup{
+  colorlinks=true,
+  citecolor=asaTeal,
+  linkcolor=asaNavy,
+  urlcolor=asaTeal,
+  pdftitle={Sharp Design-Based Breach Risk for Adaptive Rank-Capped Calibration on Finite Panels},
+  pdfsubject={Finite-population inference, order statistics, and sensor calibration transfer},
+  pdfauthor={},
+  pdfcreator={},
+  pdfproducer={}
+}
+
+% Running headers (anonymized)
+\makeatletter
+\def\ps@techno{%
+  \let\@mkboth\@gobbletwo
+  \def\@oddhead{{\footnotesize\sffamily\color{asaSlate}ADAPTIVE RANK-CAPPED CALIBRATION ON FINITE PANELS\hfill\thepage}}%
+  \def\@oddfoot{}%
+  \let\@evenhead\@oddhead
+  \let\@evenfoot\@oddfoot
+}
+\makeatother
+\pagestyle{techno}
+
+\setstretch{1.15}
+\captionsetup{font=small,labelfont={bf,color=asaNavy},skip=6pt}
+\captionsetup[table]{position=above}
+\renewcommand{\arraystretch}{1.15}
+\renewcommand{\topfraction}{0.88}
+\renewcommand{\bottomfraction}{0.80}
+\renewcommand{\textfraction}{0.12}
+\renewcommand{\floatpagefraction}{0.72}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\textfloatsep}{11pt plus 2pt minus 3pt}
+\setlength{\floatsep}{9pt plus 2pt minus 2pt}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\D}{\mathrm{D}}
+\newcommand{\PP}{\mathrm{P}}
+\newcommand{\I}{\mathbf{1}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\pr}{\mathbb{P}}
+\newcommand{\B}[2]{\binom{#1}{#2}}
+\newcommand{\rn}[1]{\texttt{#1}}
+
+\input{tables_generated.tex}
+
+\begin{document}
+\thispagestyle{plain}
+
+\begin{center}
+  {\Large\bfseries Sharp Design-Based Breach Risk for Adaptive Rank-Capped\\[3pt]
+  Calibration on Finite Panels\par}
+\end{center}
+\vspace{0.8em}
+
+\begin{abstract}
+\noindent
+Combining an auxiliary sensor stream with a routine baseline across a fixed panel can degrade accuracy on many units when calibrated from a small labeled subset. We analyze a design-based rule that fits a global mixing weight by minimax regret on $k$ sampled units from a panel of size $n$, capped at an order statistic whose rank adapts to the sampled adverse-unit count. Standard rank laws treat the cap alone and ignore whether the fitted weight reaches it. We prove that a single real-valued reference vector, holding all paired predictions fixed, simultaneously achieves a joint rank-and-sign criterion across all draws, rank tables, and breach thresholds at any fixed positive tolerance. This characterization yields an exact common-order dynamic program, a short-window polynomial reduction, a closed-form minimum penalty for any positive nondecreasing rank relaxation, three noncommuting zero-tolerance envelopes, and a four-regime bounded residual-range phase diagram. Evaluated on four public sensor networks and an archived industrial off-gas replay, the theory explains why relaxing a rank-one cap on a 24-unit panel raises sharp risk from $17.13\%$ to $32.20\%$ (exceeding a $20\%$ budget), why two-per-half stratification inflates adaptive risk to $49.49\%$, and why batch thresholds miss frequent single-unit losses.
+\end{abstract}
+
+\vspace{0.5em}
+\noindent\textbf{Keywords:} Distribution-free inference; Minimax regret; Order statistics; Sampling without replacement; Sensor transfer.
+
+\vspace{0.8em}
+
+% ==============================================================================
+\section{Introduction}\label{sec:intro}
+% ==============================================================================
+
+Operational sensing networks frequently maintain two contemporaneous prediction streams for a physical or chemical target: a routine baseline built on robust primary measurements, and an augmented model incorporating auxiliary channels such as secondary electrochemical cells, metal-oxide arrays, or optical spectrometers. Under instrument replacement, relocation, or seasonal drift during calibration transfer \citep{feudale2002}, auxiliary channels can improve accuracy on some operating periods while causing severe degradation---negative transfer \citep{wang2019nt}---on others. In retrospective quality audits, deferred laboratory assays of archived physical samples, or pre-scheduled mobile-reference calibration campaigns over a fixed monitoring horizon (for example, a season of field air-quality weeks or a closed metallurgical campaign), recovering certified reference measurements for every unit is prohibitively expensive. An engineer therefore draws a randomized calibration subset of $k$ units without replacement from the fixed eligible panel of $n$ units, recovers reference labels on those $k$ units, and applies a global mixing weight $x \in [0,1]$ across the remaining $n-k$ units. Crucially, this finite-panel design-based framework governs randomized subset audits on a fixed horizon; it does not directly cover prospective real-time sequential forecasting where only an earliest chronological prefix can be labeled prior to deployment.
+
+Even when a fitted weight improves average accuracy over the panel, it can still worsen prediction error on individual omitted units. Controlling the probability of \emph{one} loss versus \emph{many} losses leads to fundamentally different designs. On a 24-unit panel with four labeled units ($k=4$), capping the fitted weight at the smallest sampled tolerance limit guarantees that the worst-case design-based probability of exceeding the tolerance on at least $h=8$ of the 20 omitted units stays below $20\%$ ($17.13\%$). Under the same rule, however, the worst-case probability of harming at least one omitted unit ($h=1$) is $83.33\%$. These design-based statements concern increases in unit mean squared error (MSE) beyond a chosen relative tolerance $c \ge 0$, not physical compliance limits, and they do not bound the magnitude of an individual loss.
+
+A natural temptation in practice is to relax the rank-one cap adaptively: if three of four sampled units initially oppose the auxiliary stream, ignoring the smallest sampled limit and moving to the second-smallest limit prevents severe near-zero weight shrinkage caused by a single severely shifted calibration unit. Yet this relaxation couples two sample-dependent features: which order statistic bounds the weight, and whether the fitted minimax-regret estimator actually reaches that bound. Standard order-statistic laws evaluate the rank of the cap in isolation and therefore overstate risk when the estimator stops short of the cap, while failing to quantify how much worst-case breach risk is introduced by the adaptive rank table \emph{before} any reference labels are recovered.
+
+\subsection{Related Literature and Contributions}\label{sec:lit}
+
+Our work sits at the intersection of five methodological areas: finite-population order statistics, scenario optimization, conformal and batch predictive inference, finite-population minimax decision theory, and sensor calibration transfer.
+
+Building on classical distribution-free tolerance limits for continuous samples \citep{wilks1941}, the population position $J_b$ of the $b$th smallest value in a uniform without-replacement draw of size $k$ from a totally ordered finite population of size $n$ follows an exact beta-binomial law: $J_b - b$ has $n-k$ trials and parameters $(b, k+1-b)$ \citep{oneill2025}. In split conformal prediction \citep{lei2018}, an analogous universal beta-binomial distribution governs empirical test-set coverage under regular exchangeable scores \citep{marques2025}, while \citet[Theorem~4.1]{gartner2001} obtain exact violator-count laws for nondegenerate LP-type problems. In our setting, however, even for a fixed rank $b$, the count $J_b - b$ is only an upper bound because the fitted minimax-regret action may fall strictly below the $b$th sampled cap; once the permitted rank adapts to the sampled adverse count, fixed-rank laws cease to apply altogether.
+
+Scenario optimization controls constraint violations for convex programs fitted to random samples, yielding exact risk laws under support and nondegeneracy assumptions \citep{campi2008} and in violator spaces or scenario programs under specified sample-discarding schemes \citep{clarkson2020,romao2021}, while highlighting fundamental obstacles to data-only conditional risk claims \citep{garatti2023}. In the closest methodological precedent, \citet[Assumption~3.2]{calafiore2026} derives exact risk-complexity laws under a projective-boundary axiom requiring a common subset whose retention in the sample is equivalent to zero held-out violations. In Section~\ref{sec:counter}, we construct explicit six-unit counterexamples showing that both all-adverse shutdown and adaptive rank escalation violate this projective-boundary property on the original pass/fail decision space.
+
+From a predictive-inference perspective, for any fixed candidate weight $x = 1 - \lambda \in [0,1]$, the batch failure indicator $\I\{\sum_{i \notin C} \I\{1 - \lambda > s_i\} \ge h\}$ is a nonincreasing right-continuous loss in $\lambda$. Multi-point conformal risk control \citep[Section~4.5, Proposition~8]{angelopoulos2024} selects a threshold through sufficient subbatch inequalities, whereas we evaluate a fixed, precommitted estimation rule and characterize its exact attainable supremum even when $k < n - k$ (for instance, $k=4$ versus 20 omitted units). Batch predictive inference \citep{lee2026batch} likewise uses uniform rank configurations and dynamic programming for ordered scores, while recent auditing frameworks study label-budget design under distribution shift \citep{moussa2027} and finite-lot sequential release over unknown defect totals \citep{hu2026audit}. In our problem, however, \emph{different orderings of the same number of adverse units} support distinct fitted actions; the key difficulty is identifying which sign-and-cap configurations are jointly realizable by real-valued reference vectors for fixed prediction streams.
+
+In finite-population minimax theory, \citet{malinovsky2011} establish minimax quantile estimation via symmetrization, \citet{aslam2008} formulate election-audit sampling over worst-case avoidance sets as a linear program, \citet{mo2025} study minimax-regret learning across heterogeneous subgroups, \citet{firpo2019} contrast pointwise and simultaneous sharpness in partial identification, \citet{aronow2026} derive finite-sample minimax unbiased estimators under bounded outcomes, and \citet{guggenberger2026} analyze finite-sample minimax-regret treatment rules for quantiles. Our results differ in evaluating a specific fitted continuous-weight calibration selector under a discrete breach-count tail risk, deriving exact closed-form penalties for adaptive rank relaxations and exact phase transitions under bounded residual-slope ratios.
+
+Specifically, this article makes five contributions:
+\begin{enumerate}
+  \item \textbf{Simultaneous realizability and boundary obstruction (Section~\ref{sec:sharp}).} We prove that for any fixed tolerance $c > 0$, any unit ordering, and any adverse/favorable sign sequence, a \emph{single} real-valued reference vector---holding all paired baseline and augmented predictions fixed---simultaneously achieves the exact joint rank-and-sign breach event across every sample, rank table, and threshold (Theorem~\ref{th:sharp}). We also establish explicit six-unit obstructions to projective common-boundary retention under both fixed rank-one shutdown and adaptive rank escalation (Section~\ref{sec:counter}).
+  \item \textbf{Exact risk computation and short-window polynomial reduction (Section~\ref{sec:dp}).} We derive an exact common-order dynamic program---requiring $O(n^2 + n k^3)$ exact integer operations per fixed $d$ and at most $O(n^3 k^2)$ across all $d$ per tail---with primal--dual certification (Theorem~\ref{th:dp}), together with a short-window reduction showing that single positive-tolerance tails optimize over at most $2^m$ active windows of length $m = \max_{a<k} r(a)$ via univariate integer polynomials in $\mathrm{poly}(\log(n+1))$ bit cost per window for fixed $k$ (Proposition~\ref{pr:window}).
+  \item \textbf{Exact minimum price of adaptive rank relaxation (Section~\ref{sec:price}).} We obtain a closed-form formula for the smallest possible worst-case tail-risk increase incurred by any deterministic positive nondecreasing rank table exceeding a constant baseline rank $b$ (Theorem~\ref{th:price}), showing that relaxing rank one on a $(24,4,8)$ panel raises sharp risk from $17.13\%$ to $32.20\%$ and eliminates all 34 other positive monotone tables---and all 609 nonbinary tables with abstention---under a $20\%$ budget.
+  \item \textbf{Noncommuting zero-tolerance envelopes and bounded-range phase diagram (Section~\ref{sec:limits}).} We derive closed-form expressions and a necessary-and-sufficient separation condition for three distinct zero-tolerance limits $Z_d \le L_d \le U_d$ (Proposition~\ref{pr:zero}), and prove an exact four-regime phase diagram under equal squared prediction differences and bounded parallel residual-slope ratios $R$ (Theorem~\ref{th:range}), showing both that over $95\%$ of the relaxation penalty is already unlocked at any $R > 1$ and that the top plateau behaves nonmonotonically as $c$ increases (Corollary~\ref{cor:nonmono}).
+  \item \textbf{Sampling-design optimality and cross-network empirical audit (Sections~\ref{sec:design}--\ref{sec:data}).} We prove that uniform sampling minimizes worst-case breach risk for any fixed rank table (Proposition~\ref{pr:design}), show that constant rank one reduces to the set-avoidance audit linear program of \citet{aslam2008} (Section~\ref{sec:design}), and quantify how two-per-half chronological stratification inflates adaptive risk up to $54.81\%$. Across four public environmental and laboratory sensor networks and an archived basic oxygen furnace (BOF) dual-gas replay---with all discrete counts certified by exact rational-radical arithmetic (Appendix~\ref{app:exact})---we demonstrate how batch thresholds mask single-unit losses, why adaptive branches rarely improve accuracy when active, and where multi-output extensions depart from single-output bounds.
+\end{enumerate}
+
+Proofs of the core theorems appear in the main text and Appendix~\ref{app:prefix}, exact floating-point-free verification appears in Appendix~\ref{app:exact}, and full derivations for the bounded-range phase diagram, short-window reduction, and stratified dynamic program, together with extended empirical tables, are provided in the Online Supplementary Material.
+
+% ==============================================================================
+\section{Problem Formulation and Adaptive Rank-Capped Rule}\label{sec:rule}
+% ==============================================================================
+
+Consider a fixed finite panel of $n \ge 2$ monitoring units indexed by $\{1,\ldots,n\}$ (such as calendar weeks, experimental runs, or industrial batches). On each unit $i$, the baseline prediction vector $b_{0i}$, the augmented prediction vector $f_i$, and the paired observation mask are known in advance across the unit's records, whereas the reference vector $Y_i$ is initially unobserved. Letting $\langle \cdot \rangle_i$ denote the arithmetic mean over the paired records of unit $i$ and suppressing the unit subscript inside brackets, define
+\begin{equation}\label{eq:moments}
+  e_i = Y_i - b_{0i}, \qquad u_i = f_i - b_{0i}, \qquad
+  B_i = \langle e^2 \rangle_i, \quad A_i = \langle eu \rangle_i, \quad Q_i = \langle u^2 \rangle_i > 0.
+\end{equation}
+By the Cauchy--Schwarz inequality, $A_i^2 \le B_i Q_i$. Before labeling, only $Q_i$ is observable. An inert unit with $Q_i = 0$ produces identical predictions under both models and lies outside the scope of the rule; no unit is excluded for $Q_i = 0$ in any empirical panel below.
+
+For a scalar mixing weight $x \in [0,1]$, the combined prediction on unit $i$ is $b_{0i} + x u_i$. Restricting target adaptation to a single scalar gating weight $x$ contrasts with multi-parameter calibration-transfer methods such as piecewise direct standardization or full transfer regression \citep{feudale2002}, which require enough labeled target units to estimate $p$ or more channel parameters; when the reference budget is tiny relative to sensor dimensionality ($k \ll p$), scalar convex blending between frozen source models avoids high-dimensional overfitting while retaining exact finite-population risk control. Writing $[z]_0^1 = \max\{0, \min(1, z)\}$, the reduction in unit MSE relative to the baseline and its unit-optimal weight are
+\begin{equation}\label{eq:gain}
+  g_i(x) = \langle e^2 \rangle_i - \langle (e - x u)^2 \rangle_i = 2 A_i x - Q_i x^2,
+  \qquad v_i = [A_i / Q_i]_0^1.
+\end{equation}
+Call unit $i$ \emph{adverse} ($\D$) if $A_i \le 0$ and \emph{favorable} ($\PP$) if $A_i > 0$. Favorability indicates a strictly positive initial improvement slope $g_i'(0) = 2 A_i > 0$, not necessarily positive gain at full weight $x=1$. For a prespecified relative tolerance $c \ge 0$, unit $i$ suffers a \emph{strict breach} at weight $x \in [0,1]$ if its MSE worsens by strictly more than a fraction $c$ of its baseline MSE:
+\begin{equation}\label{eq:cap}
+  -g_i(x) > c B_i \quad\Longleftrightarrow\quad x > s_i,
+  \qquad s_i = \min\!\left\{1,\, \frac{A_i + \sqrt{A_i^2 + c B_i Q_i}}{Q_i}\right\}.
+\end{equation}
+Equality $-g_i(x) = c B_i$ is not a breach. This convention handles the degenerate case $B_i = 0$, which forces $A_i = 0$ and $s_i = 0$. Relative tolerance $c B_i$ is scale-invariant across physical concentration units and scales proportionally with baseline error, although it imposes a tighter absolute cap on unusually quiet units where $B_i$ is small; replacing $c B_i$ by an absolute tolerance $\tau > 0$ preserves the necessity bound in Theorem~\ref{th:sharp}, whereas the unrestricted attainability construction below relies on relative scaling so that caps can be made arbitrarily small.
+
+A calibration subset $C \subset \{1,\ldots,n\}$ of size $1 \le k < n$ is drawn without replacement from the $N = \binom{n}{k}$ subsets (uniformly in Sections~\ref{sec:sharp}--\ref{sec:limits}, and under general design laws $p_C$ in Section~\ref{sec:design}), and reference labels $Y_i$ are recovered for $i \in C$. Let $a = |\{i \in C : A_i \le 0\}|$ denote the sampled adverse count and $d = |\{i \in \{1,\ldots,n\} : A_i \le 0\}|$ the panel adverse total. Before sampling, fix a deterministic \emph{rank table} $r:\{0,\ldots,k\} \to \{0,\ldots,k\}$ with $r(k) = 0$, so an all-adverse draw automatically disables the auxiliary stream. Ordering the sampled caps as $s^C_{(1)} \le \cdots \le s^C_{(k)}$, define the unit regret $R_i(x)$, the unconstrained sampled minimax-regret weight $m_C$, and the rank-capped calibration weight $x_C$ by
+\begin{equation}\label{eq:action}
+  \begin{aligned}
+    R_i(x) &= g_i(v_i) - g_i(x), \qquad
+    m_C = \arg\min_{x \in [0,1]} \max_{i \in C} R_i(x), \\
+    x_C &= \begin{cases}
+      0, & r(a) = 0, \\
+      \min\!\big\{m_C,\, s^C_{(r(a))}\big\}, & r(a) > 0.
+    \end{cases}
+  \end{aligned}
+\end{equation}
+Because each quadratic $R_i(x) = Q_i\{(x - A_i/Q_i)^2 - (v_i - A_i/Q_i)^2\}$ has second derivative $2 Q_i \ge 2 \min_{j \in C} Q_j > 0$, the pointwise maximum $\max_{i \in C} R_i(x)$ is strongly convex on $[0,1]$ and admits a unique minimizer $m_C \in [\min_{i \in C} v_i,\, \max_{i \in C} v_i]$. In particular, an all-adverse draw ($a = k$) already yields $m_C = 0$. For $r(a) > 0$, because $\max_{i \in C} R_i(x)$ is unimodal on $[0,1]$, clipping at $s^C_{(r(a))}$ exactly solves the constrained minimax-regret problem permitting at most $r(a) - 1$ strict breaches among the sampled units, including when caps are tied.
+
+The breach count on the $n - k$ omitted units is
+\begin{equation}\label{eq:V}
+  V_c(C; Y) = \sum_{i \notin C} \I\{x_C > s_i\}.
+\end{equation}
+For a target threshold $1 \le h \le n - k$, our primary quantity of interest is the design-based tail probability $\pr_C\{V_c(C;Y) \ge h\}$, where the probability is taken solely over the random draw $C$ with the panel $(b_0, f, Y)$ fixed. We evaluate sharp worst-case suprema over real-valued reference vectors $Y$ (with $b_0, f$, and record masks fixed), either over unrestricted panels or conditional on a fixed adverse total $d$. The unrestricted supremum provides an actionable \emph{a priori} design guarantee before any labels are collected; the fixed-$d$ supremum serves as an oracle benchmark unless $d$ is known independently. Neither quantity constitutes a conditional risk guarantee given the observed sample values \citep{garatti2023}.
+
+% ==============================================================================
+\section{Simultaneous Realizability and Boundary Obstruction}\label{sec:sharp}
+% ==============================================================================
+
+Sort the $n$ panel units in nondecreasing order of their caps $s_i$, breaking ties by a fixed deterministic rule on unit indices, and let $w \in \{\D, \PP\}^n$ denote the resulting sign word. Two equivalent parameterizations of a draw $C$ on this ordering are useful. First, let $U = h + t$ denote the rank position in $\{1,\ldots,n\}$ of the $h$th omitted unit, where $t \in \{0,\ldots,k\}$ is the number of sampled units preceding $U$. Second, let $J_1 < \cdots < J_k$ denote the positions of the $k$ sampled units, and let $\ell_C \in \{0,\ldots,k\}$ be the within-sample rank of the last sampled $\PP$ unit ($\ell_C = 0$ if $a = k$).
+
+\begin{theorem}[Simultaneous attainment]\label{th:sharp}
+On every panel $(b_0, f, Y)$ with $Q_i > 0$ for all $i$, the event $V_c(C; Y) \ge h$ implies the joint rank-and-sign condition
+\begin{equation}\label{eq:event}
+  t < r(a), \qquad \text{at least one sampled $\PP$ follows $U$}, \qquad c > 0 \ \text{or}\ a < r(a).
+\end{equation}
+Conversely, for any fixed $c > 0$, any permutation of the $n$ units, and any sign word $w \in \{\D, \PP\}^n$, there exists a single real-valued reference vector $Y$---holding all paired predictions $(b_{0i}, f_i)$ and record masks fixed---that realizes this unit ordering and sign word and makes \eqref{eq:event} equivalent to $V_c(C; Y) \ge h$ simultaneously for \emph{all} calibration subsets $C$, all rank tables $r$, and all thresholds $h \in \{1,\ldots,n-k\}$. This holds even with a single record per unit. At $c = 0$, the same simultaneous equivalence holds for every admissible sign word of the form $\D^d \PP^{n-d}$, with ties in the adverse block resolved by the stipulated tie-breaking rule.
+\end{theorem}
+
+Equivalently, setting $j = \min\{r(a), \ell_C\}$, the largest attainable breach count for a given draw $C$ and sign word $w$ is $J_j - j$ whenever $j > 0$ and the final clause of \eqref{eq:event} holds, and $0$ otherwise; indeed, the first two clauses of \eqref{eq:event} assert precisely $t < j$. Figure~\ref{fig:order} illustrates how identical sampled positions produce distinct breach ceilings depending on whether a late favorable unit is present and whether the rank table activates.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\linewidth]{../figures/fig01_mechanism.pdf}
+  \caption{Joint rank-and-sign realizability for identical sampled positions $\{1,4,6,8\}$ across three cap-ordered sign sequences ($n=8$, $k=4$, $c > 0$, rank table \rn{1112} assigning ranks $1,1,1,2$ for $a=0,1,2,3$ and $0$ for $a=4$). Here $a$ is the sampled adverse count, $r(a)$ the permitted cap rank, $\ell_C$ the within-sample rank of the last sampled favorable ($\PP$) unit, and $V_{\max} = J_{\min\{r(a),\ell_C\}} - \min\{r(a),\ell_C\}$ the attainable breach ceiling. The second omitted unit lies at pivot $U = 3$. Case~A crosses $U=3$ ($V_{\max}=2$); Case~B fails for lack of a sampled $\PP$ after $U$; Case~C fails because $a=2$ restricts the cap to rank one ($r(2)=1$). Displayed counts are attainable maxima, not observed field errors.}\label{fig:order}
+\end{figure}
+
+\begin{proof}
+Because $s_i$ is nondecreasing in the sorted order, breached omitted units form a prefix of the omitted units; hence $V_c(C;Y) \ge h$ holds if and only if $x_C > s_U$. For $x_C > s_U$, the chosen sampled cap $s^C_{(r(a))}$ must strictly exceed $s_U$, which requires strictly fewer than $r(a)$ sampled units in positions $\{1,\ldots,U-1\}$, i.e., $t < r(a)$. Moreover, $x_C \le m_C \le \max_{i \in C} v_i$. Every adverse unit has $v_i = 0 \le s_U$, and every favorable unit satisfies $v_i \le s_i$ because $A_i/Q_i \le (A_i + \sqrt{A_i^2 + c B_i Q_i})/Q_i$; thus $x_C > s_U$ requires some sampled $\PP$ unit strictly after $U$ (with cap strictly above $s_U$). When $c = 0$, every adverse cap equals $0$, so $s^C_{(r(a))} > 0$ additionally requires $a < r(a)$. This establishes necessity even in the presence of ties.
+
+For sufficiency at $c > 0$, let $q_- = \min_i Q_i > 0$, $q_+ = \max_i Q_i$, $\gamma = 1 + \sqrt{1 + c}$, and $\beta = \sqrt{1 + c} - 1 > 0$. Relabel units $1,\ldots,n$ in the prescribed order. Set $s_n = 1/2$ and choose $s_{n-1},\ldots,s_1$ inductively via
+\begin{equation}\label{eq:spacing}
+  0 < s_i < \frac{q_- s_{i+1}^2}{4 \gamma^2 q_+ (1 + 2/\beta)}, \qquad
+  \theta_i = \begin{cases}
+    s_i / \gamma, & w_i = \PP, \\
+    -s_i / \beta, & w_i = \D.
+  \end{cases}
+\end{equation}
+Define the reference vector record by record as $Y_i = b_{0i} + \theta_i u_i$. Then $A_i = Q_i \theta_i$, $B_i = Q_i \theta_i^2$, and substituting into \eqref{eq:cap} recovers exact caps $s_i \in (0, 1/2]$ because $\theta_i(1 + \sqrt{1+c}) = s_i$ on $\PP$ and $|\theta_i|(\sqrt{1+c}-1) = s_i$ on $\D$. Since $0 < s_i / \gamma < 1$, we have $v_i = \max(0, \theta_i)$ and $R_i(x) = Q_i\{(x - \theta_i)^2 - (v_i - \theta_i)^2\}$.
+
+Fix any subset $C$, rank table $r$, and threshold $h$ satisfying \eqref{eq:event}, and evaluate regrets at $x = s_U$. Any unit $i \in C$ with nonnegative derivative $R_i'(x) = 2 Q_i(x - \theta_i) \ge 0$ satisfies $\theta_i \le x$: if $i$ is favorable, $R_i(x) = Q_i(x - \theta_i)^2 \le q_+ x^2 \le q_+ x$; if $i$ is adverse, $R_i(x) = Q_i(x^2 + 2|\theta_i| x) \le q_+ x (1 + 2/\beta)$ because $|\theta_i| = s_i / \beta < 1/\beta$. Conversely, by \eqref{eq:event}, $C$ contains a favorable unit $j$ at position strictly after $U$, so $\theta_j \ge s_{U+1}/\gamma$. Since \eqref{eq:spacing} gives $s_U < s_{U+1}/(8\gamma^2) < s_{U+1}/(2\gamma)$ (using $q_- \le q_+$, $\gamma \ge 2$, and $s_{U+1} \le 1/2$), we have $\theta_j - x > s_{U+1}/(2\gamma)$ and hence
+\[
+  R_j(x) = Q_j(\theta_j - x)^2 > \frac{q_- s_{U+1}^2}{4 \gamma^2} > q_+ x (1 + 2/\beta).
+\]
+Consequently, \emph{every} unit attaining $\max_{i \in C} R_i(x)$ has strictly negative derivative at $x$. By Danskin's theorem, the right directional derivative of $\max_{i \in C} R_i(\cdot)$ at $x$ is strictly negative, so $m_C > s_U$. Strict cap ordering and $t < r(a)$ also ensure $s^C_{(r(a))} > s_U$, yielding $x_C > s_U$ and therefore $V_c(C; Y) \ge h$.
+
+At $c = 0$, assign $\theta_i \in [-1, 0)$ to the $d$ adverse units (giving $s_i = 0$ for all $i \le d$) and construct the remaining $n-d$ favorable caps by the backward recursion \eqref{eq:spacing} with $\gamma = 2$ and auxiliary constant $\beta = 1$, setting $\theta_i = s_i/2$. At any favorable pivot $U > d$, the preceding derivative argument shows $m_C > s_U$. At an adverse pivot $U \le d$ (where $s_U = 0$), every adverse unit has $R_i(0) = 0$ while any sampled favorable unit has $R_j(0) = Q_j \theta_j^2 > 0$ and negative derivative $-2 Q_j \theta_j < 0$, so $m_C > 0$; the final condition $a < r(a)$ ensures $s^C_{(r(a))} > 0$. Neither construction depends on $C$, $r$, or $h$.
+\end{proof}
+
+\begin{remark}[Quantifiers and scope of attainability]
+The quantifier order in Theorem~\ref{th:sharp} is strict: a single reference panel suffices simultaneously for all draws, rank tables, and thresholds at a given ordering and tolerance $c > 0$, rather than changing $Y$ from draw to draw. Although the exponential spacing in \eqref{eq:spacing} is an analytical device rather than a model of field residuals, Section~\ref{sec:range} shows that over $95\%$ of the relaxation risk penalty ($T \to B_1$) is already unlocked at any modest residual-slope ratio $R > 1$. Moreover, necessity \eqref{eq:event} holds for any estimator $m_C \le \max_{i \in C} v_i$ capped at $s^C_{(r(a))}$, including the capped pooled-gain mean $m_C^{\mathrm{mean}} = [\sum_{i \in C} A_i / \sum_{i \in C} Q_i]_0^1$. At $c > 0$, simultaneous attainment also extends to $m_C^{\mathrm{mean}}$ whenever every unit has at least two records (orthogonal residual components decouple adverse caps $s_i$ from arbitrarily small negative slopes $A_i = -\epsilon$), whereas on single-record panels with equal $Q_i$ it fails on every draw whose sole sampled favorable unit precedes a sampled adverse unit in cap order (since $\beta < \gamma$ forces $A_{\mathrm{fav}} + A_{\mathrm{adv}} < 0$ and hence $m_C^{\mathrm{mean}} = 0$). Attainment fails trivially for degenerate selectors such as $m_C \equiv 0$.
+\end{remark}
+
+\subsection{Obstruction to Projective Common-Boundary Representations}\label{sec:counter}
+
+A natural question is whether exact risk-complexity frameworks from scenario optimization directly subsume our rank-capped rules. \citet[Assumption~3.2]{calafiore2026} considers decision mappings with a \emph{projective boundary}: for a fixed population, there exists a boundary subset $B \subseteq \{1,\ldots,n\}$ such that a sample $C$ achieves zero held-out violations ($V_c(C; Y) = 0$) if and only if $B \subseteq C$.
+
+Two distinct mechanisms obstruct projective common-boundary representations on our original pass/fail relation. First, even under \emph{fixed rank one} (\rn{1111}), the all-adverse shutdown rule ($r(k)=0$) breaks common-boundary retention whenever $d \ge k + 1$: take $n=6$, $k=4$, $c=0.01$, $b_{0i}=50$, $u_i=100$ ($Q_i=10^4$), and $e = (-1,-2,-3,-4,-5,10)$. Under $z = 100 x$, the five adverse caps satisfy $z_i = i(\sqrt{1.01}-1) \in (0, 0.025)$ while unit~6 has favorable cap exceeding $20$. Both $F_0 = \{2,3,4,5\}$ ($a=4$, shutdown $x_{F_0}=0$) and $F_1 = \{1,3,4,6\}$ (retaining the smallest cap $z_1$) pass with $V_{0.01} = 0$, forcing $B \subseteq F_0 \cap F_1 = \{3,4\}$; yet $F_2 = \{2,3,4,6\}$ contains $\{3,4\}$ while $100 m_{F_2} > 1 > z_2 > z_1$ (at $z=1$, unit~6 has regret $81$ versus at most $11$ on adverse units), breaching unit~1 ($V_{0.01}(F_2;Y)=1$).
+
+Second, under the \emph{adaptive} table \rn{1112}, a strictly stronger obstruction arises even at $d = k = 4$ (where the lone all-adverse draw already contains unit~1, so fixed rank one never fails when unit~1 is sampled). Keep $n=6$, $k=4$, $c=0.01$, $b_{0i}=50$, $u_i=100$, and set $e = (-1,-2,-3,-4,10,20)$. Inspect two passing draws:
+\begin{itemize}
+  \item For $C_0 = \{1,2,3,4\}$, all four sampled units are adverse ($a = 4$), so $x_{C_0} = 0$ and $V_{0.01}(C_0; Y) = 0$.
+  \item For $C_1 = \{1,4,5,6\}$, $a = 2$ gives $r(2) = 1$, capping the weight at $z_1 = \min_i z_i$; hence no omitted unit can be strictly breached and $V_{0.01}(C_1; Y) = 0$.
+\end{itemize}
+Any projective boundary $B$ must satisfy $B \subseteq C_0 \cap C_1 = \{1,4\}$. Yet the draw $C_2 = \{1,3,4,5\}$ contains $\{1,4\}$ (retaining unit~1) while having $a = 3$, which escalates the rank to $r(3) = 2$ and selects the second sampled cap $z_3 > z_2$. At $z = 1$, unit~5 has regret $(10 - 1)^2 = 81$ against at most $1 + 2i \le 9$ on sampled adverse units $i \in \{1,3,4\}$, so $100 m_{C_2} > 1 > z_3 > z_2$ and $C_2$ strictly breaches omitted unit~2 ($V_{0.01}(C_2; Y) = 1$). Therefore no common boundary $B$ exists on the original pass/fail relation, even though this does not preclude lifted representations on enlarged state spaces.
+
+% ==============================================================================
+\section{Exact Computation of Sharp Risk}\label{sec:dp}
+% ==============================================================================
+
+Because Theorem~\ref{th:sharp} reduces sharp risk to maximizing a combinatorial functional over cap-ordered sign words $w \in \{\D, \PP\}^n$, fixing only the adverse total $d$ is insufficient to determine the risk. Even at $n=4$, $k=2$, $d=2$, $c > 0$, and rank one ($r(0)=r(1)=1$, $r(2)=0$), the word $\D\D\PP\PP$ produces $3/6$ draws with $V \ge 1$, whereas $\PP\PP\D\D$ produces only $2/6$ (losing the all-adverse draw $\{3,4\}$ that avoids position~1). Thus exact risk evaluation must optimize over the placement of signs along the cap ordering.
+
+\begin{theorem}[Common-order dynamic program]\label{th:dp}
+Fix an adverse total $d \in \{0,\ldots,n\}$ and initialize $F_0(0) = 0$. For position $i \in \{1,\ldots,n\}$ and prefix adverse counts $z \in \{\max(0, d + i - n),\ldots,\min(i, d)\}$ and $z' \in \{z-1, z\}$ (feasible for prefix $i-1$), set $L_i = i - 1$, $S_i = n - i$, and $y = d - z$. For $0 \le t < k$, define the pivot contribution
+\begin{equation}\label{eq:W}
+  W_i(z', z; t) = \sum_{\substack{0 \le p \le t,\; 0 \le q < k - t \\ t < r(p+q) \\ c > 0 \ \mathrm{or}\ p+q < r(p+q)}}
+  \B{z'}{p} \B{L_i - z'}{t - p} \B{y}{q} \B{S_i - y}{k - t - q},
+\end{equation}
+and set $W_i(z', z; t) = 0$ outside $0 \le t < k$, with out-of-range binomial coefficients taken as zero. Define the recursion
+\begin{equation}\label{eq:dp}
+  F_i(z) = \max_{z' \in \{z-1, z\}} \big\{ F_{i-1}(z') + W_i(z', z; i - h) \big\},
+\end{equation}
+retaining only the adverse-first trajectory ($z' = z - 1$ for $i \le d$, $z' = z$ for $i > d$) when $c = 0$. Then the sharp tail probability at adverse total $d$ is $F_n(d) / N$, and the unrestricted sharp tail probability is $\max_{0 \le d \le n} F_n(d) / N$. Replacing $W_i(z',z;i-h)$ in \eqref{eq:dp} by $\sum_{t=0}^{k-1} W_i(z',z;t)$ and dividing by $N(n-k)$ yields the sharp expected breach fraction.
+\end{theorem}
+
+\begin{proof}
+In any draw $C$ whose $h$th omitted unit sits at position $i = h + t$ ($0 \le t < k$), exactly $t$ sampled units lie among the $L_i = i-1$ earlier positions ($p$ adverse and $t-p$ favorable) and $k-t$ sampled units lie among the $S_i = n-i$ later positions ($q$ adverse and $k-t-q$ favorable). Requiring $q < k-t$ guarantees at least one sampled favorable unit strictly after position $i$, and the remaining constraints in \eqref{eq:W} match \eqref{eq:event} with $a = p + q$. Since each draw has a unique $h$th omitted unit, summing $W_i(z',z;i-h)$ along the path $i=1,\ldots,n$ counts every draw satisfying \eqref{eq:event} exactly once. For the expected breach fraction, each breached omitted position $i$ has some unique number $t \in \{0,\ldots,k-1\}$ of preceding selections and contributes once to $\sum_{t=0}^{k-1} W_i(z',z;t)$. Because $W_i$ depends on the prefix strictly before $i$ solely through $(z',z)$, dynamic programming maximizes the total over all sign words of adverse total $d$, and Theorem~\ref{th:sharp} guarantees that the maximizing word is realized by a single reference panel.
+\end{proof}
+
+Because $W_i(z',z;i-h)$ vanishes outside the $k$ active pivot positions $i \in \{h,\ldots,h+k-1\}$, solving \eqref{eq:dp} requires $O(n^2 + n k^3)$ exact integer operations for a fixed $d$ and at most $O(n^3 k^2)$ across all $d \in \{0,\ldots,n\}$ (and $O(n^2 k^3)$ per $d$, $O(n^3 k^3)$ across all $d$, for the mean risk), using integer operands of $O(k \log n)$ bits. The recursion admits an independent primal--dual certificate: backtracking yields an explicit sign word witnessing the lower bound, while reverse dynamic-programming potentials certify optimality without floating-point arithmetic. Importantly, one cannot obtain the sharp expected breach count by summing individual tail maxima over $h = 1,\ldots,n-k$, because different thresholds may be maximized by incompatible sign words. For example, at $n=5$, $k=3$, $d=1$, $c > 0$, and $r=(1,2,2,0)$, the sharp tail counts for $h=1$ and $h=2$ maximize separately at $7$ and $3$, whereas the sharp total number of breached omitted positions across all $\binom{5}{3} \cdot 2 = 20$ positions is $9 < 7 + 3$.
+
+\subsection{Short-Window Exact Polynomial Reduction}\label{sec:window}
+
+For large panels $n$ with small calibration sizes $k$, the dynamic program can be accelerated dramatically for any single positive-tolerance tail. Let $m = \max_{0 \le a < k} r(a)$. If $m = 0$, the rule is identically zero; otherwise every contributing $h$th omission pivot $i = h + t$ lies inside the active window $\{h, \ldots, h + m - 1\}$ of length $m$.
+
+\begin{proposition}[Short-window polynomial reduction]\label{pr:window}
+Let $c > 0$ and $m = \max_{a<k} r(a) \ge 1$. For any sign word $w \in \{\D,\PP\}^n$, the count of draws satisfying \eqref{eq:event} depends on $w$ only through the $m$-letter window $w_{\mathrm{win}} = w_{h:(h+m-1)}$, the prefix adverse count $d_- = \#\D(w_{1:(h-1)})$, and the suffix adverse count $j = \#\D(w_{(h+m):n})$, and equals an integer-valued polynomial $F_{w_{\mathrm{win}}}(d_-, j)$ of total degree at most $k$. Consequently:
+\begin{enumerate}
+  \item[(a)] \emph{Fixed $d$, arbitrary table $r$:} substituting $j = d - \#\D(w_{\mathrm{win}}) - d_-$ reduces exact maximization to optimizing at most $2^m$ univariate integer polynomials of degree at most $k$ over their feasible integer intervals.
+  \item[(b)] \emph{Unknown $d$, nondecreasing table on $a < k$:} there exists a maximizing word whose first $h$ positions are all adverse ($d_- = h-1$, $w_h = \D$), reducing maximization to at most $2^{m-1}$ univariate polynomials of degree at most $k$ in $j \in \{0,\ldots,n-h-m+1\}$.
+  \item[(c)] \emph{Single-step $1 \to 2$ tables:} for $k \ge 2$ and $r_\tau(a) = 1 + \I\{a \ge \tau\}$ ($a < k$, $1 \le \tau \le k-1$), setting $L = n-h-1$, the unrestricted sharp count equals $\max_{0 \le j \le L} G_\tau(j)$ where
+  \begin{equation}\label{eq:step12}
+    G_\tau(j) = \B{n-h}{k} - \B{j}{k} + h \sum_{q=\tau-1}^{k-2} \B{j}{q} \B{L-j}{k-1-q},
+  \end{equation}
+  whose forward difference $G_\tau(j+1)-G_\tau(j)$ changes sign at most once on $j \ge k-2$, enabling exact binary search in $O(\log n)$ evaluations. At the boundary $\tau = k$ ($r_k \equiv 1$), the sum vanishes and recovers $\binom{n-h}{k}$; at $\tau = 1$ ($r_1 = (1,2,\ldots,2)$), $j = 0$ is optimal and $G_1(0) = \binom{n-h}{k} + h\binom{L}{k-1}$ equals the constant rank-two count $T_2(n,k,h)$.
+\end{enumerate}
+\end{proposition}
+
+Recursive forward-difference sign-run search solves each univariate integer polynomial in parts~(a)--(b) in $\mathrm{poly}(\log(n+1))$ bit complexity per window for fixed $k$ (full proof and algorithm in Online Supplement Section~S2). For $(n,k,h) = (24,4,8)$, \eqref{eq:step12} immediately yields exact sharp counts $1{,}820$ for \rn{1111}, $3{,}422$ for \rn{1112}, $4{,}697$ for \rn{1122}, and $5{,}460$ for both \rn{1222} and \rn{2222} (matching the $\tau = 1$ tie), and remains tractable even for synthetic panels of $n = 10^{12}$ units.
+
+% ==============================================================================
+\section{Pricing the First Positive Monotone Relaxation}\label{sec:price}
+% ==============================================================================
+
+For a constant positive rank $b \in \{1,\ldots,k\}$ (still switching off at $a = k$), condition \eqref{eq:event} requires $t < b$ and at least one sampled favorable unit after the pivot. Under unrestricted $d$, placing all favorable signs eliminates the second restriction and attains the classical fixed-rank count
+\begin{equation}\label{eq:T}
+  T_b(n, k, h) = \sum_{t=0}^{b-1} \B{h + t - 1}{t} \B{n - h - t}{k - t}
+\end{equation}
+\citep{oneill2025}. At fixed adverse total $d$ and $c > 0$, placing all $d$ adverse units first minimizes the adverse suffix at every pivot, yielding $T_b(n,k,h) - T_b(d,k,h)$ (with out-of-range binomial coefficients set to zero). We now quantify the exact minimum worst-case risk penalty incurred by relaxing a constant rank $b$ anywhere within the class of deterministic nondecreasing rank tables.
+
+\begin{theorem}[Minimum price of a positive monotone relaxation]\label{th:price}
+Let $c > 0$ and $1 \le b < k$. Over all deterministic nondecreasing rank tables $r:\{0,\ldots,k-1\} \to \{1,\ldots,k\}$ with $r(0) = b$ and $r(k-1) > b$ (and $r(k)=0$), put $H = h + b - 1$, $L = n - h - b$, and $\ell = k - b - 1$. The smallest unrestricted sharp tail count is achieved by the minimal relaxation $r_*(a) = b + \I\{a = k-1\}$ ($a < k$) and equals
+\begin{equation}\label{eq:price}
+  T_b(n, k, h) + \max_{\ell \le j \le L} \left\{
+    \B{H}{b} \B{j}{\ell} (L - j) - \sum_{s=0}^{b-1} \B{H}{s} \B{j}{k - s}
+  \right\}.
+\end{equation}
+In particular, the increment over $T_b(n,k,h)$ is strictly positive and at least $\binom{H}{b}(n - h - k + 1) > 0$.
+\end{theorem}
+
+\begin{proof}
+Every eligible nondecreasing table satisfies $r(a) \ge r_*(a)$ pointwise on $a < k$, so by Theorem~\ref{th:sharp} its sharp tail count is at least that of $r_*$. Under $r_*$, a draw breaches at least $h$ units either via the baseline rank-$b$ event ($t < b$ with a sampled $\PP$ after the pivot) or via the disjoint relaxation event ($t = b$, $a = k-1$, and the single sampled $\PP$ strictly after pivot $H+1$). In the relaxation event, all $b$ selections before position $H+1$ must be adverse. Appendix~\ref{app:prefix} proves that a maximizing sign word for $r_*$ has all first $H$ positions adverse and position $H+1$ favorable. Writing $j \in \{\ell,\ldots,L\}$ for the number of adverse units strictly after position $H+1$, the relaxation event contributes $\binom{H}{b}\binom{j}{\ell}(L-j)$ draws. Because every favorable unit lies at or after position $H+1$, the baseline rank-$b$ event loses precisely those all-adverse draws selecting $s \in \{0,\ldots,b-1\}$ units from the first $H$ positions and $k-s$ units from the $j$ suffix adverse positions, yielding the subtracted sum in \eqref{eq:price}. Evaluating at $j = \ell$ makes the subtraction vanish (since $k - s > \ell$ for all $s < b$) and gives $\binom{H}{b}(L - \ell) = \binom{H}{b}(n - h - k + 1) > 0$.
+\end{proof}
+
+\subsection{Budget Implications for a 24-Unit Panel}\label{sec:budget}
+
+Consider an archived panel of $n=24$ weeks with $k=4$ labeled calibration weeks ($N = 10{,}626$ uniform draws) and a $20\%$ worst-case batch-breach risk budget at $c > 0$. Under fixed rank one ($b=1$), $T_1(24,4,h) = \binom{24-h}{4}$ drops from $2{,}380$ ($22.40\%$) at $h=7$ to $1{,}820$ ($17.13\%$) at $h=8$, so $h=8$ is the tightest batch threshold attainable within $20\%$. Inverting the same formula for operational planning shows that guaranteeing a $20\%$ limit at $h = 1, 2, 4, 8$ breaches requires at least $k = 20, 13, 8, 4$ labeled weeks, respectively.
+
+At $(n,k,h,b) = (24,4,8,1)$, Theorem~\ref{th:price} yields an increment of $\max_{2 \le j \le 15}\{8\binom{j}{2}(15-j) - \binom{j}{4}\}$. The maximum is $+1{,}602$ at $j=9$ (witnessed by $\D^8\PP\D^9\PP^6$), raising the sharp risk of the least permissive nonconstant table \rn{1112} from $17.13\%$ to $3{,}422/10{,}626 = 32.20\%$ (Figure~\ref{fig:price}). Among all $35$ positive nondecreasing rank tables on $k=4$, \rn{1111} is the sole table meeting the $20\%$ budget: every monotone relaxation breaks the budget by at least $12.2$ percentage points.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\linewidth]{../figures/fig02_relaxation_price.pdf}
+  \caption{Sharp risk of at least $h=8$ breaches for $n=24$, $k=4$, and $c>0$. \textbf{A:}~Added relaxation draws $8\binom{j}{2}(15-j)$ and lost baseline draws $\binom{j}{4}$ in Theorem~\ref{th:price} relative to rank one ($1{,}820$ draws); the curve shows their net difference peaking at $+1{,}602$ ($j=9$, total $3{,}422$). \textbf{B:}~Sharp breach risk across all $35$ positive nondecreasing tables indexed by rank sum $\sum_{a=0}^3 r(a)$; only \rn{1111} satisfies the $20\%$ design budget, while \rn{1222} and \rn{2222} tie at $51.38\%$ ($5{,}460$ draws) by Proposition~\ref{pr:window}(c).}\label{fig:price}
+\end{figure}
+
+Allowing abstention ($r(a) = 0$ for some $a < 4$) does not rescue rank two either. Among all $5^4 = 625$ deterministic tables with $r(4)=0$, any table with $r(a) \ge 2$ for some $a < 4$ dominates one of the four corner tables \rn{2000}, \rn{0200}, \rn{0020}, or \rn{0002}. Evaluating Theorem~\ref{th:dp} on these four tables yields respective sharp counts $5{,}460$ ($51.38\%$), $4{,}095$ ($38.54\%$), $2{,}484$ ($23.38\%$), and $2{,}640$ ($24.84\%$)---all exceeding $20\%$. Thus only the $16$ binary tables ($r(a) \in \{0,1\}$), all dominated by \rn{1111}, meet the $20\%$ budget; randomized decision rules remain outside this deterministic class.
+
+% ==============================================================================
+\section{Zero-Tolerance Boundary and Bounded Residual-Range Phase Diagram}\label{sec:limits}
+% ==============================================================================
+
+Because Theorem~\ref{th:sharp} produces identical unrestricted maxima for all $c > 0$, it might seem harmless to treat $c = 0$ as the limit $c \downarrow 0$. In fact, two distinct discontinuities intervene: (i)~at $c = 0$, all adverse caps collapse into a tie at zero, whereas any $c > 0$ separates them; and (ii)~an adversary allowed to vary $Y$ as $c \downarrow 0$ can preserve arbitrarily interleaved adverse and favorable caps, whereas any fixed panel eventually separates into an adverse-first ordering.
+
+\subsection{Three Noncommuting Zero-Tolerance Envelopes}\label{sec:zero}
+
+Let $\mathcal{Y}_d$ be the set of real reference vectors yielding exactly $d$ adverse units, and write $P(c, Y) = \pr_C\{V_c(C; Y) \ge h\}$. Define three sharp breach-draw counts:
+\begin{equation}\label{eq:limits}
+  Z_d = N \sup_{Y \in \mathcal{Y}_d} P(0, Y), \qquad
+  L_d = N \sup_{Y \in \mathcal{Y}_d} \lim_{c \downarrow 0} P(c, Y), \qquad
+  U_d = N \lim_{c \downarrow 0} \sup_{Y \in \mathcal{Y}_d} P(c, Y).
+\end{equation}
+Here $U_d = F_n(d)$ is the positive-tolerance count of Theorem~\ref{th:dp}, which is constant over $c > 0$.
+
+\begin{proposition}[Three zero-tolerance envelopes]\label{pr:zero}
+For each $a \in \{0,\ldots,k-1\}$, set $b = r(a)$. Put $K_{a,d} = 0$ if $b = 0$; otherwise let $H = h + b - 1$ and define
+\begin{equation}\label{eq:K}
+  K_{a,d} = \begin{cases}
+    \displaystyle \B{n-d}{k-a} \sum_{u=0}^{b-1} \B{H}{u} \B{d-H}{a-u}, & d \ge H, \\[8pt]
+    \displaystyle \B{d}{a} \sum_{v=0}^{b-a-1} \B{H-d}{v} \B{n-H}{k-a-v}, & d < H,
+  \end{cases}
+\end{equation}
+with empty sums and out-of-range binomial coefficients taken as zero. Without assuming monotonicity of $r$,
+\begin{equation}\label{eq:ZLU}
+  Z_d = \sum_{\substack{a < k \\ a < r(a)}} K_{a,d} \;\le\; L_d = \sum_{a < k} K_{a,d} \;\le\; U_d.
+\end{equation}
+Furthermore, at fixed $d$, $L_d > Z_d$ holds if and only if there exists $a \in \{0,\ldots,k-1\}$ satisfying
+\begin{equation}\label{eq:strict_zero}
+  1 \le r(a) \le a \qquad\text{and}\qquad h + a \le d \le n - k + a.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Fix any panel $Y \in \mathcal{Y}_d$ and reparameterize $z = \sqrt{c} \ge 0$. For $A_i \neq 0$, the unclipped root $(A_i + \sqrt{A_i^2 + z^2 B_i Q_i})/Q_i$ is real-analytic near $z = 0$; for $A_i = 0$, it equals $z \sqrt{B_i/Q_i}$ on $z \ge 0$ (identically zero if $B_i = 0$). Each pairwise difference among these finitely many germs, $1$, and the finitely many $c$-independent unconstrained minimizers $m_C$ either vanishes identically near $z = 0$ or maintains a constant strict sign on some punctured right neighborhood $0 < z < z_0(Y)$. Hence all clipping, cap orderings, and breach indicators stabilize, so $\lim_{c \downarrow 0} P(c, Y)$ exists. Because adverse caps vanish as $z \downarrow 0$ while favorable caps converge to $\min(1, 2 A_i / Q_i) > 0$, all $d$ adverse units precede all $n-d$ favorable units on $(0, z_0(Y))$.
+
+Under adverse-first order with $a < k$, the rank test $t < b = r(a)$ automatically implies that at least one sampled favorable unit follows the pivot: if the pivot is adverse, every sampled favorable unit follows it; if the pivot is favorable, all later selections are favorable and at least one remains. Thus the event is simply that fewer than $b$ selections fall in the first $H = h + b - 1$ positions. Counting draws according to whether these $H$ positions lie within the adverse block ($d \ge H$) or contain it ($d < H$) produces $K_{a,d}$. At $c = 0$, the tied adverse block imposes the extra condition $a < r(a)$.
+
+To show simultaneous attainment of $Z_d$ and $L_d$ by one fixed panel, modify the $c=0$ construction of Theorem~\ref{th:sharp} by setting $\theta_i = -i/(d+1)$ for $1 \le i \le d$ while retaining the spaced favorable block ($\gamma=2$, $\beta=1$). At $c = 0$, every favorable pivot crossing is strict and persists for small $c > 0$; at any adverse pivot with $a < k$, $m_C > 0$ holds because active regrets at zero have strictly negative slope. For small $c > 0$, the adverse caps $|\theta_i|(\sqrt{1+c}-1)$ are strictly increasing and fall below every positive $m_C$, so $t < r(a)$ is exact on a common punctured right neighborhood. This establishes $Z_d$ and $L_d$, while $L_d \le U_d$ follows from interchanging $\sup$ and $\lim$.
+
+Finally, a term $K_{a,d}$ omitted from $Z_d$ requires $1 \le b \le a$. For $K_{a,d} > 0$, we need $n - d \ge k - a$ (enough favorable units) and $d - a \ge h$ (otherwise the $h$th omission is favorable, forcing $t \ge a \ge b$). Conversely, when $h + a \le d \le n - k + a$, omitting the first $h$ adverse units and drawing $a$ remaining adverse plus $k - a$ favorable units yields $t = 0 < b$, giving $K_{a,d} \ge 1$.
+\end{proof}
+
+For $(n,k,h) = (24,4,8)$ and \rn{1112}, maximizing each envelope separately over $d$ yields three distinct ceilings (Figure~\ref{fig:range}A):
+\[
+  \max_d Z_d = 1{,}820\ (17.13\%), \quad
+  \max_d L_d = 3{,}338\ (31.41\%,\; d=18), \quad
+  \max_d U_d = 3{,}422\ (32.20\%,\; d=17).
+\]
+At $c = 0$, \rn{1112} coincides with \rn{1111} because $a=3 \not< r(3)=2$. Under $L_d$, adverse-first order gives $1{,}820 + 8\binom{j}{2}(15-j) - \binom{j+1}{4}$ for $d = 9 + j$ ($j \ge 0$), losing $\binom{9}{3} = 84$ draws relative to $U_d$ because $L_d$ cannot place a favorable pivot at position~9 ahead of nine larger adverse caps as $c \downarrow 0$. Crucially, this 84-draw gap reflects the adversary's ability to adapt $Y$ to $c$ rather than any dependence of $m_C$ on $c$.
+
+Under mild physical regularity---specifically, if $B_i/Q_i \le M_0 < \infty$ uniformly and every favorable unit satisfies a slope margin $A_i/Q_i \ge \eta > 0$---adverse caps are bounded by $\sqrt{c M_0}$ (since $\sqrt{A_i^2 + c B_i Q_i} \le |A_i| + \sqrt{c B_i Q_i}$) while favorable caps are at least $\min(1, 2\eta)$. Hence $c M_0 < \min(1, 2\eta)^2$ uniformly enforces adverse-first ordering and caps risk by $L_d/N$, though boundedness of sensor measurements alone does not imply a positive slope margin $\eta$.
+
+\subsection{General Bounded Residual-Range Phase Diagram}\label{sec:range}
+
+Theorem~\ref{th:sharp} relies on arbitrarily wide separation between unit caps. To quantify exactly how much dynamic range is needed to unlock each risk plateau, consider a structured class with equal squared prediction differences $Q_i = Q > 0$ and parallel nonzero residuals $e_i = \theta_i u_i$ ($\theta_i \neq 0$) satisfying a bounded residual-slope ratio
+\begin{equation}\label{eq:ratio}
+  \frac{\max_{1 \le i \le n} |\theta_i|}{\min_{1 \le i \le n} |\theta_i|} \le R, \qquad R \ge 1,
+\end{equation}
+without fixing the overall scale or the adverse total $d$. Parallelism holds automatically when each unit contains a single record; in general, equal $Q_i$ restricts the observed prediction differences, whereas parallelism, nonzero $\theta_i$, and \eqref{eq:ratio} are explicit assumptions on the unobserved reference labels. Define the tolerance-dependent thresholds
+\begin{equation}\label{eq:thresh}
+  \beta = \sqrt{1+c} - 1, \quad \gamma = \beta + 2, \quad
+  \rho = \beta + \sqrt{\beta^2 + 2\beta}, \quad
+  M = \max(1, \rho), \quad K = \frac{2\gamma(\beta+\gamma)}{\beta} M,
+\end{equation}
+and the plateaus $T = \binom{n-h}{k}$, $L = n - h - 1$, and
+\begin{equation}\label{eq:Bdelta}
+  B_\delta = T + \max_{k-2 \le j \le L} \left\{ h \B{j}{k-2} (L - j) - \B{j + \delta}{k} \right\},
+  \qquad \delta \in \{0, 1\}.
+\end{equation}
+Note that $B_0 = \max_d U_d$ and $B_1 = \max_d L_d$ for the first relaxation $r_*(a) = 1 + \I\{a = k-1\}$ ($a < k$, $r_*(k) = 0$).
+
+\begin{theorem}[Bounded-range phase diagram]\label{th:range}
+Let $n > k \ge 2$, $1 \le h \le n-k$, $c > 0$, and consider uniform sampling with the first relaxation $r_*(a) = 1 + \I\{a = k-1\}$ ($a < k$) over the class $Q_i = Q > 0$, $e_i = \theta_i u_i$ ($\theta_i \neq 0$), and $\max_i |\theta_i|/\min_i |\theta_i| \le R$ ($R \ge 1$). For $k \ge 3$, the exact sharp count of draws with at least $h$ strict breaches is
+\begin{equation}\label{eq:phase}
+  N \sup P(c, Y) = \begin{cases}
+    0, & R \le \beta, \\
+    T, & \beta < R \le M, \\
+    B_1, & M < R \le K, \\
+    B_0, & R > K.
+  \end{cases}
+\end{equation}
+For $k = 2$, the exact count is $0$ for $R \le \beta$, $T$ for $\beta < R \le \rho$, and $T + h L$ for $R > \rho$. In both cases, intervals are interpreted on $R \ge 1$, so regimes whose upper threshold is below $1$ are empty.
+\end{theorem}
+
+\begin{corollary}[Nonmonotonicity in relative tolerance]\label{cor:nonmono}
+Viewed as a function of $c > 0$, the upper transition threshold $K(c)$ in \eqref{eq:thresh} is strictly convex in $s = 1 + \rho(c)$ on $c \ge 9/16$ and strictly decreasing on $(0, 9/16]$, attaining a unique global minimum $K_{\min} \approx 44.9671$ at $c^* \approx 0.6051$, with $K(c) \sim 16/c$ as $c \downarrow 0$ and $K(c) \sim 8 c$ as $c \to \infty$. Consequently, whenever $k \ge 3$, $B_0 > B_1$, and $R > K_{\min}$ is held fixed, increasing the relative tolerance $c$ across $(0, \infty)$ drives the sharp worst-case breach count through the nonmonotonic sequence
+\[
+  B_1 \;\longrightarrow\; B_0 \;\longrightarrow\; B_1 \;\longrightarrow\; T \;\longrightarrow\; 0.
+\]
+\end{corollary}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\linewidth]{../figures/fig03_limits_and_range.pdf}
+  \caption{Zero-tolerance noncommutation and bounded residual-range phase diagram for $(n,k,h)=(24,4,8)$ and \rn{1112}. \textbf{A:}~Exact profiles of $Z_d$, $L_d$, and $U_d$ across adverse totals $d$; peaks reach $17.13\%$ ($1{,}820$), $31.41\%$ ($3{,}338$ at $d=18$), and $32.20\%$ ($3{,}422$ at $d=17$), leaving an 84-draw gap. \textbf{B:}~Exact four-regime phase diagram of Theorem~\ref{th:range} over $(c, R)$ on log--log axes separating plateaus $0$, $T=1{,}820$, $B_1=3{,}338$, and $B_0=3{,}422$. At $c = 0.01$, $K \approx 1{,}616.0$, while the global minimum is $K_{\min} \approx 44.97$ at $c^* \approx 0.61$; along the dashed slice $R = 100$, increasing $c$ traverses $B_1 \to B_0 \to B_1 \to T \to 0$ (Corollary~\ref{cor:nonmono}). The plotted ratio $R$ restricts unknown labels, not an observed sensor dynamic range.}\label{fig:range}
+\end{figure}
+
+A complete proof of Theorem~\ref{th:range} and Corollary~\ref{cor:nonmono} appears in Online Supplement Section~S1. The driving mechanism is a joint coupling across two draw classes at pivot $p = s_{h+1}$: under equal $Q$, any mixed draw whose minimax fit $m_C$ exceeds $x \in [0,1)$ requires an active favorable unit $z > x$ satisfying $z^2 > 2x(z + d')$ against every sampled adverse magnitude $d'$. When $k \ge 3$ and position $h+1$ is favorable, any successful relaxation draw forces $\max_i |\theta_i| \ge p M / \beta$ (combining a suffix adverse magnitude of at least $p/\beta$ and a late favorable magnitude strictly exceeding $p\rho/\beta$), whereas any baseline draw taking only the pivot as favorable alongside $k-1$ suffix adverse units forces the $h$th early cap to satisfy $s_h < \beta p / [2\gamma(\beta+\gamma)]$, jointly demanding $R > K$. If $R \le K$, all $\binom{j}{k-1}$ such pivot-only-favorable draws fail whenever any relaxation draw succeeds, restoring the adverse-first deficit $\binom{j+1}{k}$ and locking the count at $B_1$.
+
+The primary practical lesson of Theorem~\ref{th:range} concerns the lower transition $M = 1$ at small operational tolerances, not merely the upper threshold $K$. For $(n,k,h) = (24,4,8)$ and $c = 0.01$, $\beta \approx 0.00499$, $\rho \approx 0.1050$, $M = 1$, and $K \approx 1{,}616.01$: the exact staircase is $1{,}820$ at $R=1$, $3{,}338$ for $1 < R \le 1{,}616.01$, and $3{,}422$ for $R > 1{,}616.01$. Thus \emph{over $95\%$ of the full relaxation penalty} ($+1{,}518$ of $+1{,}602$ draws, raising sharp risk from $17.13\%$ to $31.41\%$) is already unlocked at any modest dynamic range $R > 1$, whereas only the final $84$-draw increment ($B_1 \to B_0$) requires extreme separation ($R > 1{,}616$). Writing $v^{[m]}$ for $m$ repeated entries of $v$, these three plateaus are witnessed (after scaling by $1/5{,}000$) by the exact rational vectors $(-1^{[8]}, 1^{[16]})$ at $R=1$, $(-1^{[8]}, -1.01, -1.02^{[9]}, 1.1^{[6]})$ at $R=1.1$, and $(-1^{[8]}, 4.022, -1{,}617^{[9]}, 1{,}617^{[6]})$ at $R=1{,}617$ (changing $4.022$ to $4.021$ loses all $84$ pivot-only-favorable draws). By contrast, Corollary~\ref{cor:nonmono} is a structural insight rather than a recommendation to operate near $c^* \approx 0.605$ (which would tolerate a $60\%$ MSE increase): it exposes how increasing $c$ alters the realized capped action $x_C$ as well as the breach test, allowing the adverse cap to grow fast enough relative to $\gamma$ near $c^*$ to temporarily open the $B_0$ pocket along a fixed-$R$ slice such as $R = 100$ (Figure~\ref{fig:range}B).
+
+Both structural assumptions of Theorem~\ref{th:range} are indispensable. Dropping parallelism while retaining equal $Q_i$ and $R = 1$ allows orthogonal residual components to inflate $B_i$ (and thus the cap $s_i$) without altering $A_i$ or regret $R_i(x)$; dropping equal $Q_i$ while retaining parallelism and $R = 1$ allows a high-$Q$ favorable unit to dominate adverse regrets. Exact small-panel counterexamples violating the equal-$Q$ parallel bound for both relaxations are verified in Online Supplement Section~S1. Consequently, Figure~\ref{fig:range}B provides theoretical insight into the separation required for extremal attainment, not a direct lookup chart for multi-record field sensors.
+
+% ==============================================================================
+\section{Sampling Designs and Chronological Stratification}\label{sec:design}
+% ==============================================================================
+
+Suppose an operator replaces uniform sampling with a general probability distribution $p_C$ over size-$k$ subsets $C$, allowed to depend on observable covariates, calendar timestamps, or prediction differences $Q_i$, but not on the missing reference labels $Y$. Fix a rank table $r$ and define the unrestricted sharp design risk
+\[
+  \mathcal{R}_h(p, r) = \sup_Y \sum_{|C|=k} p_C \, \I\{V_c(C; Y) \ge h\}.
+\]
+
+\begin{proposition}[Draw-design optimality and set-avoidance reduction]\label{pr:design}
+For every fixed rank table $r$, threshold $h$, and tolerance $c \ge 0$, uniform without-replacement sampling minimizes $\mathcal{R}_h(p, r)$ over all probability laws $p$ on size-$k$ subsets. Moreover, for any constant positive rank $b \in \{1,\ldots,k\}$ (with $r(k) = 0$),
+\begin{equation}\label{eq:avoid}
+  \mathcal{R}_h(p, b) = \max_{\substack{J \subseteq \{1,\ldots,n\} \\ |J| = h + b - 1}}
+  \sum_{C : |C \cap J| < b} p_C.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Let $w^*$ be a maximizing sign word for uniform sampling. Assign the $n$ ordered cap positions of $w^*$ to the named panel units via a uniformly random permutation $\pi \in S_n$. For each $\pi$, Theorem~\ref{th:sharp} produces a reference vector $Y^{(\pi)}$ realizing that named cap order and sign word without modifying the fixed predictions $(b_0, f)$ (at $c = 0$, permuting ties inside the adverse block leaves $V_0(C;Y)$ unchanged for every $C$). For any fixed subset $C$, averaging $\I\{V_c(C; Y^{(\pi)}) \ge h\}$ uniformly over $\pi$ yields the uniform sharp risk $\mathcal{R}_h(\mathrm{unif}, r)$. Multiplying by $p_C$ and summing over $C$ preserves this average, so at least one permutation $\pi$ achieves risk at least $\mathcal{R}_h(\mathrm{unif}, r)$, establishing minimax optimality by symmetrization \citep{malinovsky2011}. For constant rank $b$, necessity in \eqref{eq:event} requires fewer than $b$ sampled units in the first $h + b - 1$ cap positions; conversely, placing any set $J$ of size $h + b - 1$ first with all favorable signs attains \eqref{eq:avoid} via Theorem~\ref{th:sharp}.
+\end{proof}
+
+Proposition~\ref{pr:design} carries two immediate design consequences. First, no alternative nonadaptive sampling design can lower the worst-case risk of \rn{1112} below $32.20\%$ on a $(24,4,8)$ panel. Second, for fixed rank one ($b=1$), $\mathcal{R}_h(p, 1) = \max_{|J|=h} \sum_{C \cap J = \emptyset} p_C$ is precisely worst-case avoidance of an $h$-unit subset; minimizing expected labeling cost (with unit-dependent costs or variable sample size) subject to a bound on $\mathcal{R}_h(p, 1)$ reduces directly to the election-audit linear program of \citet[Section~12]{aslam2008}.
+
+\subsection{Two-Per-Half Chronological Stratification}\label{sec:quota}
+
+In longitudinal sensor deployments, practitioners often enforce temporal balance by partitioning the $n$ chronologically ordered units into an early half of size $\lceil n/2 \rceil$ and a late half of size $\lfloor n/2 \rfloor$, drawing two units uniformly without replacement from each half independently ($N_{\mathrm{Q}} = \binom{\lceil n/2 \rceil}{2}\binom{\lfloor n/2 \rfloor}{2}$ draws), while still applying the rule using the \emph{overall} sampled adverse count $a$.
+
+Because Theorem~\ref{th:sharp} applies simultaneously to every named ordering of the units, the exact sharp risk under this two-per-half quota design follows by lifting the dynamic program of Theorem~\ref{th:dp} to track the four prefix counts $(D_1^-, P_1^-, D_2^-, P_2^-)$ across the two halves (Online Supplement Section~S3). Table~\ref{tab:design} and Figure~\ref{fig:quota} compare exact sharp risks under uniform and two-per-half stratified sampling across all five panel sizes encountered in our empirical study.
+
+\begin{table}[htbp]
+  \centering\footnotesize\setlength{\tabcolsep}{4.2pt}
+  \caption{Exact sharp breach counts and probabilities (\%) for at least $h$ strict breaches ($k=4$, $c>0$, unrestricted adverse totals) under uniform sampling (U) and two-per-half chronological stratification (Q). Threshold $h$ is the smallest integer keeping uniform rank-one risk below $20\%$. Entries in the final four columns report the exact attaining numerator followed by the percentage of $N_{\mathrm{U}}$ or $N_{\mathrm{Q}}$ draws.}\label{tab:design}
+  \begin{tabular}{@{}rrrrrrrr@{}}
+    \toprule
+    & & \multicolumn{2}{c}{Total draws} & \multicolumn{2}{c}{Rank~1 (\rn{1111})} & \multicolumn{2}{c}{Relaxed (\rn{1112})} \\
+    \cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(l){7-8}
+    $n$ & $h$ & $N_{\mathrm{U}}$ & $N_{\mathrm{Q}}$ & U: count (\%) & Q: count (\%) & U: count (\%) & Q: count (\%) \\
+    \midrule
+    \designRows
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\linewidth]{../figures/fig04_design_quotas.pdf}
+  \caption{Stratification inflation of sharp breach risk across panel sizes ($k=4$, $c>0$). Vertical connectors show the shift from uniform sampling (open symbols) to two-per-half chronological stratification (filled symbols). Stratification adds only $0.9$--$1.9$ percentage points under fixed rank one, keeping every panel below the $20\%$ budget, but inflates the relaxed rule \rn{1112} by $12.9$--$20.8$ percentage points.}\label{fig:quota}
+\end{figure}
+
+The contrast is striking. At $n=24$ ($h=8$), discarding all $6{,}270$ unbalanced draws ($2\binom{12}{4} = 990$ single-half and $2\binom{12}{3}\binom{12}{1} = 5{,}280$ three-plus-one draws) raises the rank-one sharp bound modestly from $17.13\%$ to $784/4{,}356 = 18.00\%$ ($+0.87$ percentage points), preserving compliance with the $20\%$ budget across all five panel sizes. Under the adaptive table \rn{1112}, however, the same stratification inflates sharp risk from $32.20\%$ to $2{,}156/4{,}356 = 49.49\%$ at $n=24$---and up to $54.81\%$ at $n=19$. An attaining cap ordering at $n=24$ places eight early-half adverse units first, followed by one late-half favorable pivot, eleven late-half adverse units, and four early-half favorable units: forcing two draws from each half greatly increases the chance of sampling one early adverse unit, one early favorable unit, and two late adverse units (omitting the late-half favorable pivot at position~9), activating rank two precisely when cap order diverges from calendar order.
+
+% ==============================================================================
+\section{Empirical Evaluation on Archived Sensor Panels}\label{sec:data}
+% ==============================================================================
+
+We evaluate our design-based bounds on four public environmental and laboratory gas-sensor archives (spanning eight panel configurations) plus an archived industrial basic oxygen furnace (BOF) dual-gas replay.
+
+\subsection{Sensor Benchmarks and Paired-Moment Protocol}\label{sec:protocol}
+
+In all four public archives, both baseline and augmented predictions are contemporaneous with each reference measurement and are fitted strictly on a frozen source domain before target evaluation. Each source model minimizes training MSE plus a ridge penalty of $0.3$ times the squared slope norm with an unpenalized intercept, using features standardized by source means and population standard deviations; this fixed regularization convention simply defines the pre-frozen source predictors, as our finite-panel bounds condition on arbitrary frozen pairs $(b_0, f)$ regardless of how the source models were tuned. Baseline and augmented models are fitted separately and frozen; target paired moments $(B_i, A_i, Q_i)$ are then computed on identical complete target records, giving every eligible target unit equal weight regardless of its internal record count.
+
+The four-unit sampling protocol and Urban CO evaluation were specified before fitting, though not publicly preregistered; the Chamber CO, London, and Rouen evaluations, the device-converted London specification, and the \rn{1112} relaxation comparisons were conducted retrospectively. Accordingly, the empirical results below constitute an exploratory finite-panel study rather than a prespecified confirmatory trial.
+
+\begin{itemize}
+  \item \textbf{Urban CO (Italy)} \citep{airuci,devito2008}: From $9{,}357$ hourly records, $117$ partial-week hours and $2{,}007$ incomplete full-week records are excluded. Source training uses the first $31$ full weeks from March~15, 2004 ($3{,}734$ hours); the target panel comprises the next $n=24$ weeks from October~18, 2004 ($3{,}499$ hours; at least $48$ hours/week). Auxiliary channels PT08.S2--S5 are added to baseline PT08.S1, temperature, and relative humidity to predict CO ($\mathrm{mg/m^3}$).
+  \item \textbf{Chamber CO} \citep{moxuci,burgues2018lod,burgues2018mox}: This laboratory benchmark comprises $13$ temperature-modulated runs of $100$ exposures each. Within each post-purge $900\,\mathrm{s}$ slot, log resistances are averaged by heater state over $[300, 780)\,\mathrm{s}$. Seven FIS sensor channels are added to seven Figaro channels plus environmental covariates. Training uses run~1; target runs 2--13 form $n=12$ units ($1{,}200$ exposures; CO in $\mathrm{ppm}$) sharing laboratory hardware.
+  \item \textbf{London $\mathrm{NO_2}$} \citep{mercado2026field,londondata,londoncode}: Nodes~3 and~5 are paired with government reference stations TH2 and TH7 using the frozen June~10, 2026 snapshot (some reference values are provisional). Complete sensor records are averaged into UTC quarter-hours (at least $10$ readings), matched by exact timestamp, aggregated to 4-hour blocks (at least $12$ matched quarters), and retained on target weeks with at least $32$ blocks. Source training begins April~21, 2025; target deployment swaps sites from October~20, 2025 through June~7, 2026, yielding $n=21$ qualified weeks ($1{,}080$ source and $859$ target blocks) for $3 \to 5$ and $n=19$ weeks ($928$ source and $778$ target blocks) for $5 \to 3$. Raw models add Alphasense B43F working and auxiliary electrode voltages to a baseline GM-102B channel, temperature, and humidity. A retrospective converted specification replaces both raw voltages by a single temperature-corrected concentration estimate computed from published device constants \citep[Table~A6]{mercado2026field}, reusing the same records.
+  \item \textbf{Rouen $\mathrm{NO_2}$} \citep{thulliez2023,rouendata}: Physical sensor units ASE4 (moved from SUD3 to QDP) and ASE12 (moved from QDP to SUD3) are matched to their host reference stations. Auxiliary NO, CO, and oxidant signals are added to the unit's $\mathrm{NO_2}$ channel, temperature, and relative humidity (retaining finite negative values). Source training covers November~1--28, 2021 UTC; target panels cover $n=13$ weeks from December~20, 2021 through March~20, 2022 (at least $96$ hours/week), with $511$ source and $2{,}077$ target hours for ASE4, and $645$ source and $2{,}148$ target hours for ASE12. Both London and Rouen outcomes are in $\mathrm{\mu g/m^3}$, and relocation is confounded with seasonal change.
+\end{itemize}
+
+\subsection{Batch Thresholds, Single-Unit Losses, and Multi-Objective Trade-Offs}\label{sec:emp_tails}
+
+At $c=0.01$, we enumerate all $\binom{n}{4}$ uniform calibration draws with threshold $h$ fixed by Table~\ref{tab:design}. Alongside the primary rank-one capped minimax rule (\rn{1111}, hereafter rank-one minimax) and the relaxed rule \rn{1112}, we evaluate the \emph{rank-one capped mean}, which clips the pooled-gain optimum $[\sum_{i \in C} A_i / \sum_{i \in C} Q_i]_0^1$ at $s^C_{(1)}$ on identical draws, and the \emph{cap-only} rule $x_C = s^C_{(1)}$. Table~\ref{tab:outcomes} reports exact counts across all eight configurations. Across these multi-record archives, unit-level diagnostics in Online Supplement Table~S4 show substantial heterogeneity: $Q_{\max}/Q_{\min}$ ranges from $1.48$ (raw London $3 \to 5$) to $12.45$ (converted London $3 \to 5$), while median squared residual alignment $A_i^2 / (B_i Q_i)$ ranges from $0.109$ (converted London $5 \to 3$) to $0.955$ (Chamber CO), underscoring why field panels lie outside the idealized equal-$Q_i$, parallel-residual slice of Theorem~\ref{th:range} yet remain strictly governed by the distribution-free bounds of Theorems~\ref{th:sharp}--\ref{th:price}.
+
+\begin{table}[htbp]
+  \centering\small\setlength{\tabcolsep}{5pt}
+  \caption{Observed uniform-draw counts across archived sensor panels at $k=4$ and $c=0.01$ (not worst-case bounds). Here $d$ is the observed adverse total, $N = \binom{n}{4}$, ``Any'' counts draws with $V \ge 1$ under rank-one minimax, and the final three columns count $V \ge h$ for rank-one minimax, relaxed \rn{1112}, and rank-one capped mean. Rows marked $\dagger$ reuse the London records under device conversion.}\label{tab:outcomes}
+  \begin{tabular}{@{}lrrrrrrrr@{}}
+    \toprule
+    & & & & & & \multicolumn{3}{c}{Draws with $V \ge h$} \\
+    \cmidrule(l){7-9}
+    Sensor panel & $n$ & $d$ & $h$ & $N$ & Any & Rank~1 & \rn{1112} & Capped mean \\
+    \midrule
+    \outcomeRows
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The Urban CO panel illustrates a central practical hazard of batch thresholds. Although $d=0$ (every week has a favorable initial slope), four weeks (positions $11, 15, 19, 20$) satisfy $s_i < 1$. Hence $V \ge 8$ is mathematically impossible for any weight $x \in [0,1]$, rendering the $h=8$ endpoint completely uninformative across rules. Nevertheless, rank-one minimax breaches at least one omitted week in $8{,}855 / 10{,}626 = 83.33\%$ of draws, and its empirical tails at $h = 1$ and $h = 2$ attain the exact unrestricted sharp upper bounds (Figure~\ref{fig:tails}A).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.99\linewidth]{../figures/fig05_empirical_tails.pdf}
+  \caption{Observed versus sharp design-based tail distributions $\pr_C\{V_{0.01}(C;Y) \ge h\}$ across three contrasting sensor regimes ($k=4$, uniform sampling). Dotted vertical lines mark design thresholds from Table~\ref{tab:design}. In Panels~A and~C, the true-$d$ sharp rank-one curve coincides with the unrestricted curve; in Panel~B ($d=18$), observed rank-one and relaxed \rn{1112} points both attain their exact true-$d$ sharp envelopes across every threshold $h$.}\label{fig:tails}
+\end{figure}
+
+Table~\ref{tab:trade} quantifies the resulting multi-objective trade-offs on Urban CO across all $212{,}520$ omitted unit-draw positions. Capping the minimax fit at $s^C_{(1)}$ cuts total breaches from $33{,}999$ to $26{,}922$ and reduces mean downside loss from $0.0101$ to $0.0083\,(\mathrm{mg/m^3})^2$, at the expense of lower mean MSE gain ($0.1673$ vs.\ $0.2002$) and higher mean worst regret ($0.1913$ vs.\ $0.1150$). Compared with rank-one minimax, the capped mean achieves slightly fewer breaches ($26{,}874$) and higher mean gain ($0.1681$), yet incurs larger downside ($0.0093$) and higher worst regret ($0.1971$). Varying the relative tolerance to $c=0$ or $c=0.05$ under rank-one minimax yields $26{,}950$ and $26{,}706$ breaches with mean gains $0.1578$ and $0.1815$ (full 24-row sensitivity table in Online Supplement Table~S1). On the single chronological split labeling the earliest four weeks ($1$--$4$), $c=0.01$ produces $x_C = 0.9986$ and breaches all four vulnerable weeks among the $20$ subsequent weeks---a reminder that fixed chronological splits inherit no uniform-draw guarantee.
+
+\begin{table}[htbp]
+  \centering\small\setlength{\tabcolsep}{5pt}
+  \caption{Multi-objective trade-offs on Urban CO ($n=24$, $k=4$, $c=0.01$, uniform draws). ``Breaches'' sums omitted breaches across all $212{,}520$ omitted positions; ``Any'' counts draws with $V \ge 1$. Mean weight $x_C$ is dimensionless; mean omitted MSE gain, mean downside loss $\max\{0,-g_i(x_C)\}$, and mean worst omitted regret are reported in $(\mathrm{mg/m^3})^2$.}\label{tab:trade}
+  \begin{tabular}{@{}lrrrrrr@{}}
+    \toprule
+    Calibration rule & Breaches & Any & Mean $x$ & Gain & Downside & Worst regret \\
+    \midrule
+    \tradeRows
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Across the remaining non-London panels, Chamber CO improves on every run under full weight ($0$ breaches everywhere), and on Rouen ASE4 only one week has $s_i < 1$, giving $0$ draws at $h=4$. On Rouen ASE12 ($d=2$), four weeks have $s_i < 1$, yielding a nontrivial tail of $115 / 715 = 16.08\%$ under uniform sampling (versus the $17.62\%$ sharp limit; Figure~\ref{fig:tails}C) and $54 / 315 = 17.14\%$ under two-per-half stratification (versus $19.05\%$; Online Supplement Table~S2). Notably, on this moderately mixed panel, rank-one minimax strictly dominates both rank-one capped mean and cap-only across all five uniform performance criteria: tail draws ($115$ vs.\ $121$ and $126$), total breaches ($1{,}146$ vs.\ $1{,}151$ and $1{,}161$), mean gain ($8.4276$ vs.\ $8.3306$ and $8.3188$), mean downside ($1.5621$ vs.\ $1.6570$ and $1.7834$), and mean worst regret ($34.8803$ vs.\ $35.2700$ and $35.4603\,(\mathrm{\mu g/m^3})^2$).
+
+\subsection{Activation Support, Comparator Regimes, and Feature Representation}\label{sec:support}
+
+For a four-unit draw to trigger the adaptive rank-two branch of \rn{1112}, it must contain exactly $a = 3$ adverse units. Thus at most $\binom{d}{3}(n-d)$ uniform draws are \emph{enabled}, which in turn upper-bounds the number of draws with a \emph{changed} fitted action and the number experiencing \emph{more breaches}. Figure~\ref{fig:signs} exposes a decisive empirical limitation: five of the eight sensor configurations have $d \le 2$ and therefore \emph{zero} draws in which \rn{1112} can differ from fixed rank one. Even when enabled draws exist, action changes and additional breaches form a strictly nested cascade in both converted London panels.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\linewidth]{../figures/fig06_activation_support.pdf}
+  \caption{Chronological unit sign profiles and adaptive-branch activation counts across all eight sensor configurations ($k=4$, $c=0.01$, uniform draws). Eligible units are plotted in chronological index order (not equal calendar spacing). ``Enabled'' counts draws with $a=3$; ``Action changed'' counts draws where $x_C$ differs between \rn{1112} and \rn{1111}; ``More breaches'' counts draws with strictly larger $V$. Five configurations provide zero activation support.}\label{fig:signs}
+\end{figure}
+
+Table~\ref{tab:active_trade} reports the full multi-objective performance across all three panels where \rn{1112} activates, directly testing whether the relaxation buys meaningful accuracy gains in exchange for its higher breach risk. The empirical verdict is sharply sobering: on \emph{two of the three} active panels (raw London $5 \to 3$ and converted London $3 \to 5$), moving from rank-one minimax to \rn{1112} \emph{worsens} mean MSE gain ($-0.2115$ vs.\ $-0.1532$ and $-0.6868$ vs.\ $-0.6268\,(\mathrm{\mu g/m^3})^2$) while increasing tail draws, total breaches, and downside loss. Only on converted London $5 \to 3$ (a predominantly favorable mixed panel with $d = 5$ of $19$) does \rn{1112} yield a modest mean-gain lift ($+0.0368\,(\mathrm{\mu g/m^3})^2$, from $1.8462$ to $1.8830$) at the cost of $50$ extra breaches ($11{,}356$ vs.\ $11{,}306$), with identical $h=6$ tail counts ($715$).
+
+\begin{table}[htbp]
+  \centering\footnotesize\setlength{\tabcolsep}{3.6pt}
+  \caption{Multi-objective comparison on the three London panels with nonzero \rn{1112} activation support ($k=4$, $c=0.01$, uniform draws). Tail counts $V \ge h$; Breaches sums omitted breaches across all omitted unit-draw positions; Gain, Downside, and Worst regret are reported in $(\mathrm{\mu g/m^3})^2$. Rows marked $\dagger$ reuse London records after device conversion.}\label{tab:active_trade}
+  \begin{tabular}{@{}llrrrrrr@{}}
+    \toprule
+    Sensor panel & Calibration rule & Tail & Breaches & Mean $x$ & Gain & Downside & Worst regret \\
+    \midrule
+    \activeTradeRows
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Table~\ref{tab:active_trade} also clarifies the practical trade-off among capped comparators across shift regimes:
+\begin{itemize}
+  \item \textbf{Severe negative transfer:} In raw London $5 \to 3$ ($n=19$, $d=18$), the sole favorable week is week~19 (the final eligible week). Every chronological prefix switches off ($x_C = 0$), whereas all $\binom{18}{3} = 816$ active uniform draws pair week~19 with three adverse weeks; moving from \rn{1111} to \rn{1112} doubles total breaches ($3{,}060 \to 6{,}120$) and raises the $h=6$ tail from $220$ ($5.68\%$) to $550$ ($14.19\%$), with \emph{both} rules attaining their exact true-$d$ sharp envelopes at every threshold $h$ (Figure~\ref{fig:tails}B). On both raw $5 \to 3$ and converted $3 \to 5$ ($d=12/21$), pooling raw cross-products $A_i$ lets adverse units cancel a minority favorable unit so the rank-one capped mean shrinks more aggressively and outperforms rank-one minimax on gain, breaches, and downside (switching off completely on raw $5 \to 3$, where it also beats minimax on worst regret: $3.0603$ vs.\ $3.4380$; on converted $3 \to 5$, minimax retains lower worst regret: $23.0380$ vs.\ $24.1156$).
+  \item \textbf{Moderate mixed transfer with net positive gain:} On converted London $5 \to 3$ ($d=5/19$), mirroring Rouen ASE12 ($d=2/13$), rank-one minimax outperforms rank-one capped mean on mean gain ($1.8462$ vs.\ $1.7466$), downside ($1.2453$ vs.\ $1.2930$), and worst regret ($38.0526$ vs.\ $38.4983$), while matching tail draws ($715$) and incurring only $104$ additional breaches across $58{,}140$ positions.
+  \item \textbf{Cap-only baseline ($x_C = s^C_{(1)}$):} Ignoring the fitted estimator $m_C$ and setting the weight equal to the smallest sampled cap consistently incurs the largest breach count and downside loss across all three active London panels (and Rouen ASE12), confirming empirically why accounting for the estimator $m_C$ matters even under fixed rank one.
+\end{itemize}
+
+Finally, feature representation strongly alters both transfer severity and adaptive support. In raw London $3 \to 5$ and $5 \to 3$, the Alphasense auxiliary electrode voltage falls outside its source training range on $833/859$ ($97.0\%$) and $737/778$ ($94.7\%$) target blocks, respectively. Replacing raw voltages with the device-converted concentration estimate reduces out-of-range blocks to $0/859$ and $28/778$, shifts the adverse total $d$ from $18$ down to $5$ in $5 \to 3$ (shrinking enabled draws from $816$ to $140$, with only $40$ draws showing more breaches), and raises $d$ from $2$ to $12$ in $3 \to 5$ ($1{,}980$ enabled, $1{,}816$ changed, $1{,}287$ more breaches; $h=7$ tail rising from $996$ to $1{,}272$). Because this conversion was evaluated after inspecting the raw electrode shift, it illustrates structural sensitivity rather than establishing a causal mechanism for transfer failure.
+
+\subsection{Multi-Output Scope Boundary: Archived Furnace Replay}\label{sec:bof}
+
+Our theory addresses a single scalar outcome per unit. To clarify the boundary when a single calibration subset must simultaneously govern multiple physical outputs, we replay archived paired whole-heat moments from a ten-heat basic oxygen furnace (BOF) off-gas study comprising two spectrometer instrument groups: group~6B (four heats) and group~6C (six heats), evaluated on both CO and $\mathrm{CO_2}$ channels under frozen ridge models (Online Supplement Table~S3).
+
+Using group~6B as source and sampling $k=2$ of the $n=6$ target heats in group~6C ($N = 15$ draws, $c=0.01$, fixed rank one), the sharp single-output bound at $h=3$ is $\binom{6-3}{2}/15 = 3/15$. On the archived moments, CO reaches $V \ge 3$ in $3/15$ draws and $\mathrm{CO_2}$ reaches $V \ge 3$ in $2/15$ draws, attaining or staying within the single-gas bound marginally. However, these failing draw sets are completely disjoint, so the joint event that \emph{either gas} suffers at least $3$ breaches ($\max(V_{\mathrm{CO}}, V_{\mathrm{CO_2}}) \ge 3$) occurs in $5/15$ draws---strictly exceeding the single-output ceiling of $3/15$. This is not a violation of Theorem~\ref{th:sharp}, because protecting two outputs simultaneously enlarges the avoidance set: under fixed rank one, inclusion--exclusion over disjoint $h$-unit prefixes $J_1, J_2 \subseteq \{1,\ldots,n\}$ yields the exact sharp bivariate ``either-gas'' upper bound
+\[
+  2 \B{n - h}{k} - \B{\max(0, n - 2h)}{k}
+\]
+(derived in Online Supplement Section~S4), which equals $6/15$ at $(n,k,h) = (6,2,3)$ and bounds all observed ``either-gas'' profiles across both transfer directions in Online Supplement Table~S3. Because these ten heats were reused during model development and lack independent holdouts or independently verified time alignment between spectrometer and reference channels, this replay serves solely as a finite-panel boundary illustration and makes no claim regarding furnace control or industrial deployment.
+
+% ==============================================================================
+\section{Discussion, Practical Guidelines, and Limitations}\label{sec:discussion}
+% ==============================================================================
+
+Our exact analysis yields four concrete guidelines for practitioners designing finite-panel calibration audits:
+\begin{enumerate}
+  \item \textbf{Invert the sample size from an engineering breach threshold.} A cap rule protects a breach count at tolerance $c$, not average MSE, loss magnitude, or individual-unit safety. Rather than fixing $k$ by convenience and accepting whatever $h$ falls below $20\%$ (which yielded $h=8$ on Urban CO while leaving an $83.33\%$ chance of at least one breach), practitioners should first specify the maximum tolerable breach count $h$ and risk level $\alpha$, then solve for the required label budget $k$ via $T_1(n,k,h)/\binom{n}{k} \le \alpha$ (or the exact dynamic program of Theorem~\ref{th:dp} for adaptive rules).
+  \item \textbf{Price any adaptive rank relaxation before labeling.} Even the minimal monotone relaxation \rn{1112} adds a substantial worst-case risk premium (Theorem~\ref{th:price})---over $95\%$ of which is already unlocked at any residual-slope ratio $R > 1$ (Theorem~\ref{th:range})---and is amplified dramatically under stratified sampling (Table~\ref{tab:design}), while failing to improve mean gain on two of three active empirical panels (Table~\ref{tab:active_trade}). If temporal balance is operationally necessary, fixed rank one remains robust ($+0.9$ to $+1.9$ percentage points), whereas adaptive relaxations should be audited under the exact stratified dynamic program before adoption.
+  \item \textbf{Match the sampling frame to randomized audits, not prospective forecasting.} All design-based probabilities condition on a fixed eligible panel and observation mask specified prior to randomized without-replacement sampling (such as deferred lab assays or scheduled mobile-reference audits). Prospective chronological prefix splits inherit no uniform-draw guarantee, and post-draw reference failures alter the sampling law. Furthermore, while exhaustive enumeration removes Monte Carlo error for the finite-panel probability, overlapping draws are not independent observations; binomial confidence intervals across enumerated draws are invalid, and finite-panel risks do not automatically generalize to unseen periods or sensor networks.
+  \item \textbf{Verify strict threshold events with exact arithmetic.} Because breach indicators \eqref{eq:cap} are discontinuous at $x_C = s_i$, binary64 rounding can misclassify near-ties (Appendix~\ref{app:exact}). Applying the exact rational-radical arbiter of Appendix~\ref{app:exact} certified every discrete breach count reported in this article and the Online Supplementary Material---spanning all uniform, stratified, chronological-split, and dual-gas BOF evaluations---while independent reconstruction from the eight hash-verified public raw archives reproduced all $142$ unit-level paired-moment rows across the eight public configurations within a maximum absolute discrepancy of $6.35 \times 10^{-10}$.
+\end{enumerate}
+
+Several limitations define clear directions for future work. First, Theorem~\ref{th:sharp} optimizes over unrestricted real reference vectors; while Theorem~\ref{th:range} establishes a sharp phase diagram under equal $Q_i$ and parallel bounded-ratio residuals, deriving tractable sharp bounds under realistic multivariate noise floors and unequal $Q_i$ (as quantified in Online Supplement Table~S4) remains open. Second, our design-based results evaluate deterministic rank tables on single scalar outcomes; extending exact sharp realizability to randomized rank rules, sequential adaptive sampling, and coupled multi-output calibration (motivated by Section~\ref{sec:bof}) is a natural next step. Third, as Figure~\ref{fig:signs} demonstrates, retrospective archives often provide sparse activation support for adaptive branches; prospective multi-site studies should prespecify outcome scales, comparators, and sufficient expected adverse-unit support before data collection.
+
+% ==============================================================================
+\appendix
+\section{Proof of Full Adverse Prefix Optimality in Theorem~\ref{th:price}}\label{app:prefix}
+% ==============================================================================
+
+Adopt the notation of Theorem~\ref{th:price}: $c > 0$, $1 \le b < k$, $H = h + b - 1$, $L = n - h - b$, $\ell = k - b - 1$, and $r_*(a) = b + \I\{a = k-1\}$ for $a < k$. For any sign word $w \in \{\D, \PP\}^n$, let $d_i$ denote the number of adverse positions strictly after position $i$. The baseline rank-$b$ event ($t < b$ with a sampled $\PP$ after pivot $h + t$) contributes
+\begin{equation}\label{eq:app_base}
+  T_b(n, k, h) - \sum_{t=0}^{b-1} \B{h + t - 1}{t} \B{d_{h+t}}{k - t},
+\end{equation}
+because the subtracted draws are precisely those with $t < b$ selecting only adverse units after pivot $h + t$. Let $d_-$ count adverse positions among $\{1,\ldots,H\}$ and $j$ count adverse positions among $\{H+2,\ldots,n\}$. The disjoint relaxation event ($t = b$, $a = k-1$, and the unique sampled $\PP$ strictly after pivot $H+1$) requires selecting $b$ adverse units from $\{1,\ldots,H\}$, $\ell = k-b-1$ adverse units from $\{H+2,\ldots,n\}$, and one favorable unit from $\{H+2,\ldots,n\}$, contributing
+\[
+  E(d_-, j) = \B{d_-}{b} \B{j}{\ell} (L - j).
+\]
+Setting position $H+1$ to $\PP$ and moving the $d_-$ adverse positions within $\{1,\ldots,H\}$ to positions $\{1,\ldots,d_-\}$ leaves $E(d_-,j)$ unchanged and cannot increase any $d_{h+t}$ ($0 \le t \le b-1$) in \eqref{eq:app_base}. Hence we may restrict attention to words of the form $\D^{d_-} \PP^{H - d_- + 1} [\text{suffix with } j \text{ adverse}]$. Because $d_- = H$ and $j = \ell$ incurs zero baseline loss and gives $E(H, \ell) = \binom{H}{b}(n-h-k+1) > 0$, every maximizing word satisfies $d_- \ge b$, $j \ge \ell$, and $P = L - j > 0$.
+
+Choose a maximizing word of this form with the largest possible $d_-$, and suppose for contradiction that $d_- < H$. Consider first flipping position $d_- + 1$ alone from $\PP$ to $\D$. The relaxation count increases by
+\[
+  \Delta_+ = E(d_- + 1, j) - E(d_-, j) = \B{d_-}{b-1} \B{j}{\ell} P.
+\]
+Let $s$ be the number of selections among the first $d_-$ positions. The $h$th omitted pivot $U = h + t$ precedes position $d_- + 1$ ($U \le d_-$) if and only if $\{1,\ldots,d_-\}$ contains at least $h$ omitted units, i.e., $d_- - s \ge h$, or equivalently $s \le d_- - h \le H - 1 - h = b - 2$ (which automatically ensures $t \le s < b$). Because positions $\{U+1,\ldots,d_-\}$ are all adverse, any baseline draw lost by flipping position $d_- + 1$ must select $s \le d_- - h$ units from the first $d_-$ adverse positions, position $d_- + 1$ itself, and $k - 1 - s$ adverse units from the suffix of $j$ adverse positions. Defining $w_s = \binom{d_-}{s} \binom{j}{k - 1 - s}$, the exact baseline loss is
+\[
+  \Delta_- = \sum_{s=0}^{d_- - h} w_s \le \sum_{s=0}^{b-2} w_s.
+\]
+If $d_- < h$ (which holds automatically when $b = 1$, since $d_- < H = h$), the sum for $\Delta_-$ is empty and $\Delta_- = 0 < \Delta_+$, contradicting maximality. Likewise, if $j = \ell = k - b - 1$, then $k - 1 - s \ge k - 1 - (b-2) = \ell + 2 > j$ for every $s \le b-2$, so again $\Delta_- = 0 < \Delta_+$, a contradiction. Thus $d_- \ge h$, $b \ge 2$, and $z = j - \ell \ge 1$.
+
+Now consider instead flipping position $d_- + 1$ from $\PP$ to $\D$ while simultaneously flipping one suffix $\D$ position to $\PP$, changing $(d_-,j)$ to $(d_- + 1, j-1)$. No suffix adverse count $d_{h+t}$ ($0 \le t \le b-1$) increases, so the baseline count \eqref{eq:app_base} cannot decrease. By choice of the maximizer with largest $d_-$, the relaxation term must strictly decrease: $E(d_- + 1, j-1) < E(d_-,j)$. Putting $J = d_- + 1 - b \ge 1$, this yields
+\[
+  \frac{E(d_- + 1, j-1)}{E(d_-, j)} = \frac{d_- + 1}{J} \cdot \frac{z}{j} \cdot \frac{P+1}{P} < 1.
+\]
+Using $j = z + \ell$ and clearing denominators gives $(d_- + 1) z (P + 1) < J (z + \ell) P$, which rearranges (via $d_- + 1 - J = b$) to $z(b P + d_- + 1) < J \ell P$. Setting $v = z / (\ell + 1) > 0$ and $q = b v / J > 0$, dividing both sides by $J (\ell + 1) P$, and noting $d_- + 1 \ge J$ yields
+\begin{equation}\label{eq:app_qv}
+  0 < q + \frac{v}{P} = \frac{z(b P + J)}{J(\ell + 1) P} \le \frac{z(b P + d_- + 1)}{J(\ell + 1) P} < \frac{\ell}{\ell + 1} < 1.
+\end{equation}
+In particular, \eqref{eq:app_qv} immediately rules out $\ell = 0$ (which would force $0 < 0$), so $\ell \ge 1$ and $0 < q < 1$. Now $w_{b-1} = \binom{d_-}{b-1}\binom{j}{\ell+1} = \binom{d_-}{b-1}\binom{j}{\ell} \{z/(\ell+1)\} = \Delta_+ v / P > 0$. Moreover, for every integer $s \in \{1,\ldots,b-1\}$ with $w_s > 0$,
+\[
+  \frac{w_{s-1}}{w_s} = \frac{s}{d_- - s + 1} \cdot \frac{j - k + 1 + s}{k - s}
+  \le \frac{b - 1}{d_- - b + 2} \cdot \frac{j - k + b}{\ell + 2}
+  = \frac{b - 1}{J + 1} \cdot \frac{z - 1}{\ell + 2} < \frac{b z}{J(\ell + 1)} = q,
+\]
+because $s/(d_- - s + 1)$ increases in $s \le b-1$ (reaching $(b-1)/(J+1) < b/J$ at $s=b-1$) while $(j - k + 1 + s)/(k - s)$ increases in $s \le b-1$ (reaching $(j-\ell-1)/(\ell+2) = (z-1)/(\ell+2) < z/(\ell+1)$ at $s=b-1$). Because the positive support of $w_s$ on $\{0,\ldots,b-1\}$ is a contiguous interval ending at $b-1$, summing the geometric bound gives
+\[
+  \Delta_- \le \sum_{s=0}^{b-2} w_s \le w_{b-1} \sum_{m=1}^{\infty} q^m = \frac{q}{1 - q} w_{b-1} < \frac{w_{b-1}}{1 - q} < \frac{w_{b-1} P}{v} = \Delta_+,
+\]
+where the final strict inequality uses $1 - q > v / P$ from \eqref{eq:app_qv}. Thus flipping position $d_- + 1$ alone strictly increases the total count, contradicting optimality. Therefore $d_- = H$ is achieved by a maximizing word. (Because this argument alters the total adverse count $d$, it establishes unrestricted optimality and does not assert $d_- = H$ for fixed $d$.) \hfill $\square$
+
+% ==============================================================================
+\section{Exact Algebraic Adjudication and Floating-Point Pitfall}\label{app:exact}
+% ==============================================================================
+
+Evaluating the strict breach condition \eqref{eq:cap} in IEEE~754 binary64 floating-point arithmetic can silently misclassify near-ties. As a minimal counterexample, let $k=1$, $c=1/100$, sampled moments $(B_1, A_1, Q_1) = (1/4, 1/2, 1)$, and omitted moments $(B_2, A_2, Q_2) = (25, -2^{-56}, 1)$. The exact rank-one action is $x_C = 1/2$, while the omitted cap is $s_2 = -2^{-56} + \sqrt{2^{-112} + 1/4} < 1/2$, so unit~2 is strictly breached with exact excess $-g_2(1/2) - c B_2 = 2^{-56} > 0$. In binary64 arithmetic, however, $s_2$ rounds exactly to $0.5$, causing naive cap comparisons (and even near-tie diagnostics that filter on distinct floating-point values) to miss the breach.
+
+For exact rational moments $(B_i, A_i, Q_i)$ and rational $c \ge 0$ (including decimal archival inputs converted via exact fractions), strict breach events can be certified without any floating-point square roots. For an omitted unit $i$, skip it if $s_i = 1$ (equivalently, $Q_i \le 2 A_i + c B_i$). Otherwise put $s = s_i \in [0, 1)$ and $D = A_i^2 + c B_i Q_i \ge 0$, so $s = (A_i + \sqrt{D})/Q_i$. When $r(a) > 0$, $x_C > s$ holds if and only if both
+\begin{equation}\label{eq:exact_test}
+  \#\{j \in C : s_j \le s\} < r(a)
+  \qquad\text{and}\qquad
+  \max_{j \in \arg\max_{l \in C} R_l(s)} (Q_j s - A_j) < 0,
+\end{equation}
+where the second clause is the exact right-derivative test for $m_C > s$. For $s > 0$, the cap comparison $s_j \le s$ is equivalent to $Q_j s^2 - 2 A_j s - c B_j \ge 0$; for $s = 0$, it reduces to $A_j \le 0$ and $c B_j = 0$. Substituting $Q_i s^2 = 2 A_i s + c B_i$ reduces every quadratic difference, regret comparison $R_l(s) - R_{l'}(s)$, and slope sign $Q_j s - A_j$ to deciding the sign of $a' + b' \sqrt{D}$ with exact rational coefficients $(a', b')$. If $D = 0$ or $a' b' = 0$, the sign is immediate; if $a'$ and $b'$ have opposite nonzero signs and $D > 0$, comparing $(a')^2$ against $(b')^2 D$ in exact integer arithmetic decides the strict sign and exact equality with zero numerical error. This certifies exact breach adjudication for stored decimal moments (distinct from upstream physical sensor resolution).
+
+% ==============================================================================
+\section*{Supplementary Material}
+% ==============================================================================
+
+The Online Supplementary Material accompanies this article and contains:
+\begin{description}
+  \item[Supplementary Proofs and Extended Empirical Tables (PDF):] Section~S1 proves Theorem~\ref{th:range} and Corollary~\ref{cor:nonmono} and provides exact counterexamples for dropping equal $Q_i$ or parallelism; Section~S2 proves Proposition~\ref{pr:window} and details the recursive finite-difference integer polynomial optimizer; Section~S3 formulates the four-prefix-count dynamic program for two-per-half chronological stratification; Section~S4 presents extended empirical tables across all $c \in \{0, 0.01, 0.05\}$ comparators, stratified quota outcomes, the dual-gas BOF replay with bivariate bound derivation, unit-level heterogeneity diagnostics, and chronological splits; Section~S5 documents data provenance, SHA-256 digests, and licenses (Table~S5).
+  \item[Reproducible Code and Frozen-Moment Archive (ZIP):] Self-contained, anonymized Python~3 code implementing the exact rational-radical arbiter, dynamic-programming and short-window engines, bounded-range verifiers, raw public-archive refit checker, and deterministic figure and table generators, together with all frozen paired-moment tables.
+\end{description}
+
+% ==============================================================================
+\section*{Disclosure Statement}
+% ==============================================================================
+
+The authors report there are no competing interests to declare. During the preparation of this work, generative artificial intelligence tools were used to assist with algebraic verification scripts, code organization, figure formatting, and language editing. All mathematical proofs, theoretical statements, empirical analyses, interpretations, and final text were critically verified and validated by the authors, who take full responsibility for the content of this article.
+
+% ==============================================================================
+\section*{Data Availability Statement}
+% ==============================================================================
+
+All four public sensor benchmarks analyzed in this article are openly available from their originating repositories under the \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International (CC BY 4.0)} license: UCI Air Quality (\href{https://doi.org/10.24432/C59K5F}{doi:\,\texttt{10.24432/C59K5F}}; \citealp{airuci}), Gas Sensor Array Temperature Modulation (\href{https://doi.org/10.24432/C5S302}{doi:\,\texttt{10.24432/C5S302}}; \citealp{moxuci}), QM Air Quality Network Data in London (\href{https://doi.org/10.5281/zenodo.23482843}{doi:\,\texttt{10.5281/zenodo.23482843}}; \citealp{londondata}, incorporating TH2 and TH7 government reference measurements supplied through the Environmental Research Group, Imperial College London, using London Air Quality Network data under the \href{https://www.nationalarchives.gov.uk/doc/open-government-licence/version/2/}{Open Government Licence v2.0}), and the ATMO Normandie Rouen $\mathrm{NO_2}$ dataset (\href{https://doi.org/10.17632/82dnstrd93.2}{doi:\,\texttt{10.17632/82dnstrd93.2}}; \citealp{rouendata}). Raw industrial basic oxygen furnace recordings are not publicly distributable; only anonymized heat-level paired second moments for the ten-heat replay are included alongside the frozen public paired moments, SHA-256 verification pins, and raw-file retrieval scripts in the Supplementary Material code archive.
+
+% ==============================================================================
+\bibliographystyle{asa_techno}
+\bibliography{references}
+
+\end{document}

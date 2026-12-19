@@ -1,0 +1,334 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage{booktabs,array,longtable}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{microtype}
+\usepackage{setspace}
+\usepackage[round,authoryear]{natbib}
+\usepackage{hyperref}
+
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+
+\definecolor{asaNavy}{HTML}{1B365D}
+\definecolor{asaTeal}{HTML}{006A70}
+\definecolor{asaSlate}{HTML}{4A5C6E}
+
+\hypersetup{
+  colorlinks=true,
+  citecolor=asaTeal,
+  linkcolor=asaNavy,
+  urlcolor=asaTeal,
+  pdftitle={Online Supplementary Material: Sharp Design-Based Breach Risk for Adaptive Rank-Capped Calibration on Finite Panels},
+  pdfsubject={Supplementary proofs, algorithms, and extended empirical tables},
+  pdfauthor={},
+  pdfcreator={},
+  pdfproducer={}
+}
+
+\makeatletter
+\def\ps@supp{%
+  \let\@mkboth\@gobbletwo
+  \def\@oddhead{{\footnotesize\sffamily\color{asaSlate}ONLINE SUPPLEMENTARY MATERIAL\hfill\thepage}}%
+  \def\@oddfoot{}%
+  \let\@evenhead\@oddhead
+  \let\@evenfoot\@oddfoot
+}
+\makeatother
+\pagestyle{supp}
+
+\setstretch{1.14}
+\captionsetup{font=small,labelfont={bf,color=asaNavy},skip=5pt}
+\captionsetup[table]{position=above}
+\renewcommand{\arraystretch}{1.10}
+\setlength{\textfloatsep}{9pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{7pt plus 2pt minus 2pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}{Proposition}[section]
+
+\newcommand{\D}{\mathrm{D}}
+\newcommand{\PP}{\mathrm{P}}
+\newcommand{\I}{\mathbf{1}}
+\newcommand{\B}[2]{\binom{#1}{#2}}
+\newcommand{\rn}[1]{\texttt{#1}}
+
+\input{supp_tables_generated.tex}
+
+\begin{document}
+\thispagestyle{plain}
+
+\begin{center}
+  {\Large\bfseries Online Supplementary Material for\\[3pt]
+  ``Sharp Design-Based Breach Risk for Adaptive Rank-Capped\\[2pt]
+  Calibration on Finite Panels''\par}
+\end{center}
+\vspace{0.8em}
+
+\noindent
+This Online Supplementary Material provides complete mathematical proofs, algorithmic specifications, structural counterexamples, extended empirical tables, and data provenance details supporting the main article. Section~\ref{sec:s1} proves Theorem~4 and Corollary~1 of the main article and presents exact counterexamples demonstrating that neither equal $Q_i$ nor parallel residuals can be omitted. Section~\ref{sec:s2} proves Proposition~1 and details the exact finite-difference integer polynomial optimizer. Section~\ref{sec:s3} formulates the four-prefix-count dynamic program for two-per-half chronological stratification. Section~\ref{sec:s4} reports extended empirical tables across tolerance values, stratified quotas, chronological prefix splits, and the archived dual-gas furnace replay. Section~\ref{sec:s5} documents raw public data provenance, SHA-256 verification pins, and software reproduction instructions.
+
+% ==============================================================================
+\section{Proof of Theorem~4 and Corollary~1, and Structural Counterexamples}\label{sec:s1}
+% ==============================================================================
+
+\subsection{Setup and Regret Crossing Criterion}
+
+Assume $n > k \ge 2$, $1 \le h \le n-k$, $c > 0$, uniform sampling of size $k$, and the first relaxation of rank one: $r_*(a) = 1 + \I\{a = k-1\}$ for $a < k$, $r_*(k) = 0$. Suppose $Q_i = Q > 0$ for all $i$ and $e_i = \theta_i u_i$ with $\theta_i \neq 0$ and $\max_i |\theta_i| / \min_i |\theta_i| \le R$ ($R \ge 1$). Recall from the main article
+\[
+  \beta = \sqrt{1+c} - 1, \quad \gamma = \beta + 2, \quad
+  \rho = \beta + \sqrt{\beta^2 + 2\beta}, \quad
+  M = \max(1, \rho), \quad K = \frac{2\gamma(\beta+\gamma)}{\beta} M,
+\]
+together with $T = \binom{n-h}{k}$, $L = n - h - 1$, and $B_\delta = T + \max_{k-2 \le j \le L}\{ h \binom{j}{k-2}(L-j) - \binom{j+\delta}{k} \}$ for $\delta \in \{0,1\}$. Note that $0 < \beta < \rho \le M < K$ for every $c > 0$.
+
+Dividing all regrets by the common factor $Q > 0$, each positive residual $\theta > 0$ has cap $\min(1, \gamma\theta)$ and optimal weight $v = \min(1, \theta)$, while each negative residual $-\theta'$ ($\theta' > 0$) has cap $\min(1, \beta\theta')$, $v = 0$, and regret $R_{-\theta'}(x) = x^2 + 2\theta' x$. For any mixed sample $C$ and threshold $x \in [0, 1)$, the unconstrained minimizer $m_C$ strictly exceeds $x$ if and only if every active unit in $\arg\max_{i \in C} R_i(x)$ has strictly negative derivative at $x$. Every adverse unit has strictly positive derivative $2(x + \theta') > 0$ at $x \ge 0$, whereas a favorable unit with $\theta = z > x$ has negative derivative $2(x - z) < 0$ and regret
+\[
+  R_z(x) = (x - z)^2 - (\min(1, z) - z)^2 \le (z - x)^2,
+\]
+even when $z > 1$. Hence $m_C > x$ implies the existence of a sampled favorable residual $z > x$ satisfying $(z - x)^2 > x^2 + 2 d' x$, or equivalently
+\begin{equation}\label{eq:s1_fit}
+  z^2 > 2 x (z + d') \qquad \text{for every sampled adverse magnitude } d'.
+\end{equation}
+Conversely, whenever all $|\theta_i| \le 1$ and all caps are unsaturated ($s_i < 1$), every favorable unit with nonnegative slope ($z \le x$) has regret $(x - z)^2 \le x^2 < x^2 + 2 d' x$, so the existence of a sampled favorable unit $z > x$ satisfying \eqref{eq:s1_fit} against the largest sampled adverse magnitude is also \emph{sufficient} for $m_C > x$.
+
+\subsection{Proof of Theorem~4}
+
+\paragraph{Low-range branches ($R \le \beta$ and $\beta < R \le M$).}
+Put $m = \min_i |\theta_i| > 0$. Every unit cap satisfies $s_i \ge \min(1, \beta m)$, whereas every unconstrained fit satisfies $m_C \le \max_{i \in C} v_i \le \min(1, R m)$. If $R \le \beta$, then $x_C \le m_C \le s_i$ for every unit, so no strict breach can occur and the sharp count is $0$.
+
+When $R > \beta$, placing $h$ adverse units with $\theta_i = -m$ and $n-h$ favorable units with $\theta_i = R m$ (choosing $m > 0$ small enough that $\gamma R m < 1$) ensures every all-favorable draw has $m_C = R m > \beta m$ and breaches the $h$ adverse units, attaining at least $T = \binom{n-h}{k}$ draws. Suppose now that some mixed draw strictly breaches some omitted cap $x < 1$. Then $x \ge \beta m$, while the sampled favorable magnitude satisfies $z \le R m$ and every sampled adverse magnitude satisfies $d' \ge m$. Because $z^2/(z+m)$ increases strictly in $z > 0$, condition \eqref{eq:s1_fit} divided by $m^2$ forces
+\[
+  R^2 > 2 \beta (R + 1) \quad\Longleftrightarrow\quad R > \beta + \sqrt{\beta^2 + 2\beta} = \rho.
+\]
+Hence if $R \le \rho$, no mixed draw can breach any cap; only all-favorable draws can contribute, and since they operate at rank one ($a = 0$), they can contribute at most $T$ draws. Moreover, when $k \ge 3$ and $R = 1$, all adverse caps coincide at $\min(1, \beta m)$ and are minimal; even when $a = k - 1$ raises the permitted rank to $2$, the sample contains $k - 1 \ge 2$ adverse units, so $s^C_{(2)}$ still equals the common minimal adverse cap and cannot strictly exceed any omitted cap. Thus for $k \ge 3$ and $\beta < R \le M = \max(1, \rho)$, the exact maximum is $T$.
+
+\paragraph{Universal counting envelope and the $k=2$ law.}
+Order all units by nondecreasing cap (breaking ties deterministically). Let $x_0$ be the number of adverse units in positions $\{1,\ldots,h\}$, let $p = s_{h+1}$ be the $(h+1)$st cap (pivot), let $\delta = \I\{\text{position } h+1 \text{ is } \D\}$, and let $j$ be the number of adverse units strictly in the suffix $\{h+2,\ldots,n\}$ of length $L = n-h-1$. Every draw with $V_c(C;Y) \ge h$ falls into one of two disjoint classes:
+\begin{enumerate}
+  \item \emph{Class~1 (zero selections in $\{1,\ldots,h\}$):} excludes all-adverse draws, leaving at most $T - \binom{j+\delta}{k}$ draws.
+  \item \emph{Class~2 (one selection in $\{1,\ldots,h\}$, pivot omitted):} requires $r_*(a) = 2$ (hence $a = k-1$) and a unique sampled favorable unit strictly after position $h+1$, so the single prefix selection must be adverse, contributing at most $x_0 \binom{j}{k-2}(L-j)$ draws.
+\end{enumerate}
+Since $x_0 \le h$ and $\delta \ge 0$, the total is at most $B_0$. Note that if $j < k-2$ or Class~2 is empty, the count is at most $T$, whereas $B_\delta \ge T + h(L-k+2) > T$ (by taking $j = k-2$).
+
+For $k = 2$, Class~2 requires no suffix adverse unit ($\binom{j}{0} = 1$) and the universal bound simplifies to $T + h L$. When $R > \rho$, choosing $h+1$ adverse units with $\theta = -m$ and $L$ favorable units with $\theta = R m$ (with $m$ small enough to avoid clipping) guarantees by \eqref{eq:s1_fit} that every mixed draw satisfies $m_C > \beta m$ and uses rank $r_*(1) = 2$ to pick the favorable cap $\gamma R m > \beta m$, breaching all $h$ omitted adverse units. Together with all-favorable draws, this gives $\binom{L}{2} + (h+1)L = T + h L$, completing the $k=2$ law.
+
+\paragraph{Mandatory pivot-only-favorable deficit for $k \ge 3$ when $R \le K$.}
+Suppose $k \ge 3$. If $\delta = 1$ (pivot is $\D$), Class~1 already incurs deficit at least $\binom{j+1}{k}$, capping the sum at $B_1$. Suppose instead $\delta = 0$ (pivot is $\PP$) and Class~2 is nonempty. Then $0 < p < 1$, the pivot has residual $\theta_{h+1} = p / \gamma$, and any successful Class~2 draw contains a suffix adverse unit of magnitude $d' \ge p / \beta$ (since $k - 2 \ge 1$) together with a late favorable unit of magnitude $z$ satisfying $z^2 > 2 p(z + p/\beta)$ by \eqref{eq:s1_fit}, which implies $z > p(1 + \sqrt{1 + 2/\beta}) = p \rho / \beta$. Combining both bounds yields
+\begin{equation}\label{eq:s1_max}
+  \max_i |\theta_i| \ge p \max\!\left(\frac{1}{\beta},\, \frac{\rho}{\beta}\right) = \frac{p M}{\beta}.
+\end{equation}
+Now consider any Class~1 draw selecting the pivot (as its sole favorable unit) together with $k-1$ suffix adverse units. For this draw to breach all $h$ early caps, its fit must strictly exceed the largest cap $s_h$ among $\{1,\ldots,h\}$. Because each sampled suffix adverse unit has magnitude at least $p/\beta$, applying \eqref{eq:s1_fit} to the sole favorable residual $z = p/\gamma$ gives
+\[
+  \frac{p^2}{\gamma^2} > 2 s_h \left(\frac{p}{\gamma} + \frac{p}{\beta}\right) = 2 s_h p \frac{\beta + \gamma}{\beta \gamma}
+  \quad\Longrightarrow\quad
+  s_h < \frac{\beta p}{2 \gamma (\beta + \gamma)} < 1.
+\]
+Since every unit in $\{1,\ldots,h\}$ has cap at most $s_h < 1$ and $\beta < \gamma$, we obtain $\min_i |\theta_i| \le s_h / \beta < p / [2\gamma(\beta+\gamma)]$. Combining this with \eqref{eq:s1_max} forces
+\[
+  R \ge \frac{\max_i |\theta_i|}{\min_i |\theta_i|} > \frac{2 \gamma (\beta + \gamma)}{\beta} M = K.
+\]
+Contrapositively, whenever $R \le K$ and Class~2 is nonempty, \emph{every} one of the $\binom{j}{k-1}$ pivot-only-favorable Class~1 draws fails, raising the Class~1 deficit from $\binom{j}{k}$ to $\binom{j}{k} + \binom{j}{k-1} = \binom{j+1}{k}$ and locking the total at most $B_1$.
+
+\paragraph{Constructive attainment of $B_1$ and $B_0$ for $k \ge 3$.}
+For $R > M$, pick a maximizer $j$ of $B_1$ and choose $\lambda > 1$ close enough to $1$ that $\lambda^2 < R$ and $R^2 > 2\beta \lambda (R + \lambda^2)$ (possible since $R > 1$ and $R > \rho$). Assign four successive blocks of lengths $(h, 1, j, L-j)$ the residual slopes $(-m, -\lambda m, -\lambda^2 m, R m)$ with $m > 0$ sufficiently small that all caps satisfy $s_i < 1$ and $|\theta_i| < 1$. Caps increase strictly across blocks, and \eqref{eq:s1_fit} holds at $p = \beta \lambda m$ for every mixed draw containing a final-block favorable unit (while all-favorable Class~1 draws have $m_C = R m > \beta m$ and $s^C_{(1)} = \gamma R m > \beta m$). Thus every Class~1 draw except all-adverse draws succeeds, and every Class~2 draw (using rank two to bypass its single early adverse unit) clears $p$, attaining exactly $B_1$.
+
+For $R > K$, pick a maximizer $j$ of $B_0$, choose $\lambda > 1$ satisfying $K \lambda^2 < R$, and assign block lengths $(h, 1, j, L-j)$ the residual slopes
+\[
+  -\frac{p}{2 \gamma (\beta + \gamma) \lambda}, \qquad
+  +\frac{p}{\gamma}, \qquad
+  -\frac{\lambda p}{\beta}, \qquad
+  +\frac{\lambda p M}{\beta},
+\]
+with $p > 0$ small enough that all caps $s_i$ and magnitudes $|\theta_i|$ lie in $(0, 1)$. The maximum-to-minimum ratio equals $K \lambda^2 < R$, and block caps satisfy $s_h = \beta p / [2 \gamma (\beta+\gamma) \lambda] < p < \lambda p < \gamma \lambda p M / \beta$. For a pivot-only-favorable Class~1 draw, \eqref{eq:s1_fit} at $x = s_h$ requires $(p/\gamma)^2 > 2 s_h (p/\gamma + \lambda p/\beta)$, which simplifies directly to $(\beta + \gamma) \lambda > \beta + \lambda \gamma$, true since $\lambda > 1$ and $\beta > 0$. For any mixed draw containing a final-block favorable unit of magnitude $z = \lambda p M / \beta$, setting $H_0 = M/\beta \ge \rho/\beta$ gives $H_0^2 \ge 2(H_0 + 1/\beta)$, so $z^2 = \lambda^2 p^2 H_0^2 > 2 p (\lambda p H_0 + \lambda p / \beta)$ since $\lambda > 1$; hence \eqref{eq:s1_fit} holds at $p$ (and therefore also at $s_h < p$) even against the largest adverse residual $\lambda p/\beta$ (and all-favorable Class~1 draws trivially satisfy $m_C \ge p/\gamma > s_h$ and $s^C_{(1)} \ge p > s_h$). Every counted Class~1 and Class~2 draw succeeds, attaining $B_0$. \hfill $\square$
+
+\subsection{Proof of Corollary~1 and Plateau-Coincidence Criterion}
+
+For $0 < c \le 9/16$, $\beta = \sqrt{1+c} - 1 \le 1/4$, which gives $\rho = \beta + \sqrt{\beta^2 + 2\beta} \le 1$, so $M = 1$ and
+\[
+  K(c) = \frac{2(\beta + 2)(2\beta + 2)}{\beta} = 4\left(\beta + 3 + \frac{2}{\beta}\right),
+\]
+which decreases strictly on $\beta \in (0, 1/4]$ (reaching $45.0$ at $c = 9/16$). For $c \ge 9/16$, $M = \rho \ge 1$. Substituting $s = 1 + \rho \ge 2$ yields $\beta = (s - 1)^2 / (2s)$ (since $\rho^2 = 2\beta(\rho + 1) \implies (s-1)^2 = 2\beta s$), $\gamma = (s^2 + 2s + 1)/(2s) = (s+1)^2/(2s)$, and $\beta + \gamma = (s^2 + 1)/s$. Expanding $K(c) = 2\gamma(\beta+\gamma)\rho/\beta$ gives the exact rational form
+\[
+  \frac{K(c)}{2} = s^2 + 3 s + 5 + \frac{8}{s - 1} - \frac{1}{s}, \qquad s \ge 2.
+\]
+Its derivative $d(K/2)/ds = 2 s + 3 - 8/(s-1)^2 + 1/s^2$ is strictly increasing on $[2, \infty)$ (as $d^2(K/2)/ds^2 = 2 + 16/(s-1)^3 - 2/s^3 > 0$), equals $-3/4 < 0$ at $s = 2$, and diverges to $+\infty$ as $s \to \infty$. Therefore $K(c)$ has a unique global minimum at $s^* \approx 2.04479$, corresponding to $c^* \approx 0.605086$ and $K_{\min} \approx 44.967059$. Because $\beta(c)$ and $\rho(c)$ are strictly increasing with $\beta(c) < \rho(c) \le M(c) < K(c)$, any fixed $R > K_{\min}$ crosses $K(c)$ downward, then crosses $K(c)$ upward, then crosses $M(c)$, and finally crosses $\beta(c)$, generating $B_1 \to B_0 \to B_1 \to T \to 0$. (Whenever $B_0$ and $B_1$ coincide---which occurs for $k \ge 3$ if and only if $j = k-2$ maximizes the $B_0$ objective, i.e., $L = k-1$ or $(k,L) = (3,3)$---the $B_0$ plateau collapses into $B_1$.) \hfill $\square$
+
+\subsection{Counterexamples to Dropping Equal \texorpdfstring{$Q_i$}{Qi} or Parallel Residuals}
+
+\begin{enumerate}
+  \item \textbf{Dropping parallel residuals while preserving equal $Q_i$ and $R = 1$:} Take $n=4$, $k=3$, $h=1$, $c=0.01$, $Q_i = 1$, $u_i = (1, 1)$ (two records per unit), and residual vectors $e_i = (\theta_i + \sigma_i, \theta_i - \sigma_i)$ with $\theta = (-0.1, -0.1, -0.1, 0.1)$ and orthogonal components $\sigma = (0, 0.05, 0.10, 0)$. Here $\max|\theta_i|/\min|\theta_i| = 1$ and $A_i = \theta_i$, so regrets $R_i(x)$ are unaffected by $\sigma_i$ and every mixed draw has $m_C = 0.025$. Yet $B_i = \theta_i^2 + \sigma_i^2$ strictly separates the three adverse caps ($s_1 \approx 4.99 \times 10^{-4} < s_2 \approx 6.23 \times 10^{-4} < s_3 \approx 9.95 \times 10^{-4}$), all well below $m_C$. Under $r_*(2) = 2$, the two draws omitting unit~1 or unit~2 strictly breach the omitted unit ($2/4$ draws), exceeding the parallel-model upper bound $T / N = \binom{3}{3}/\binom{4}{3} = 1/4$.
+  \item \textbf{Dropping equal $Q_i$ while preserving parallel residuals and $R = 1$:} Take $n=3$, $k=2$, $h=1$, $c=1.25$ (so $\beta = 1/2$, $\rho = 1/2 + \sqrt{5}/2 > 1$), $\theta = (-1/4, -1/4, 1/4)$, and $Q = (1, 1, 6)$. Both mixed draws select $r_*(1) = 2$ and cap at the favorable unit. At the adverse cap $x = \beta/4 = 1/8$, the favorable unit's regret is $6(1/4 - 1/8)^2 = 6/64$, strictly exceeding the adverse unit's regret $1 \cdot (1/64 + 1/16) = 5/64$; hence $m_C > 1/8$ on both mixed draws, yielding $2/3$ breaching draws against the equal-$Q$ upper bound $T / N = 1/3$.
+\end{enumerate}
+
+% ==============================================================================
+\section{Proof of Proposition~1 and Finite-Difference Polynomial Search}\label{sec:s2}
+% ==============================================================================
+
+Let $c > 0$ and $m = \max_{0 \le a < k} r(a) \ge 1$. Any draw satisfying condition~(6) of the main article has $t < r(a) \le m$, so its $h$th omitted pivot $U = h + t$ belongs to $\{h, \ldots, h + m - 1\}$. Fix the $m$-letter active window $w_{\mathrm{win}} = w_{h:(h+m-1)} \in \{\D, \PP\}^m$, and let $d_- = \#\D(w_{1:(h-1)})$ and $j = \#\D(w_{(h+m):n})$ denote the prefix and suffix adverse counts outside the window, with suffix length $S = n - h - m + 1$. At pivot $U = h + t$ ($0 \le t < m$), the counts of adverse positions strictly before and strictly after $U$ are
+\[
+  \alpha_t(d_-) = d_- + \#\D(w_{h:(h+t-1)}), \qquad
+  \beta_t(j) = j + \#\D(w_{(h+t+1):(h+m-1)}).
+\]
+Summing equation~(8) of the main article over $t = 0,\ldots,m-1$ gives the exact count of breaching draws
+\begin{equation}\label{eq:s2_poly}
+\begin{aligned}
+  F_{w_{\mathrm{win}}}(d_-, j) = \sum_{t=0}^{m-1} \sum_{p=0}^{t} \sum_{q=0}^{k-t-1}
+  \I\{t < r(p+q)\} &\B{\alpha_t(d_-)}{p} \B{h+t-1-\alpha_t(d_-)}{t-p} \\
+  &\times \B{\beta_t(j)}{q} \B{n-h-t-\beta_t(j)}{k-t-q}.
+\end{aligned}
+\end{equation}
+On the integer domain where every top argument is nonnegative, each binomial $\binom{u}{r} = u(u-1)\cdots(u-r+1)/r!$ is a polynomial of degree $r$ in $u$. Because $(p) + (t-p) + (q) + (k-t-q) = k$, $F_{w_{\mathrm{win}}}(d_-, j)$ is an integer-valued polynomial of total degree at most $k$.
+
+\paragraph{Part~(a) (Fixed $d$, arbitrary $r$).}
+Put $R_w = d - \#\D(w_{\mathrm{win}})$. Substituting $j = R_w - d_-$ yields a univariate polynomial $P(d_-) = F_{w_{\mathrm{win}}}(d_-, R_w - d_-)$ of degree at most $k$ on the integer interval $\max(0, R_w - S) \le d_- \le \min(h - 1, R_w)$. Checking all $2^m$ windows is exact.
+
+\paragraph{Part~(b) (Unknown $d$, nondecreasing $r$ on $a < k$).}
+For any sign word $w$, replacing every $\PP$ in positions $\{1,\ldots,h\}$ by $\D$ leaves every formerly successful draw's pivot $U \ge h$ unchanged; because that draw had a sampled $\PP$ strictly after $U \ge h$, it retains a sampled $\PP$ after $U$, so $a$ stays strictly below $k$ and can only increase, which cannot decrease $r(a)$ by monotonicity. Thus some maximizing word has $w_1 = \cdots = w_h = \D$, fixing $d_- = h-1$ and $w_h = \D$ and leaving at most $2^{m-1}$ remaining window suffixes to optimize over $j \in \{0,\ldots,S\}$.
+
+\paragraph{Exact integer polynomial maximization.}
+For any integer-valued polynomial $P(u)$ of degree $d_0 \le k$ on $[a_0, b_0] \cap \mathbb{Z}$, represent $P$ in the Newton binomial basis $P(a_0 + z) = \sum_{r=0}^{d_0} c_r \binom{z}{r}$ by computing successive forward differences of $P(a_0), \ldots, P(a_0 + d_0)$ (if $b_0 - a_0 \le d_0$, evaluate all points directly). The forward difference $\Delta P(a_0 + z) = P(a_0 + z + 1) - P(a_0 + z)$ shifts coefficients left ($c_1, \ldots, c_{d_0}$) and has degree at most $d_0 - 1$. Recursively partitioning $[a_0, b_0 - 1]$ into maximal constant-sign runs of $\Delta P$ (splitting strictly monotone segments via binary search on exact integer evaluations) yields $O(k)$ intervals on which $P$ is monotone, so evaluating the endpoints of these runs returns the exact global maximum in $O_k(\log(b_0 - a_0 + 2))$ polynomial evaluations and $\mathrm{poly}(\log(n+1))$ bit operations per window for fixed $k$.
+
+\paragraph{Part~(c) (Single-step $1 \to 2$ tables).}
+For $k \ge 2$ and $r_\tau(a) = 1 + \I\{a \ge \tau\}$ ($a < k$, $1 \le \tau \le k-1$), part~(b) fixes $w_1 = \cdots = w_h = \D$. Making position $h+1$ favorable ($\PP$) leaves the extra rank-two event unchanged (it omits position $h+1$) and weakly increases the baseline rank-one event (since $r_\tau(a) \ge 1$ for all $a < k$). Letting $j$ count adverse units in the suffix of length $L = n-h-1$, the baseline contributes $\binom{n-h}{k} - \binom{j}{k}$ and the extra event (choosing one of the $h$ prefix adverse units, omitting position $h+1$, and sampling $q \in \{\tau-1,\ldots,k-2\}$ adverse plus $k-1-q$ favorable suffix units) yields equation~(10) of the main article. Taking the forward difference $G_\tau(j+1) - G_\tau(j)$ via Pascal's identity gives
+\[
+  G_\tau(j+1) - G_\tau(j) = h\left[\B{j}{\tau-2}\B{L-1-j}{k-\tau} - \B{j}{k-2}\right] - \B{j}{k-1},
+\]
+with $\binom{j}{-1} = 0$. At $\tau = 1$, every difference is nonpositive and $j = 0$ is optimal, yielding $G_1(0) = \binom{n-h}{k} + h\binom{L}{k-1} = T_2(n,k,h)$ (matching constant rank two, so e.g.\ \rn{1222} and \rn{2222} tie identically); at the boundary $\tau = k$, the sum in equation~(10) is empty and $r_k \equiv 1$ recovers $T_1(n,k,h) = \binom{n-h}{k}$. For $2 \le \tau \le k-1$, the difference is nonnegative for $j < k-2$. For $j \ge k-2$, dividing by $\binom{j}{k-2} > 0$ gives
+\[
+  h\left[\frac{\binom{j}{\tau-2}}{\binom{j}{k-2}} \B{L-1-j}{k-\tau} - 1\right] - \frac{j - k + 2}{k - 1}.
+\]
+Because $\binom{j}{\tau-2}/\binom{j}{k-2}$ and $\binom{L-1-j}{k-\tau}$ are both nonincreasing in $j$ while $(j-k+2)/(k-1)$ is strictly increasing, the quotient is strictly decreasing in $j \ge k-2$, ensuring unimodality and exact $O(\log n)$ binary search. \hfill $\square$
+
+% ==============================================================================
+\section{Dynamic Program for Two-Per-Half Chronological Stratification}\label{sec:s3}
+% ==============================================================================
+
+Partition $\{1,\ldots,n\}$ chronologically into two strata of sizes $n_1 = \lceil n/2 \rceil$ and $n_2 = \lfloor n/2 \rfloor$, sampling $k_1 = 2$ units uniformly without replacement from stratum~1 and $k_2 = 2$ units independently from stratum~2 ($N_{\mathrm{Q}} = \binom{n_1}{2}\binom{n_2}{2}$ draws), while applying rank table $r(a)$ using the combined adverse count $a = a_1 + a_2$.
+
+Fix stratum adverse totals $(d_1, d_2) \in \{0,\ldots,n_1\} \times \{0,\ldots,n_2\}$. Order the $n$ panel units by nondecreasing cap $s_i$, encoding each position $i \in \{1,\ldots,n\}$ by a four-letter alphabet $(\text{stratum } g \in \{1,2\},\, \text{sign } \in \{\D, \PP\})$. Let the prefix state after position $i$ record the four counts $(D_1^-, P_1^-, D_2^-, P_2^-)$ of units of each type in positions $\{1,\ldots,i\}$, satisfying $D_1^- + P_1^- + D_2^- + P_2^- = i$. When position $i$ acts as the $h$th omitted pivot ($t = i - h \in \{0,1,2,3\}$), the remaining counts strictly after position $i$ are completely determined: $D_g^+ = d_g - D_g^-$ and $P_g^+ = (n_g - d_g) - P_g^-$ (with the transition from prefix $i-1$ to $i$ deducting one unit of the letter assigned to position $i$). The exact number of stratified draws having pivot $i$ and satisfying condition~(6) of the main article is
+\[
+  W_i^{\mathrm{Q}} = \sum \prod_{g=1}^{2}
+    \B{D_g^{<\,}}{u_g} \B{P_g^{<\,}}{v_g} \B{D_g^+}{w_g} \B{P_g^+}{z_g},
+\]
+where $D_g^{<}, P_g^{<}$ are counts strictly before position $i$ and the sum runs over nonnegative integers $(u_g, v_g, w_g, z_g)$ satisfying $u_g + v_g + w_g + z_g = 2$ ($g=1,2$), $\sum_g (u_g + v_g) = i - h < r(a)$ with $a = \sum_g (u_g + w_g)$, $\sum_g z_g > 0$, and ($c > 0$ or $a < r(a)$). Because each draw has a unique $h$th omitted pivot and future transitions depend solely on the four prefix counts, forward dynamic programming over valid $(d_1, d_2)$ and reachable states yields the exact sharp numerator, and Theorem~1 guarantees attainability by a single real-valued reference vector on the fixed named units.
+
+% ==============================================================================
+\section{Extended Empirical Tables}\label{sec:s4}
+% ==============================================================================
+
+Table~\ref{tab:s1} expands Table~3 of the main article across all eight comparator rules (including fixed half-weight $x = 0.5$, uncapped pooled-gain mean, and cap-only $x_C = s^C_{(1)}$) and three relative tolerances $c \in \{0, 0.01, 0.05\}$ on Urban CO. Table~\ref{tab:s2} reports observed two-per-half stratified quota outcomes across all eight public sensor configurations alongside mean omitted MSE gains for rank-one minimax, relaxed \rn{1112}, and rank-one capped mean. Table~\ref{tab:s3} reports the full dual-gas profile for the archived ten-heat BOF paired-moment replay in both transfer directions ($6\mathrm{B} \to 6\mathrm{C}$ and $6\mathrm{C} \to 6\mathrm{B}$). Table~\ref{tab:s4} summarizes unit-level heterogeneity diagnostics ($Q_{\max}/Q_{\min}$, median squared alignment $A_i^2/(B_i Q_i)$, and cap ranges at $c=0.01$) across all eight public sensor panels, illustrating the degree to which multi-record field panels depart from the idealized equal-$Q_i$, parallel-residual assumptions of Theorem~4.
+
+\begin{table}[htbp]
+  \centering\footnotesize\setlength{\tabcolsep}{4.5pt}
+  \caption{Extended Urban CO comparator suite across $c \in \{0, 0.01, 0.05\}$ ($n=24$, $k=4$, uniform draws; $212{,}520$ omitted unit-draw positions). Mean MSE gain, mean downside loss, and mean worst omitted regret are reported in $(\mathrm{mg/m^3})^2$.}\label{tab:s1}
+  \begin{tabular}{@{}rlrrrrrr@{}}
+    \toprule
+    $c$ & Calibration rule & Breaches & Any & Mean $x$ & Gain & Downside & Worst regret \\
+    \midrule
+    \suppAirFullRows
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering\footnotesize\setlength{\tabcolsep}{3.6pt}
+  \caption{Observed two-per-half chronological quota outcomes across all eight sensor configurations ($k=4$, $c=0.01$). The last three columns report mean omitted MSE gain (in squared concentration units) for rank-one minimax, relaxed \rn{1112}, and rank-one capped mean. Rows marked $\dagger$ reuse London records after device conversion.}\label{tab:s2}
+  \begin{tabular}{@{}lrrrrrrrrr@{}}
+    \toprule
+    & & & & \multicolumn{3}{c}{Draws with $V \ge h$} & \multicolumn{3}{c}{Mean gain} \\
+    \cmidrule(lr){5-7}\cmidrule(l){8-10}
+    Sensor panel & $n$ & $h$ & $N_{\mathrm{Q}}$ & Rank~1 & \rn{1112} & Capped mean & Rank~1 & \rn{1112} & Capped mean \\
+    \midrule
+    \suppQuotaOutcomeRows
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering\footnotesize\setlength{\tabcolsep}{5pt}
+  \caption{Archived BOF dual-gas paired-moment replay ($c=0.01$, fixed rank one, uniform sampling). ``Either'' counts draws where $\max(V_{\mathrm{CO}}, V_{\mathrm{CO_2}}) \ge h$; ``Distinct'' counts draws where at least $h$ distinct omitted heats breach on at least one gas. Final two columns show exact sharp single-gas and joint ``either-gas'' upper bounds.}\label{tab:s3}
+  \begin{tabular}{@{}lrrrrrrr@{}}
+    \toprule
+    Direction & $h$ & CO & $\mathrm{CO_2}$ & Either & Distinct & Single bound & Either bound \\
+    \midrule
+    \suppBofRows
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Derivation of the sharp ``either-gas'' bound and ``distinct'' versus ``either'' events.}
+Under fixed rank one ($b=1$) with uniform sampling of size $k$ from $n$ units, Theorem~1 implies that for each gas $g \in \{1, 2\}$, the event $V_g(C) \ge h$ requires avoiding the set $J_g$ of the $h$ smallest-cap units for gas $g$ ($C \cap J_g = \emptyset$). By inclusion--exclusion, the number of draws satisfying $\max(V_1, V_2) \ge h$ is at most
+\[
+  |\{C : C \cap J_1 = \emptyset\}| + |\{C : C \cap J_2 = \emptyset\}| - |\{C : C \cap (J_1 \cup J_2) = \emptyset\}|
+  = 2 \B{n - h}{k} - \B{n - |J_1 \cup J_2|}{k},
+\]
+which is maximized when $|J_1 \cup J_2| = \min(n, 2h)$, yielding the sharp count $2\binom{n-h}{k} - \binom{\max(0, n-2h)}{k}$ (attained by applying the all-favorable Theorem~1 construction independently to each gas with disjoint $h$-unit prefixes $J_1, J_2$). This gives $(14, 11, 6, 2)$ for $h = 1,2,3,4$ on $6\mathrm{B}\to 6\mathrm{C}$ and $(5, 2)$ for $h = 1, 2$ on $6\mathrm{C}\to 6\mathrm{B}$ in Table~\ref{tab:s3}. By contrast, the ``Distinct'' event counts draws where the \emph{union} of breached omitted units across the two gases has cardinality at least $h$, which can strictly exceed ``Either'': on $6\mathrm{C}\to 6\mathrm{B}$ at $h=2$, the draw $\{\mathrm{B1},\mathrm{B2}\}$ breaches omitted heat $\mathrm{B3}$ on CO and omitted heat $\mathrm{B4}$ on $\mathrm{CO_2}$, producing two distinct breached heats while $\max(V_{\mathrm{CO}}, V_{\mathrm{CO_2}}) = 1$; combined with the draw $\{\mathrm{B2},\mathrm{B4}\}$ (which breaches both $\mathrm{B1}$ and $\mathrm{B3}$ on CO), this yields $2/6$ draws for ``Distinct'' versus $1/6$ for ``Either'' in Table~\ref{tab:s3}.
+
+\begin{table}[htbp]
+  \centering\footnotesize\setlength{\tabcolsep}{4.8pt}
+  \caption{Unit-level heterogeneity diagnostics across all eight public sensor configurations ($c = 0.01$). Columns report panel size $n$, adverse count $d$, squared prediction-difference ratio $Q_{\max}/Q_{\min}$, median squared residual alignment $A_i^2/(B_i Q_i) \in [0,1]$ (equal to $1$ under exact parallel residuals), cap range $[\min_i s_i, \max_i s_i]$, and count of at-risk units with $s_i < 1$. Rows marked $\dagger$ reuse London records after device conversion.}\label{tab:s4}
+  \begin{tabular}{@{}lrrrrrr@{}}
+    \toprule
+    Sensor panel & $n$ & $d$ & $Q_{\max}/Q_{\min}$ & Median $A_i^2/(B_i Q_i)$ & Cap range at $c=0.01$ & Units $s_i < 1$ \\
+    \midrule
+    \suppDiagRows
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Summary of chronological prefix splits.}
+Across the $110$ strictly chronological train--test splits ($k = 1, \ldots, n-1$ earliest target units labeled, remaining $n-k$ evaluated) verified by the exact algebraic arbiter for the six archived panels included in the prefix-split log (Urban CO, Chamber CO, and the four London specifications; the two Rouen panels are evaluated under uniform and stratified designs), uniform-draw risk guarantees do not transfer automatically. For instance, on Urban CO ($c=0.01$), labeling the earliest $k=4$ weeks produces $x_C = 0.9986$ and $4$ breaches across the $20$ later weeks (mean gain $0.1845\,(\mathrm{mg/m^3})^2$), dropping to $1$ breach only once $k \ge 11$ includes week~11 ($x_C = 0.3701$), and reaching $0$ breaches at $k \ge 19$ ($x_C = 0.2429$). On raw London $5 \to 3$, every chronological prefix $k \in \{1,\ldots,18\}$ consists exclusively of adverse weeks and therefore disables the auxiliary stream ($x_C = 0$, zero breaches, zero gain). On converted London $3 \to 5$, the earliest $k=4$ weeks yield $x_C = 0.1558$, $7$ breaches across $17$ later weeks, and negative mean gain ($-0.7616\,(\mathrm{\mu g/m^3})^2$).
+
+% ==============================================================================
+\section{Data Provenance, SHA-256 Digests, and Reproducibility}\label{sec:s5}
+% ==============================================================================
+
+All empirical analyses in the main article and supplement can be reproduced offline and deterministically from the accompanying anonymized code archive using Python~3 ($\ge 3.11$) with \texttt{numpy}, \texttt{pandas}, \texttt{matplotlib}, and \texttt{scipy} by executing \texttt{python3 -B reproduce\_all.py}. This single entry point executes (i)~the exact rational-radical arbiter (\texttt{exact\_arbiter.py}) across the full archived verification grid ($648$ empirical performance rows and $1{,}416$ tail-bound rows spanning all configurations, rules, tolerances, and thresholds), $110$ chronological splits, all eight activation-support profiles, both BOF dual-gas directions, and the binary64 rounding counterexample; (ii)~the common-order dynamic program with primal--dual potential certification, Theorem~3 pricing, Proposition~2 zero-tolerance, and stratified quota engines (\texttt{risk\_bounds.py}); (iii)~the short-window polynomial reduction and both six-unit projective-boundary counterexamples (\texttt{short\_window.py}); (iv)~the Theorem~4 and Corollary~1 phase diagram, rational witnesses, and structural counterexamples (\texttt{range\_phase.py}); and (v)~regeneration of all six figures of the main article (PDF and EPS) and exact LaTeX tables (\texttt{generate\_exhibits.py}).
+
+To independently reconstruct the frozen paired moments from raw public archives \citep{airuci,moxuci,rouendata,londondata}, users may download the eight raw public files listed in Table~\ref{tab:s5} (via the helper \texttt{fetch\_public\_data.py}) and execute \texttt{python3 -B verify\_raw\_refits.py <raw\_dir>}, which checks every full 64-character SHA-256 digest before refitting all frozen source ridge models and confirming paired-moment agreement within relative and absolute tolerances of $10^{-10}$ (maximum absolute discrepancy below $6.35 \times 10^{-10}$).
+
+\begin{table}[htbp]
+  \centering\footnotesize\setlength{\tabcolsep}{4pt}
+  \caption{Raw public source archives, SHA-256 verification pins, and licensing terms.}\label{tab:s5}
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    File & Source and DOI & License \& 16-char SHA-256 prefix \\
+    \midrule
+    \texttt{air.zip} & UCI Air Quality (\texttt{10.24432/C59K5F}) & CC BY 4.0; \texttt{d4a64013fb385288} \\
+    \texttt{mox.zip} & UCI MOX Array (\texttt{10.24432/C5S302}) & CC BY 4.0; \texttt{cb5ce4a6af1a51b9} \\
+    \texttt{ASE4.csv} & Mendeley Rouen (\texttt{10.17632/82dnstrd93.2}) & CC BY 4.0; \texttt{76d1fc176f0709f9} \\
+    \texttt{ASE12.csv} & Mendeley Rouen (\texttt{10.17632/82dnstrd93.2}) & CC BY 4.0; \texttt{2b10da0b2c66707a} \\
+    \texttt{node\_3.csv} & Zenodo London (\texttt{10.5281/zenodo.23482843}) & CC BY 4.0; \texttt{70be1ec7140f3cd2} \\
+    \texttt{node\_5.csv} & Zenodo London (\texttt{10.5281/zenodo.23482843}) & CC BY 4.0; \texttt{86e8e0e94432f532} \\
+    \texttt{node\_TH2\_MER.csv} & ERG/LAQN via Zenodo (\texttt{10.5281/zenodo.23482843}) & OGL v2.0; \texttt{17206f9952d9006b} \\
+    \texttt{node\_TH7\_KEMP.csv} & ERG/LAQN via Zenodo (\texttt{10.5281/zenodo.23482843}) & OGL v2.0; \texttt{9519a5287f9cb420} \\
+    \bottomrule
+  \end{tabular}
+  \vspace{3pt}
+  \parbox{0.96\linewidth}{\scriptsize\emph{Notes:} CC BY 4.0 denotes the \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International} license. ERG/LAQN denotes government reference measurements supplied through the Environmental Research Group, Imperial College London, using London Air Quality Network data under the \href{https://www.nationalarchives.gov.uk/doc/open-government-licence/version/2/}{Open Government Licence v2.0} (OGL v2.0). The helper \texttt{fetch\_public\_data.py} retrieves the London CSVs from the pinned repository commit (\texttt{2efb7b33...}) archived as Zenodo Version~1.0.1 (\texttt{10.5281/zenodo.23482843}).}
+\end{table}
+
+\vspace{-10pt}
+{\small\setlength{\bibsep}{2pt}
+\bibliographystyle{../manuscript/asa_techno}
+\bibliography{../manuscript/references}
+}
+
+\end{document}

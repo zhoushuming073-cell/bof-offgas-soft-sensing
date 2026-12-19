@@ -1,0 +1,77 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{newtxtext,newtxmath}
+\usepackage{setspace}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+
+\definecolor{asaNavy}{HTML}{1B365D}
+\definecolor{asaTeal}{HTML}{006A70}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=asaNavy,
+  urlcolor=asaTeal,
+  pdftitle={Title Page: Sharp Design-Based Breach Risk for Adaptive Rank-Capped Calibration on Finite Panels}
+}
+
+\setstretch{1.15}
+\pagestyle{empty}
+
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries Sharp Design-Based Breach Risk for Adaptive Rank-Capped\\[2pt]
+  Calibration on Finite Panels\par}
+\end{center}
+
+\vspace{0.6em}
+
+\begin{center}
+  {\large [Author~1 Full Name]$^{1,*}$, [Author~2 Full Name]$^{2}$}\\[0.5em]
+  {\small
+    $^{1}$[Department, Institution, City, Postal Code, Country]; ORCID: \texttt{[0000-0000-0000-0000]}\\
+    $^{2}$[Department, Institution, City, Postal Code, Country]; ORCID: \texttt{[0000-0000-0000-0000]}\\[0.4em]
+    $^{*}$Corresponding author: \texttt{[corresponding.author@institution.edu]}
+  }
+\end{center}
+
+\vspace{0.8em}
+
+\noindent\textbf{Short Running Title:} Adaptive Rank-Capped Calibration on Finite Panels
+
+\vspace{0.7em}
+
+\noindent\textbf{Abstract.}
+Combining an auxiliary sensor stream with a routine baseline across a fixed panel can degrade accuracy on many units when calibrated from a small labeled subset. We analyze a design-based rule that fits a global mixing weight by minimax regret on $k$ sampled units from a panel of size $n$, capped at an order statistic whose rank adapts to the sampled adverse-unit count. Standard rank laws treat the cap alone and ignore whether the fitted weight reaches it. We prove that a single real-valued reference vector, holding all paired predictions fixed, simultaneously achieves a joint rank-and-sign criterion across all draws, rank tables, and breach thresholds at any fixed positive tolerance. This characterization yields an exact common-order dynamic program, a short-window polynomial reduction, a closed-form minimum penalty for any positive nondecreasing rank relaxation, three noncommuting zero-tolerance envelopes, and a four-regime bounded residual-range phase diagram. Evaluated on four public sensor networks and an archived industrial off-gas replay, the theory explains why relaxing a rank-one cap on a 24-unit panel raises sharp risk from $17.13\%$ to $32.20\%$ (exceeding a $20\%$ budget), why two-per-half stratification inflates adaptive risk to $49.49\%$, and why batch thresholds miss frequent single-unit losses.
+
+\vspace{0.6em}
+
+\noindent\textbf{Keywords:} Distribution-free inference; Minimax regret; Order statistics; Sampling without replacement; Sensor transfer.
+
+\vspace{0.8em}
+
+\noindent\textbf{Funding.}
+[Insert grant agencies and award numbers, or state: ``This research received no specific grant from any funding agency in the public, commercial, or not-for-profit sectors.'']
+
+\vspace{0.6em}
+
+\noindent\textbf{Acknowledgments.}
+[Insert acknowledgments for colleagues, instrumentation teams, or institutional support, or omit if none.]
+
+\vspace{0.6em}
+
+\noindent\textbf{Disclosure Statement.}
+The authors report there are no competing interests to declare. During the preparation of this work, generative artificial intelligence tools were used to assist with algebraic verification scripts, code organization, figure formatting, and language editing. All mathematical proofs, theoretical statements, empirical analyses, interpretations, and final text were critically verified and validated by the authors, who take full responsibility for the content of this article.
+
+\vspace{0.6em}
+
+\noindent\textbf{Author Contributions.}
+[Specify author contributions according to CRediT roles prior to submission.]
+
+\end{document}
