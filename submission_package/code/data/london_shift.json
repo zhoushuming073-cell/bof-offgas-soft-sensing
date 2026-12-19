@@ -1,0 +1,68 @@
+{
+  "post_hoc": true,
+  "protocol_sha256": "af331654f3a70c962d38c5084000b750a17d5a0bd3e7c540eae84a77d5419886",
+  "london_3to5_NO2_converted": {
+    "no2_low_mgsv2_raw": {
+      "n_target": 859,
+      "outside_source": 32,
+      "mean_shift_sd": -0.36044404201414
+    },
+    "temperature_low_sht45_celsius": {
+      "n_target": 859,
+      "outside_source": 315,
+      "mean_shift_sd": -2.0009874597431554
+    },
+    "humidity_low_sht45_percentage": {
+      "n_target": 859,
+      "outside_source": 1,
+      "mean_shift_sd": 0.9667208573873293
+    },
+    "no2_mid_alphasense_op1_voltage": {
+      "n_target": 859,
+      "outside_source": 3,
+      "mean_shift_sd": 5.2592465549071985
+    },
+    "no2_mid_alphasense_op2_voltage": {
+      "n_target": 859,
+      "outside_source": 833,
+      "mean_shift_sd": 6.710882167466169
+    },
+    "electrochemical_no2_converted": {
+      "n_target": 859,
+      "outside_source": 0,
+      "mean_shift_sd": 0.7430699894918966
+    }
+  },
+  "london_5to3_NO2_converted": {
+    "no2_low_mgsv2_raw": {
+      "n_target": 778,
+      "outside_source": 19,
+      "mean_shift_sd": -0.05217580447389245
+    },
+    "temperature_low_sht45_celsius": {
+      "n_target": 778,
+      "outside_source": 127,
+      "mean_shift_sd": -1.5337654377663197
+    },
+    "humidity_low_sht45_percentage": {
+      "n_target": 778,
+      "outside_source": 3,
+      "mean_shift_sd": 1.0088634135150458
+    },
+    "no2_mid_alphasense_op1_voltage": {
+      "n_target": 778,
+      "outside_source": 720,
+      "mean_shift_sd": -5.895684689234894
+    },
+    "no2_mid_alphasense_op2_voltage": {
+      "n_target": 778,
+      "outside_source": 737,
+      "mean_shift_sd": -8.077563540716456
+    },
+    "electrochemical_no2_converted": {
+      "n_target": 778,
+      "outside_source": 28,
+      "mean_shift_sd": 0.8055163975058357
+    }
+  }
+}
